@@ -291,3 +291,9 @@ nav a{padding:5px 8px;font-size:13.5px}
 
 /* إطار التركيز بلون الموقع بدل الأسود الافتراضي */
 textarea:focus,input[type=text]:focus,input[type=search]:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+
+/* سطر التواصل في «من نحن» */
+.contact-line{margin:6px 0 10px}
+.contact-line a{display:inline-block;font-size:20px;font-weight:800;color:var(--accent-dark);text-decoration:none;border:1px solid var(--line);background:var(--accent-soft);padding:10px 16px;border-radius:12px;direction:ltr;letter-spacing:.2px}
+.contact-line a:hover{border-color:var(--accent)}
+.hint-line{color:var(--muted);font-size:14px}
