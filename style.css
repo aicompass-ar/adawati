@@ -76,3 +76,15 @@ footer .fl{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bo
 .err{color:#b42318;font-size:14px;margin-top:10px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .logo svg{width:18px;height:18px;display:block}
+
+.cw{position:relative;display:inline-block;max-width:100%;touch-action:none;user-select:none;-webkit-user-select:none;line-height:0}
+.cw canvas{display:block;max-width:100%;height:auto;border-radius:12px}
+.ov{position:absolute;inset:0;overflow:hidden;border-radius:12px}
+.sel{position:absolute;border:1.5px dashed #fff;box-shadow:0 0 0 9999px rgba(6,18,17,.5);border-radius:2px}
+.sel .h{position:absolute;width:16px;height:16px;background:#fff;border:2px solid #0d7d70;border-radius:50%}
+.sel .h[data-h=nw]{top:-8px;left:-8px}
+.sel .h[data-h=ne]{top:-8px;right:-8px}
+.sel .h[data-h=sw]{bottom:-8px;left:-8px}
+.sel .h[data-h=se]{bottom:-8px;right:-8px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;padding:8px 13px;border-radius:999px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;margin:0}
+.chip:active{background:var(--accent-soft);color:var(--accent-dark)}

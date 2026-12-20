@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قص وتدوير الصور أونلاين مجانًا — أدواتي</title>
+<meta name="description" content="اقصص أي جزء من صورتك وحدد مقاسه، ولفّها ٩٠ درجة أو اقلبها. أداة مجانية تعمل داخل متصفحك على الموبايل بدون رفع وبدون تسجيل.">
+<link rel="canonical" href="https://aicompass-ar.github.io/adawati/crop-rotate.html">
+<meta property="og:title" content="قص وتدوير الصور أونلاين مجانًا — أدواتي">
+<meta property="og:description" content="قص وتدوير الصور داخل المتصفح بدون رفع.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aicompass-ar.github.io/adawati/crop-rotate.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230d7d70'/><text x='32' y='45' font-size='34' font-family='Arial' fill='white' text-anchor='middle'>أ</text></svg>">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"قص وتدوير الصور — أدواتي","url":"https://aicompass-ar.github.io/adawati/crop-rotate.html","applicationCategory":"MultimediaApplication","operatingSystem":"Any","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"><path d="M4 7.5h9M18.5 7.5H20M4 16.5h4M13 16.5h7"/><circle cx="15.5" cy="7.5" r="2.3"/><circle cx="10.5" cy="16.5" r="2.3"/></svg></span> أدواتي</a>
+    <nav>
+      <a href="compress-images.html">ضغط الصور</a>
+      <a href="images-to-pdf.html">صور إلى PDF</a>
+      <a href="pdf-tools.html">PDF</a>
+      <a href="crop-rotate.html">قص وتدوير</a>
+      <a href="heic-to-jpg.html">HEIC</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>قص وتدوير الصور</h1>
+    <p>اسحب على الصورة لتحديد الجزء الذي تريده، لفّها أو اقلبها، ثم نزّل النتيجة. كل شيء داخل متصفحك، والصورة لا تترك جهازك.</p>
+  </section>
+
+  <section class="panel">
+    <label class="drop" id="drop">
+      <strong>اضغط لاختيار صورة</strong>
+      <span>JPG · PNG · WebP</span>
+      <input type="file" id="file" accept="image/*">
+    </label>
+
+    <div id="editor" hidden>
+      <div class="cw" id="wrap">
+        <canvas id="cv"></canvas>
+        <div class="ov" id="ov"><div class="sel" id="sel" hidden></div></div>
+      </div>
+
+      <div class="field">
+        <label>نسبة القص
+          <span class="hint">اسحب على الصورة لتحديد المنطقة. اسحب من الزوايا لتغيير الحجم.</span>
+        </label>
+        <div class="seg" id="ratios">
+          <label><input type="radio" name="ratio" value="0" checked> حر</label>
+          <label><input type="radio" name="ratio" value="1"> مربع 1:1</label>
+          <label><input type="radio" name="ratio" value="0.8"> 4:5</label>
+          <label><input type="radio" name="ratio" value="1.7778"> 16:9</label>
+        </div>
+      </div>
+
+      <div class="seg" style="margin-bottom:10px">
+        <label class="chip" id="rl">↺ لف يسار</label>
+        <label class="chip" id="rr">↻ لف يمين</label>
+        <label class="chip" id="fh">⇋ قلب أفقي</label>
+        <label class="chip" id="fv">⇅ قلب رأسي</label>
+        <label class="chip" id="rs">إعادة ضبط</label>
+      </div>
+
+      <p class="hint" id="dims" style="margin:0 0 6px"></p>
+      <button class="btn" id="go">تنزيل الصورة</button>
+      <div id="status" class="summary" hidden></div>
+      <div id="err" class="err" hidden></div>
+    </div>
+  </section>
+
+  <article class="prose">
+    <h2>كيف تقص الصورة؟</h2>
+    <ol>
+      <li>اختر صورة من جهازك. ستظهر داخل إطار التحرير.</li>
+      <li>اسحب بإصبعك أو بالفأرة على الجزء الذي تريد الاحتفاظ به. سيظهر مستطيل منقّط حول المنطقة المختارة، وتُعتِم بقية الصورة.</li>
+      <li>اسحب المستطيل نفسه لتحريكه، واسحب أي زاوية من زواياه الأربع لتغيير حجمه.</li>
+      <li>لو أردت نسبة محددة (مربع مثلًا لصورة ملف شخصي)، اختر النسبة قبل السحب وسيُلتزم بها.</li>
+      <li>اضغط «تنزيل الصورة». بدون تحديد منطقة، تُنزَّل الصورة كاملة بعد التدوير أو القلب.</li>
+    </ol>
+
+    <h2>متى تحتاج القص والتدوير؟</h2>
+    <ul>
+      <li><b>صورة ملف شخصي:</b> كثير من المنصات تطلب صورة مربعة، وقص الوجه في منتصف المربع أفضل من تركه في زاوية.</li>
+      <li><b>صورة مقلوبة:</b> صور كثيرة تُلتقط بالهاتف أو تُنقل من كاميرا تظهر مائلة ٩٠ درجة، والتدوير هنا يحلّها فورًا.</li>
+      <li><b>إزالة جزء غير مرغوب:</b> خلفية مزدحمة أو شخص عابر في طرف الصورة.</li>
+      <li><b>تقليل الحجم بلا ضغط:</b> قص المساحات الفارغة يقلل الحجم دون أي تأثير على جودة الجزء الباقي.</li>
+      <li><b>تجهيز صورة لمقاس معيّن:</b> منشور مربع أو غلاف بنسبة 16:9.</li>
+    </ul>
+
+    <h2>ملاحظات مهمة</h2>
+    <ul>
+      <li><b>التدوير بزوايا قائمة</b> (٩٠ و١٨٠ و٢٧٠ درجة) فقط. تصحيح الميل البسيط في صورة مائلة قليلًا ليس متاحًا في هذه النسخة.</li>
+      <li><b>القص لا يعيد الرسم:</b> الجزء الباقي يبقى بنفس دقته الأصلية، ولا يُكبَّر ولا يُضغط.</li>
+      <li><b>الشفافية:</b> صور PNG تُنزَّل بصيغة PNG وتحتفظ بالخلفية الشفافة، أما JPG فتُنزَّل JPG.</li>
+      <li><b>الملف الأصلي لا يتغير.</b> كل ما تفعله الأداة يحدث في نسخة داخل المتصفح.</li>
+    </ul>
+
+    <h2>أسئلة متكررة</h2>
+    <details><summary>هل تُرفع صورتي إلى الإنترنت؟</summary><p>لا. الصورة تُقرأ وتُعالج داخل الصفحة على جهازك، ولا يوجد سيرفر يستقبلها.</p></details>
+    <details><summary>هل يمكن قص عدة صور مرة واحدة؟</summary><p>ليس في هذه النسخة؛ الأداة تعمل على صورة واحدة في المرة حتى تظل دقيقة على شاشة الهاتف.</p></details>
+    <details><summary>قصصت بالخطأ، هل ضاعت الصورة؟</summary><p>لا. الملف الأصلي كما هو على جهازك، ويمكنك إعادة الاختيار من جديد. زر «إعادة ضبط» يرجع الصورة كاملة داخل المحرر.</p></details>
+    <details><summary>هل يدعم HEIC؟</summary><p>إذا كان المتصفح لا يفتح HEIC فلن تُقرأ الصورة. حوّلها أولًا إلى JPG من <a href="heic-to-jpg.html">أداة تحويل HEIC</a> ثم اقصصها.</p></details>
+    <details><summary>هل تُفقد الجودة بعد القص؟</summary><p>لا يوجد فقدان في الجزء المقصوص نفسه. أما ملف JPG الناتج فيُعاد ترميزه بجودة 95%، وهي جودة عالية جدًا.</p></details>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fl"><a href="index.html">الرئيسية</a><a href="compress-images.html">ضغط الصور</a><a href="images-to-pdf.html">صور إلى PDF</a><a href="pdf-tools.html">دمج وتقسيم PDF</a><a href="heic-to-jpg.html">HEIC</a></div>
+    <div>أدواتي — أدوات عربية مجانية تعمل على جهازك.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var input=document.getElementById('file'),drop=document.getElementById('drop'),
+      editor=document.getElementById('editor'),wrap=document.getElementById('wrap'),
+      cv=document.getElementById('cv'),ov=document.getElementById('ov'),selEl=document.getElementById('sel'),
+      dims=document.getElementById('dims'),go=document.getElementById('go'),
+      statusEl=document.getElementById('status'),errEl=document.getElementById('err');
+  selEl.innerHTML='<span class="h" data-h="nw"></span><span class="h" data-h="ne"></span><span class="h" data-h="sw"></span><span class="h" data-h="se"></span>';
+  var img=null,fileType='',rot=0,fh=false,fv=false,ori=null,scale=1,selRect=null,drag=null,ratio=0;
+
+  function fmt(b){ if(b<1024) return b+' بايت'; if(b<1048576) return (b/1024).toFixed(0)+' ك.ب'; return (b/1048576).toFixed(2)+' م.ب'; }
+
+  function oriented(){
+    var swap=(rot%180)!==0;
+    var c=document.createElement('canvas');
+    c.width=swap?img.naturalHeight:img.naturalWidth;
+    c.height=swap?img.naturalWidth:img.naturalHeight;
+    var ctx=c.getContext('2d');
+    ctx.translate(c.width/2,c.height/2);
+    ctx.rotate(rot*Math.PI/180);
+    ctx.scale(fh?-1:1,fv?-1:1);
+    ctx.drawImage(img,-img.naturalWidth/2,-img.naturalHeight/2);
+    return c;
+  }
+  function redraw(){
+    if(!img) return;
+    ori=oriented();
+    cv.width=ori.width;cv.height=ori.height;
+    cv.getContext('2d').drawImage(ori,0,0);
+    selRect=null;paintSel();
+    requestAnimationFrame(function(){
+      scale=cv.clientWidth/cv.width;
+      updateDims();
+    });
+  }
+  function updateDims(){
+    var w,h;
+    if(selRect){ w=Math.round(selRect.w/scale); h=Math.round(selRect.h/scale); }
+    else { w=cv.width; h=cv.height; }
+    dims.textContent='مقاس الناتج: '+w+'×'+h+' بكسل'+(selRect?' (منطقة مقصوصة)':' (الصورة كاملة)');
+  }
+  function paintSel(){
+    if(!selRect||selRect.w<2||selRect.h<2){ selEl.hidden=true; return; }
+    selEl.hidden=false;
+    selEl.style.left=selRect.x+'px';selEl.style.top=selRect.y+'px';
+    selEl.style.width=selRect.w+'px';selEl.style.height=selRect.h+'px';
+    updateDims();
+  }
+  function clampSel(){
+    var W=wrap.clientWidth,H=wrap.clientHeight;
+    if(selRect.w>W) selRect.w=W; if(selRect.h>H) selRect.h=H;
+    if(selRect.x<0) selRect.x=0; if(selRect.y<0) selRect.y=0;
+    if(selRect.x+selRect.w>W) selRect.x=W-selRect.w;
+    if(selRect.y+selRect.h>H) selRect.y=H-selRect.h;
+  }
+  function load(file){
+    errEl.hidden=true;statusEl.hidden=true;
+    var url=URL.createObjectURL(file),im=new Image();
+    im.onload=function(){
+      img=im;fileType=file.type||'';rot=0;fh=false;fv=false;selRect=null;
+      editor.hidden=false;
+      redraw();
+    };
+    im.onerror=function(){
+      errEl.hidden=false;
+      errEl.textContent='تعذّر فتح هذه الصورة. إن كانت HEIC فحوّلها أولًا من أداة تحويل HEIC.';
+    };
+    im.src=url;
+  }
+  input.addEventListener('change',function(e){if(e.target.files[0])load(e.target.files[0]);input.value='';});
+  ['dragenter','dragover'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('drag')})});
+  ['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('drag')})});
+  drop.addEventListener('drop',function(e){if(e.dataTransfer&&e.dataTransfer.files[0])load(e.dataTransfer.files[0])});
+
+  wrap.addEventListener('pointerdown',function(e){
+    if(!img) return;
+    var r=wrap.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+    var h=e.target.getAttribute&&e.target.getAttribute('data-h');
+    try{wrap.setPointerCapture(e.pointerId)}catch(_){}
+    if(h&&selRect){ drag={m:'resize',h:h,sx:x,sy:y,o:{x:selRect.x,y:selRect.y,w:selRect.w,h:selRect.h}}; }
+    else if(selRect&&x>selRect.x&&x<selRect.x+selRect.w&&y>selRect.y&&y<selRect.y+selRect.h){
+      drag={m:'move',sx:x,sy:y,o:{x:selRect.x,y:selRect.y,w:selRect.w,h:selRect.h}};
+    } else { drag={m:'new',sx:x,sy:y}; selRect={x:x,y:y,w:0,h:0}; paintSel(); }
+    e.preventDefault();
+  });
+  wrap.addEventListener('pointermove',function(e){
+    if(!drag||!img) return;
+    var r=wrap.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+    if(drag.m==='new'){
+      var w=Math.abs(x-drag.sx),h=Math.abs(y-drag.sy);
+      var rx=Math.min(x,drag.sx),ry=Math.min(y,drag.sy);
+      if(ratio){ h=w/ratio; if(ry+h>wrap.clientHeight){ h=wrap.clientHeight-ry; w=h*ratio; } }
+      selRect={x:rx,y:ry,w:w,h:h};
+    } else if(drag.m==='move'){
+      selRect={x:drag.o.x+(x-drag.sx),y:drag.o.y+(y-drag.sy),w:drag.o.w,h:drag.o.h};
+    } else {
+      var o=drag.o,nx=o.x,ny=o.y,nw=o.w,nh=o.h;
+      if(drag.h.indexOf('w')>-1){ nx=x; nw=o.x+o.w-x; }
+      if(drag.h.indexOf('e')>-1){ nw=x-o.x; }
+      if(drag.h.indexOf('n')>-1){ ny=y; nh=o.y+o.h-y; }
+      if(drag.h.indexOf('s')>-1){ nh=y-o.y; }
+      if(nw<16) nw=16; if(nh<16) nh=16;
+      if(ratio) nh=nw/ratio;
+      selRect={x:nx,y:ny,w:nw,h:nh};
+    }
+    clampSel();paintSel();
+    e.preventDefault();
+  });
+  wrap.addEventListener('pointerup',function(){
+    if(drag&&drag.m==='new'&&(!selRect||selRect.w<12||selRect.h<12)){ selRect=null;paintSel(); }
+    drag=null;
+  });
+  wrap.addEventListener('pointercancel',function(){drag=null;});
+
+  [].forEach.call(document.querySelectorAll('input[name=ratio]'),function(r){
+    r.addEventListener('change',function(){ ratio=parseFloat(r.value)||0; });
+  });
+  document.getElementById('rl').addEventListener('click',function(){rot=(rot+270)%360;redraw()});
+  document.getElementById('rr').addEventListener('click',function(){rot=(rot+90)%360;redraw()});
+  document.getElementById('fh').addEventListener('click',function(){fh=!fh;redraw()});
+  document.getElementById('fv').addEventListener('click',function(){fv=!fv;redraw()});
+  document.getElementById('rs').addEventListener('click',function(){rot=0;fh=false;fv=false;redraw()});
+
+  window.addEventListener('resize',function(){
+    if(!img) return;
+    scale=cv.clientWidth/cv.width;
+    if(selRect){ selRect=null; paintSel(); }
+    updateDims();
+  });
+
+  go.addEventListener('click',function(){
+    if(!img||!ori) return;
+    errEl.hidden=true;statusEl.hidden=true;
+    var sx=0,sy=0,w=ori.width,h=ori.height;
+    if(selRect&&selRect.w>4&&selRect.h>4){
+      sx=Math.round(selRect.x/scale);sy=Math.round(selRect.y/scale);
+      w=Math.round(selRect.w/scale);h=Math.round(selRect.h/scale);
+      sx=Math.max(0,Math.min(ori.width-1,sx));sy=Math.max(0,Math.min(ori.height-1,sy));
+      w=Math.min(w,ori.width-sx);h=Math.min(h,ori.height-sy);
+    }
+    var out=document.createElement('canvas');
+    out.width=Math.max(1,w);out.height=Math.max(1,h);
+    var ctx=out.getContext('2d');
+    var type=/png/i.test(fileType)?'image/png':'image/jpeg';
+    if(type==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,out.width,out.height);}
+    ctx.drawImage(ori,sx,sy,w,h,0,0,out.width,out.height);
+    out.toBlob(function(blob){
+      if(!blob){errEl.hidden=false;errEl.textContent='تعذّر إنشاء الصورة.';return;}
+      var a=document.createElement('a');
+      a.className='btn';a.href=URL.createObjectURL(blob);
+      a.download='cropped.'+(type==='image/png'?'png':'jpg');
+      a.textContent='تنزيل ('+out.width+'×'+out.height+' · '+fmt(blob.size)+')';
+      var old=document.querySelector('#status a');if(old) old.remove();
+      statusEl.hidden=false;statusEl.textContent='جاهزة — اضغط التنزيل';
+      statusEl.appendChild(document.createElement('br'));
+      statusEl.appendChild(a);
+    },type,0.95);
+  });
+})();
+</script>
+</body>
+</html>
