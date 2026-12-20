@@ -188,7 +188,11 @@
     var tool=currentTool(); if(!tool) return;
     var href=a.getAttribute('href')||'';
     var after=(href in blobSizes) ? blobSizes[href] : null;
-    var before=lastInputs.reduce(function(s,f){ return s+(f.size||0); },0);
+    var dlName=a.getAttribute('download')||'';
+    var base=dlName.replace(/\.[^.]+$/,'').toLowerCase();
+    var match=null;
+    lastInputs.forEach(function(f){ if(match) return; if((f.name.replace(/\.[^.]+$/,'')||'').toLowerCase()===base) match=f; });
+    var before = match ? (match.size||0) : lastInputs.reduce(function(s,f){ return s+(f.size||0); },0);
     var name=a.getAttribute('download') || (lastInputs[0] && lastInputs[0].name) || 'ملف';
     var files=[], total=0;
     lastInputs.forEach(function(f){
