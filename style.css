@@ -208,3 +208,5 @@ body.drawer-open .drawer{transform:translateX(0)}
 .hist-list .hint{margin:12px 0}
 .drop .drag-hint{display:block;margin-top:6px;font-size:12.5px;color:var(--accent-dark);font-weight:600}
 .drop.drag .drag-hint{color:var(--accent-dark)}
+
+.cat{scroll-margin-top:92px}
