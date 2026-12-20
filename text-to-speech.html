@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحويل النص إلى صوت مجانًا — أدواتي</title>
+<meta name="description" content="اسمع أي نص عربي أو إنجليزي بصوت جهازك، مع تحكم في السرعة والنبرة. بدون رفع وبدون تسجيل حساب.">
+<link rel="canonical" href="https://aicompass-ar.github.io/adawati/text-to-speech.html">
+<meta property="og:title" content="تحويل النص إلى صوت مجانًا — أدواتي">
+<meta property="og:description" content="اسمع أي نص عربي أو إنجليزي بصوت جهازك، مع تحكم في السرعة والنبرة. بدون رفع وبدون تسجيل حساب.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aicompass-ar.github.io/adawati/text-to-speech.html">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d7d70">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="أدواتي">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"تحويل النص إلى صوت مجانًا — أدواتي","url":"https://aicompass-ar.github.io/adawati/text-to-speech.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"><path d="M4 7.5h9M18.5 7.5H20M4 16.5h4M13 16.5h7"/><circle cx="15.5" cy="7.5" r="2.3"/><circle cx="10.5" cy="16.5" r="2.3"/></svg></span> أدواتي</a>
+    <nav>
+      <a href="compress-images.html">ضغط الصور</a>
+      <a href="images-to-pdf.html">صور إلى PDF</a>
+      <a href="pdf-tools.html">PDF</a>
+      <a href="compress-pdf.html">ضغط PDF</a>
+      <a href="pdf-to-images.html">PDF إلى صور</a>
+      <a href="crop-rotate.html">قص وتدوير</a>
+      <a href="heic-to-jpg.html">HEIC</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>تحويل النص إلى صوت</h1>
+    <p>اسمع النص بصوت جهازك، واعرف فورًا لو مفيهوش صوت عربي.</p>
+  </section>
+
+  <section class="panel">
+    <div class="field">
+      <label for="t">النص</label>
+      <textarea id="t" rows="8" placeholder="اكتب أو الصق النص اللي عايز تسمعه…" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--card);color:var(--ink);line-height:1.8"></textarea>
+    </div>
+
+    <div class="field">
+      <label for="voice">الصوت<span class="hint" id="vHint">بيتم تحميل أصوات الجهاز…</span></label>
+      <select id="voice"></select>
+    </div>
+
+    <div class="field">
+      <label for="rate">السرعة: <span id="rv">1.0×</span></label>
+      <input type="range" id="rate" min="0.6" max="1.6" step="0.1" value="1">
+    </div>
+
+    <div class="field">
+      <label for="pitch">النبرة: <span id="pv">1.0</span></label>
+      <input type="range" id="pitch" min="0.6" max="1.6" step="0.1" value="1">
+    </div>
+
+    <div class="seg">
+      <button class="btn small" id="play">شغّل</button>
+      <button class="btn small secondary" id="pause">إيقاف مؤقت</button>
+      <button class="btn small secondary" id="stop">إيقاف</button>
+    </div>
+
+    <div id="warn" class="note" hidden></div>
+    <div id="status" class="summary" hidden></div>
+  </section>
+
+  <article class="prose">
+    <h2>إيه اللي الأداة بتعمله؟</h2>
+    <p>بتحوّل النص لصوت مسموع باستخدام أصوات الجهاز نفسها (Web Speech API) — مفيش سيرفر ولا رفع للنص. بتقدر توقف وتكمل، وتغيّر السرعة والنبرة.</p>
+
+    <h2>الأصوات العربية</h2>
+    <p>الأصوات بتيجي من نظام التشغيل، مش من الموقع. على أندرويد غالبًا فيه صوت عربي مثبّت، وعلى الآيفون فيه أصوات عربية من iOS ١٦ تقريبًا. لو جهازك مفيهوش صوت عربي، الأداة هتقولك كده بوضوح ومش هتشغّل صوت إنجليزي من غير ما تعرف.</p>
+
+    <h2>حدود لازم تعرفها</h2>
+    <ul>
+      <li><b>مفيش تنزيل ملف صوتي:</b> المتصفح بيقدر يشغّل الصوت بس، مش بيسجّله كملف MP3. لو محتاج ملف صوتي، ده محتاج أداة تسجيل صوت النظام.</li>
+      <li>الأصوات المتاحة بتختلف من جهاز لجهاز — نفس النص ممكن يطلع بصوت مختلف على موبايلك وعلى الكمبيوتر.</li>
+      <li>جودة الصوت من الجهاز نفسه، وممكن تبان ميكانيكية.</li>
+      <li>لو النص طويل جدًا، بعض المتصفحات بتقطع القراءة — قسّمه لجزئين.</li>
+    </ul>
+
+    <h2>أسئلة متكررة</h2>
+    <details><summary>هل ملفاتي بتترفع على سيرفر؟</summary><p>لأ. كل العمل بيحصل جوه المتصفح على جهازك، ومفيش أي إرسال. تقدر تفصل الإنترنت بعد فتح الصفحة.</p></details>
+    <details><summary>هل فيه حد لحجم الملف؟</summary><p>مفيش حد من جهتنا. الحد الحقيقي هو ذاكرة جهازك، والملفات الكبيرة جدًا ممكن تبطئ الموبايل.</p></details>
+  </article>
+</main>
+
+<footer class="wrap">
+  <div class="fl">
+    <a href="index.html">الرئيسية</a>
+    <a href="word-counter.html">عدّاد الكلمات</a>
+    <a href="text-case.html">حالة النص</a>
+    <a href="index.html">كل الأدوات</a>
+  </div>
+  <div>أدواتي — كل الأدوات تعمل داخل متصفحك، وملفاتك لا تُرفع لأي سيرفر.</div>
+</footer>
+
+<script>
+(function(){
+  var t=document.getElementById('t'), voiceSel=document.getElementById('voice'),
+      rate=document.getElementById('rate'), pitch=document.getElementById('pitch'),
+      warn=document.getElementById('warn'), statusEl=document.getElementById('status'),
+      vHint=document.getElementById('vHint');
+  var synth=window.speechSynthesis, voices=[], arCount=0, current=null;
+
+  if(!synth){
+    warn.innerHTML='<b>متصفحك مش بيدعم تشغيل النص كصوت.</b> جرّب كروم أو سفاري.';
+    warn.hidden=false; return;
+  }
+
+  function fill(){
+    voices=synth.getVoices()||[];
+    if(!voices.length){
+      vHint.textContent='مفيش أصوات متاحة.';
+      warn.innerHTML='<b>مفيش أي صوت متاح على المتصفح ده.</b> الأصوات بتيجي من نظام التشغيل، فلو المتصفح مش لاقي أي صوت، جرّب تفتح الصفحة في كروم أو سفاري على جهاز حقيقي، أو ثبّت صوت عربي من إعدادات الجهاز.';
+      warn.hidden=false;
+      return;
+    }
+    var ar=voices.filter(function(v){ return /^ar/i.test(v.lang); });
+    var rest=voices.filter(function(v){ return !/^ar/i.test(v.lang); });
+    arCount=ar.length;
+    voiceSel.innerHTML='';
+    function opt(v,label){ var o=document.createElement('option'); o.value=v.voiceURI; o.textContent=label; return o; }
+    ar.forEach(function(v){ voiceSel.appendChild(opt(v,'🇪🇬 '+v.name+' ('+v.lang+')')); });
+    rest.forEach(function(v){ voiceSel.appendChild(opt(v,v.name+' ('+v.lang+')')); });
+    if(ar.length){
+      vHint.textContent='فيه '+ar.length+' صوت عربي على جهازك.';
+      warn.hidden=true;
+    }else{
+      vHint.textContent='مفيش صوت عربي على الجهاز.';
+      warn.innerHTML='<b>مفيش صوت عربي مثبّت على الجهاز.</b> الأصوات الموجودة إنجليزي (أو لغات تانية)، فلو شغّلت النص العربي هيطلع بصوت مش عربي. تقدر تنزّل صوت عربي من إعدادات الجهاز (أندرويد: الإعدادات ← إدارة الجهاز ← تحويل النص لكلام ← أصوات جوجل)، وبعدين تفتح الصفحة تاني.';
+      warn.hidden=false;
+    }
+    if(!voiceSel.value && voices.length) voiceSel.selectedIndex=0;
+  }
+
+  fill();
+  if(synth.addEventListener) synth.addEventListener('voiceschanged',fill);
+  else synth.onvoiceschanged=fill;
+  setTimeout(fill,600);
+
+  rate.addEventListener('input',function(){ document.getElementById('rv').textContent=parseFloat(rate.value).toFixed(1)+'×'; });
+  pitch.addEventListener('input',function(){ document.getElementById('pv').textContent=parseFloat(pitch.value).toFixed(1); });
+
+  function chosen(){
+    var uri=voiceSel.value;
+    for(var i=0;i<voices.length;i++) if(voices[i].voiceURI===uri) return voices[i];
+    return null;
+  }
+
+  document.getElementById('play').addEventListener('click',function(){
+    var text=t.value.trim();
+    if(!text){ statusEl.textContent='اكتب نص الأول'; statusEl.hidden=false; return; }
+    synth.cancel();
+    var u=new SpeechSynthesisUtterance(text);
+    var v=chosen();
+    if(v){ u.voice=v; u.lang=v.lang; }
+    u.rate=parseFloat(rate.value); u.pitch=parseFloat(pitch.value);
+    u.onend=function(){ statusEl.textContent='خلص التشغيل'; statusEl.hidden=false; };
+    u.onerror=function(e){ statusEl.textContent='مشكلة في التشغيل: '+(e.error||''); statusEl.hidden=false; };
+    current=u;
+    synth.speak(u);
+    statusEl.textContent='بيتم التشغيل…'; statusEl.hidden=false;
+  });
+  document.getElementById('pause').addEventListener('click',function(){
+    if(synth.paused){ synth.resume(); statusEl.textContent='بيكمل…'; }
+    else { synth.pause(); statusEl.textContent='اتوقف مؤقتًا'; }
+    statusEl.hidden=false;
+  });
+  document.getElementById('stop').addEventListener('click',function(){
+    synth.cancel(); statusEl.textContent='اتوقف'; statusEl.hidden=false;
+  });
+  window.addEventListener('beforeunload',function(){ try{ synth.cancel(); }catch(e){} });
+})();
+</script>
+
+</body>
+</html>
