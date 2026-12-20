@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحويل الأرقام بين العربية والهندية والإنجليزية — أدواتي</title>
+<meta name="description" content="حوّل الأرقام بين ١٢٣ و۱۲۳ و123 في الاتجاهين، داخل المتصفح بدون رفع النص.">
+<link rel="canonical" href="https://aicompass-ar.github.io/adawati/arabic-digits.html">
+<meta property="og:title" content="تحويل الأرقام بين العربية والهندية والإنجليزية — أدواتي">
+<meta property="og:description" content="حوّل الأرقام بين ١٢٣ و۱۲۳ و123 في الاتجاهين، داخل المتصفح بدون رفع النص.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aicompass-ar.github.io/adawati/arabic-digits.html">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d7d70">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="أدواتي">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"تحويل الأرقام بين العربية والهندية والإنجليزية — أدواتي","url":"https://aicompass-ar.github.io/adawati/arabic-digits.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"><path d="M4 7.5h9M18.5 7.5H20M4 16.5h4M13 16.5h7"/><circle cx="15.5" cy="7.5" r="2.3"/><circle cx="10.5" cy="16.5" r="2.3"/></svg></span> أدواتي</a>
+    <nav>
+      <a href="index.html">الرئيسية</a>
+      <a href="tafqeet.html">تفقيط المبالغ</a>
+      <a href="arabic-digits.html">الأرقام</a>
+      <a href="arabic-counter.html">عدّاد عربي</a>
+      <a href="hijri-date.html">هجري وميلادي</a>
+      <a href="arabic-cleanup.html">تنظيف النص</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1>تحويل الأرقام بين العربية والهندية والإنجليزية</h1>
+    <p>حوّل أي أرقام في نصك بين ١٢٣ و۱۲۳ و123 — في الاتجاهين، وأنت بتكتب.</p>
+  </section>
+
+  <section class="panel">
+    <div class="field">
+      <label for="src">النص أو الأرقام</label>
+      <textarea id="src" rows="6" placeholder="الصق النص هنا… مثال: رقم الفاتورة 1250 بتاريخ 2026/12/21" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--card);color:var(--ink);line-height:1.8"></textarea>
+      <span class="hint">بيتحوّل أي رقم في النص: عربي أو هندي أو إنجليزي. الحروف والرموز بتفضل زي ما هي.</span>
+    </div>
+
+    <div class="item">
+      <div class="nm"><b>١٢٣٤٥٦٧٨٩٠ — عربية شرقية</b><small id="oA">—</small></div>
+      <button class="dl" type="button" data-k="a">انسخ</button>
+    </div>
+    <div class="item">
+      <div class="nm"><b>۱۲۳۴۵۶۷۸۹۰ — فارسية / أردية</b><small id="oB">—</small></div>
+      <button class="dl" type="button" data-k="b">انسخ</button>
+    </div>
+    <div class="item">
+      <div class="nm"><b>1234567890 — إنجليزية</b><small id="oC">—</small></div>
+      <button class="dl" type="button" data-k="c">انسخ</button>
+    </div>
+
+    <div class="seg" style="margin-top:14px">
+      <button class="btn small secondary" id="clear">فضّي</button>
+    </div>
+    <div id="status" class="summary" hidden></div>
+  </section>
+
+  <article class="prose">
+    <h2>إيه اللي بتعمله الأداة؟</h2>
+    <p>في العالم العربي بنكتب الأرقام بثلاث طرق: <b>١٢٣</b> (المستخدمة في مصر والسعودية والخليج)، و<b>۱۲۳</b> (المستخدمة في إيران وباكستان وبعض برامج الأوفيس)، و<b>123</b> (الإنجليزية). الأداة بتقرا أي واحدة فيهم وتحوّلها للثلاثة في نفس الوقت، عشان تنقل النص من برنامج لبرنامج من غير ما الأرقام تتلخبط.</p>
+
+    <h2>إزاي تستخدمها؟</h2>
+    <ol>
+      <li>الصق النص أو اكتب الأرقام في الخانة.</li>
+      <li>هتلاقي تحت ثلاث نسخ: عربية شرقية، فارسية، وإنجليزية — كل واحدة بتتحدّث لحظيًا.</li>
+      <li>اضغط «انسخ» جنب النسخة اللي محتاجها.</li>
+    </ol>
+
+    <h2>إمتى تحتاجها؟</h2>
+    <ul>
+      <li>نص عربي فيه أرقام عربية وعايز تحوّله لبرنامج بيفهم الأرقام الإنجليزية بس.</li>
+      <li>ملف إكسل أو وورد ظهرت فيه أرقام بأشكال مختلفة ومحتاج توحّدها.</li>
+      <li>رقم تليفون أو تاريخ أو مبلغ ملزوق من صفحة عربية وظهر بأرقام غريبة.</li>
+      <li>محتوى بتكتبه لمطبعة أو مصمم ومحتاج أرقام بصيغة معيّنة.</li>
+    </ul>
+
+    <h2>حدود لازم تعرفها</h2>
+    <ul>
+      <li>الأداة بتغيّر <b>شكل</b> الرقم مش قيمته: ١٢٣ تبقى 123، وبرضه 123.</li>
+      <li>الأسماء بتلخبط الناس: الأرقام ١٢٣ اللي بنستخدمها في مصر بتتسمى في بعض المراجع «هندية»، واللي بنسميها «هندية» هنا هي الفارسية/الأردية. عشان كده بنسمّي كل شكل بشكل واضح بدل الاسم.</li>
+      <li>الأرقام الرومانية (IV, IX) أو الصينية مش بتتحوّل.</li>
+      <li>الأرقام اللي جوه صورة أو ملف PDF ممسوح مش بتتحوّل — الأداة بتشتغل على النص بس.</li>
+      <li>الأرقام العربية بتتكتب من الشمال لليمين جوه النص العربي، وبعض البرامج القديمة بتعرضها معكوسة.</li>
+    </ul>
+
+    <h2>أسئلة متكررة</h2>
+    <details><summary>هل النص بيتبعت لأي سيرفر؟</summary><p>لأ. التحويل بيحصل جوه الصفحة على جهازك، ومفيش أي إرسال.</p></details>
+    <details><summary>هل بيحوّل الأرقام العربية اللي جوه نص إنجليزي؟</summary><p>أيوه، بيدوّر على أي رقم في النص مهما كانت لغته.</p></details>
+    <details><summary>ليه محتاج الأرقام الفارسية؟</summary><p>لأن برامج وملفات كتير جاية من إيران أو باكستان بتستخدم ۱۲۳، ولما تحوّلها لإنجليزي بتظبط في كل البرامج.</p></details>
+  </article>
+</main>
+
+<script>
+(function(){
+  var A0=0x0660,B0=0x06F0;
+  function toLatin(s){
+    return String(s||'').replace(/[\u0660-\u0669]/g,function(d){return String.fromCharCode(d.charCodeAt(0)-A0+48);})
+      .replace(/[\u06F0-\u06F9]/g,function(d){return String.fromCharCode(d.charCodeAt(0)-B0+48);});
+  }
+  function toArabic(latin){ return latin.replace(/[0-9]/g,function(d){return String.fromCharCode(d.charCodeAt(0)-48+A0);}); }
+  function toPersian(latin){ return latin.replace(/[0-9]/g,function(d){return String.fromCharCode(d.charCodeAt(0)-48+B0);}); }
+
+  var src=document.getElementById('src'),oA=document.getElementById('oA'),oB=document.getElementById('oB'),oC=document.getElementById('oC'),
+      statusEl=document.getElementById('status');
+  var out={a:'',b:'',c:''};
+
+  function render(){
+    var latin=toLatin(src.value);
+    out.c=latin; out.a=toArabic(latin); out.b=toPersian(latin);
+    var digits=(latin.match(/[0-9]/g)||[]).length;
+    oA.textContent=out.a||'—';
+    oB.textContent=out.b||'—';
+    oC.textContent=out.c||'—';
+    if(digits){ statusEl.textContent='عدد الأرقام في النص: '+digits; statusEl.hidden=false; }
+    else statusEl.hidden=true;
+  }
+  src.addEventListener('input',render);
+
+  document.querySelectorAll('button[data-k]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=out[b.getAttribute('data-k')];
+      if(!t){ return; }
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(t).then(function(){ statusEl.textContent='اتنسخ.'; statusEl.hidden=false; },function(){ statusEl.textContent='النسخ مش متاح، حدد النص وانسخه بإيدك.'; statusEl.hidden=false; });
+      }else{ statusEl.textContent='النسخ مش متاح، حدد النص وانسخه بإيدك.'; statusEl.hidden=false; }
+    });
+  });
+
+  document.getElementById('clear').addEventListener('click',function(){ src.value=''; render(); src.focus(); });
+  render();
+})();
+</script>
+<footer class="wrap">
+  <div class="fl">
+    <a href="index.html">الرئيسية</a>
+    <a href="tafqeet.html">تفقيط المبالغ</a>
+    <a href="arabic-digits.html">تحويل الأرقام</a>
+    <a href="arabic-counter.html">عدّاد عربي</a>
+    <a href="hijri-date.html">هجري وميلادي</a>
+    <a href="arabic-cleanup.html">تنظيف النص</a>
+    <a href="about.html">من نحن</a>
+    <a href="privacy.html">الخصوصية</a>
+    <a href="terms.html">الشروط</a>
+  </div>
+  <div>أدواتي — كل الأدوات تعمل داخل متصفحك، وملفاتك لا تُرفع لأي سيرفر.</div>
+</footer>
+</body>
+</html>
