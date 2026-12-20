@@ -134,15 +134,20 @@
     okH=fmtH.resolvedOptions().calendar.indexOf('islamic')===0;
   }catch(e){ okH=false; }
 
-  // حساب تقريبي (حسابي) للهجري — بيستخدم كتقدير أولي ولو المتصفح مش بيدعم أم القرى
-  function tabularH(d){
-    var jd=Math.floor(d.getTime()/86400000)+2440588;
-    var l=jd-1948440+10632, n=Math.floor((l-1)/10631);
-    l=l-10631*n+354;
-    var j=Math.floor((10985-l)/5316)*Math.floor((50*l)/17719)+Math.floor(l/5670)*Math.floor((43*l)/15238);
-    l=l-Math.floor((30-j)/15)*Math.floor((17719*j)/50)-Math.floor(j/16)*Math.floor((15238*j)/43)+29;
-    var m=Math.floor((24*l)/709), dd=l-Math.floor((709*m)/24), yy=30*n+j-30;
-    return {y:yy,m:m+1,d:dd};
+  // تقويم هجري حسابي (مدني) — بديل لو المتصفح مش بيدعم أم القرى. دقته ±يومين
+  var ANCHOR=Date.UTC(622,6,19)/86400000;
+  function civDays(y,m,d){ return d+Math.ceil(29.5*(m-1))+(y-1)*354+Math.floor((3+11*y)/30); }
+  function civilFromDate(dt){
+    var days=Math.floor(dt.getTime()/86400000)-ANCHOR+1;
+    var y=Math.floor(days/354.367)+1;
+    while(civDays(y,1,1)>days) y--;
+    while(civDays(y+1,1,1)<=days) y++;
+    var m=12; while(m>1&&civDays(y,m,1)>days) m--;
+    return {y:y,m:m,d:days-civDays(y,m,1)+1};
+  }
+  function civilToDate(hy,hm,hd){
+    var days=civDays(hy,hm,hd)-civDays(1,1,1);
+    return new Date((ANCHOR+days)*86400000);
   }
   function g2h(d){
     if(okH){
@@ -150,7 +155,7 @@
       fmtH.formatToParts(d).forEach(function(x){ p[x.type]=x.value; });
       return {y:+p.year,m:+p.month,d:+p.day};
     }
-    return tabularH(d);
+    return civilFromDate(d);
   }
   function utc(y,m,d){ return new Date(Date.UTC(y,m-1,d)); }
   function valid(y,m,d,maxDay){
@@ -161,6 +166,7 @@
   }
 
   function h2g(hy,hm,hd){
+    if(!okH) return civilToDate(hy,hm,hd);
     var approx=Math.round((hy-1)*354.367+((hm-1)*29.53)+(hd-1));
     var base=utc(622,7,19);
     var est=new Date(base.getTime()+approx*86400000);
@@ -171,6 +177,8 @@
     }
     return null;
   }
+  window.__hijriCivil={g2h:civilFromDate,h2g:civilToDate};
+
 
   function show(main,sub){ outTxt.textContent=main; outSub.textContent=sub||''; out.hidden=false; errEl.hidden=true; }
 
