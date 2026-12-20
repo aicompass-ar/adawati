@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحويل Word إلى PDF مجانًا بدون رفع — أدواتي</title>
+<meta name="description" content="حوّل ملف Word (docx) إلى PDF داخل متصفحك بدون رفع أي ملف. يدعم العناوين والقوائم والجداول والصور، والنتيجة PDF جاهز للمشاركة.">
+<link rel="canonical" href="https://aicompass-ar.github.io/adawati/word-to-pdf.html">
+<meta property="og:title" content="تحويل Word إلى PDF مجانًا بدون رفع — أدواتي">
+<meta property="og:description" content="حوّل docx إلى PDF داخل المتصفح، بدون رفع ملفاتك.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aicompass-ar.github.io/adawati/word-to-pdf.html">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d7d70">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="أدواتي">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"تحويل Word إلى PDF — أدواتي","url":"https://aicompass-ar.github.io/adawati/word-to-pdf.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"><path d="M4 7.5h9M18.5 7.5H20M4 16.5h4M13 16.5h7"/><circle cx="15.5" cy="7.5" r="2.3"/><circle cx="10.5" cy="16.5" r="2.3"/></svg></span> أدواتي</a>
+    <nav>
+      <a href="compress-images.html">ضغط الصور</a>
+      <a href="images-to-pdf.html">صور إلى PDF</a>
+      <a href="pdf-tools.html">PDF</a>
+      <a href="compress-pdf.html">ضغط PDF</a>
+      <a href="pdf-to-images.html">PDF إلى صور</a>
+      <a href="crop-rotate.html">قص وتدوير</a>
+      <a href="heic-to-jpg.html">HEIC</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>تحويل Word إلى PDF</h1>
+    <p>اختار ملف Word بصيغة docx، وهيتحوّل إلى PDF داخل متصفحك. الملف مش بيترفع لأي سيرفر، وبيشتغل حتى بعد فصل الإنترنت.</p>
+  </section>
+
+  <section class="panel">
+    <label class="drop" id="drop">
+      <strong>اضغط لاختيار ملف Word</strong>
+      <span>docx فقط — ملف واحد في المرة</span>
+      <input type="file" id="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+    </label>
+
+    <div class="field" id="fileInfo" hidden>
+      <div class="summary" id="srcName"></div>
+    </div>
+
+    <button class="btn" id="go" disabled>حوّل إلى PDF</button>
+
+    <div id="status" class="summary" hidden></div>
+    <div id="out" style="margin-top:12px"></div>
+    <div id="err" class="err" hidden></div>
+
+    <div class="note"><b>قبل ما تبدأ:</b> التحويل بيحافظ على النص والعناوين والقوائم والجداول والصور، لكن التخطيط المعقد (أعمدة، مربعات نص، رأس وتذييل، ترقيم تلقائي) مش بيطلع زي الأصل بالظبط. لو المستند فيه تنسيق معقد، راجع الـPDF قبل ما تبعته.</div>
+  </section>
+
+  <article class="prose">
+    <h2>كيف تحوّل ملف Word إلى PDF؟</h2>
+    <ol>
+      <li>اضغط على المربع فوق واختار ملف <code>docx</code> من جهازك (أو اسحبه وأفلته).</li>
+      <li>اضغط «حوّل إلى PDF» واستنى شريط التقدم يخلص. المستندات الطويلة تاخد وقت أطول على الموبايل.</li>
+      <li>اضغط «تنزيل PDF» وهتلاقي الملف في التنزيلات، وتقدر تفتحه بأي برنامج.</li>
+    </ol>
+
+    <h2>إيه اللي بيطلع زي الأصل وإيه اللي لأ؟</h2>
+    <ul>
+      <li><b>بيطلع صح:</b> النص العربي والإنجليزي، العناوين، الفقرات، القوائم النقطية والمرقمة، الجداول البسيطة، والصور المدرجة.</li>
+      <li><b>مش بيطلع زي الأصل:</b> الأعمدة المتعددة، مربعات النص العائمة، رأس وتذييل الصفحة، الحواشي، والترقيم التلقائي للصفحات.</li>
+      <li><b>ملاحظة مهمة:</b> الـPDF بيطلع صفحاته صور عالية الدقة، فالنص مش قابل للتحديد أو البحث جوه الـPDF. ده مقصود عشان العربي يطلع بنفس شكله بالظبط.</li>
+      <li><b>الصيغة:</b> ملفات <code>.doc</code> القديمة مش مدعومة — افتحها في Word واحفظها <code>.docx</code> الأول.</li>
+    </ul>
+
+    <h2>أسئلة متكررة</h2>
+    <details><summary>هل ملفي بيترفع على سيرفر؟</summary><p>لأ. التحويل كله بيحصل جوه المتصفح على جهازك، ومفيش أي إرسال لأي مكان. تقدر تفصل الإنترنت بعد ما الصفحة تفتح.</p></details>
+    <details><summary>هل فيه حد لحجم الملف؟</summary><p>مفيش حد من جهتنا، لكن الملفات الكبيرة جدًا (فوق ١٠ ميجا) ممكن تكون بطيئة على الموبايل لأن المعالجة على جهازك.</p></details>
+    <details><summary>ليه النص مش قابل للتحديد في الـPDF؟</summary><p>عشان نضمن إن العربي يطلع بنفس شكله، بنرسم كل صفحة كصورة عالية الدقة. لو محتاج نص قابل للتحديد، ده مش الحل المناسب حاليًا.</p></details>
+    <details><summary>هل بيشتغل من الموبايل؟</summary><p>أيوه، من كروم على الأندرويد وسفاري على الآيفون.</p></details>
+  </article>
+</main>
+
+<footer class="wrap">
+  <div class="fl">
+    <a href="index.html">الرئيسية</a>
+    <a href="pdf-to-word.html">PDF إلى Word</a>
+    <a href="pdf-to-images.html">PDF إلى صور</a>
+    <a href="images-to-pdf.html">صور إلى PDF</a>
+  </div>
+  <div>أدواتي — كل الأدوات تعمل داخل متصفحك، وملفاتك لا تُرفع لأي سيرفر.</div>
+</footer>
+
+<script src="mammoth.browser.min.js"></script>
+<script src="html2canvas.min.js"></script>
+<script src="jspdf.umd.min.js"></script>
+<script>
+(function(){
+  var input=document.getElementById('file'), drop=document.getElementById('drop'),
+      go=document.getElementById('go'), statusEl=document.getElementById('status'),
+      out=document.getElementById('out'), errEl=document.getElementById('err'),
+      fileInfo=document.getElementById('fileInfo'), srcName=document.getElementById('srcName');
+  var file=null, busy=false;
+
+  function fmt(n){
+    if(n<1024) return n+' بايت';
+    if(n<1048576) return (n/1024).toFixed(n<10240?1:0)+' ك.ب';
+    return (n/1048576).toFixed(1)+' م.ب';
+  }
+  function show(el){ el.hidden=false; }
+  function hide(el){ el.hidden=true; }
+  function err(msg){ errEl.textContent=msg; show(errEl); hide(statusEl); }
+
+  function setFile(f){
+    if(!f) return;
+    if(!/\.docx$/i.test(f.name)){ err('الملف لازم يكون بصيغة docx. لو عندك ملف doc قديم، افتحه في Word واحفظه docx.'); return; }
+    file=f; hide(errEl); hide(statusEl); out.innerHTML='';
+    srcName.textContent=f.name+' · '+fmt(f.size);
+    show(fileInfo); go.disabled=false;
+  }
+
+  input.addEventListener('change',function(e){ if(e.target.files[0]) setFile(e.target.files[0]); input.value=''; });
+  ['dragenter','dragover'].forEach(function(ev){ drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('drag')}) });
+  ['dragleave','drop'].forEach(function(ev){ drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('drag')}) });
+  drop.addEventListener('drop',function(e){ if(e.dataTransfer&&e.dataTransfer.files[0]) setFile(e.dataTransfer.files[0]); });
+
+  function progress(p,text){
+    if(window.AdawatiProgress){ window.AdawatiProgress.set(p,text); }
+  }
+
+  function pageSlices(canvas,pageH){
+    var pages=[], y=0;
+    while(y<canvas.height){
+      var h=Math.min(pageH,canvas.height-y);
+      var c=document.createElement('canvas');
+      c.width=canvas.width; c.height=h;
+      c.getContext('2d').drawImage(canvas,0,y,canvas.width,h,0,0,canvas.width,h);
+      pages.push(c); y+=h;
+    }
+    return pages;
+  }
+
+  go.addEventListener('click',async function(){
+    if(!file||busy) return;
+    busy=true; go.disabled=true; hide(errEl); hide(statusEl); out.innerHTML='';
+    if(window.AdawatiProgress) window.AdawatiProgress.show('بيتم قراءة ملف Word…');
+    try{
+      progress(0.05,'بيتم قراءة ملف Word…');
+      var buf=await file.arrayBuffer();
+      progress(0.15,'بيتم تجهيز المحتوى…');
+      var res=await mammoth.convertToHtml({arrayBuffer:buf},{includeDefaultStyleMap:true});
+      var html=res.value||'';
+      if(!html.trim()) throw new Error('المستند فاضي أو مش مقروء.');
+      progress(0.3,'بيتم تجهيز الصفحات…');
+
+      var box=document.createElement('div');
+      box.setAttribute('dir','auto');
+      box.style.cssText='position:fixed;inset-inline-start:-9999px;top:0;width:794px;padding:56px 56px;background:#fff;color:#111;font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,Arial,sans-serif;font-size:16px;line-height:1.9;box-sizing:border-box';
+      box.innerHTML='<style>.docx-render img{max-width:100%;height:auto} .docx-render table{border-collapse:collapse;width:100%} .docx-render td,.docx-render th{border:1px solid #999;padding:6px 8px} .docx-render h1{font-size:26px} .docx-render h2{font-size:22px} .docx-render h3{font-size:19px} .docx-render ul,.docx-render ol{padding-inline-start:26px}</style>'+html;
+      box.className='docx-render';
+      document.body.appendChild(box);
+      await new Promise(function(r){ setTimeout(r,120); });
+
+      progress(0.45,'بيتم تجهيز الصفحات…');
+      var canvas=await html2canvas(box,{backgroundColor:'#ffffff',scale:1.6,logging:false,useCORS:true,windowWidth:794});
+      box.remove();
+
+      var pageH=Math.round(794*(297/210));
+      var pages=pageSlices(canvas,pageH);
+      var jsPDF=window.jspdf.jsPDF;
+      var pdf=new jsPDF({unit:'mm',format:'a4',orientation:'portrait'});
+      for(var i=0;i<pages.length;i++){
+        progress(0.5+0.45*(i/pages.length),'بيتم إنشاء الصفحة '+(i+1)+' من '+pages.length+'…');
+        if(i>0) pdf.addPage();
+        var img=pages[i].toDataURL('image/jpeg',0.92);
+        pdf.addImage(img,'JPEG',0,0,210,297,undefined,'FAST');
+        await new Promise(function(r){ setTimeout(r,0); });
+      }
+      progress(0.98,'بيتم تجهيز ملف التنزيل…');
+      var blob=pdf.output('blob');
+      var url=URL.createObjectURL(blob);
+      var a=document.createElement('a');
+      a.className='btn'; a.href=url;
+      a.download=file.name.replace(/\.docx$/i,'')+'.pdf';
+      a.textContent='تنزيل PDF ('+fmt(blob.size)+' · '+pages.length+' صفحة)';
+      out.appendChild(a);
+      statusEl.innerHTML='تم التحويل · '+pages.length+' صفحة · '+fmt(blob.size);
+      show(statusEl);
+      if(window.AdawatiProgress) window.AdawatiProgress.hide();
+    }catch(ex){
+      err('حصلت مشكلة: '+(ex&&ex.message?ex.message:'مش معروف')+'. جرّب ملف أصغر أو تأكد إنه docx سليم.');
+      if(window.AdawatiProgress) window.AdawatiProgress.hide();
+    }finally{
+      busy=false; go.disabled=!file;
+    }
+  });
+})();
+</script>
+</body>
+</html>
