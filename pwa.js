@@ -329,7 +329,11 @@
     var pending=null;
     function start(text){
       clearTimeout(pending);
-      pending=setTimeout(function(){ showProgress(text); },350);
+      pending=setTimeout(function(){
+        // متعرضش الشريط لو النتيجة ظهرت خلاص
+        if(document.querySelector('a[download],.summary:not([hidden]),.result:not([hidden]),.err:not([hidden])')) return;
+        showProgress(text);
+      },350);
     }
     document.addEventListener('change',function(e){
       var t=e.target;
