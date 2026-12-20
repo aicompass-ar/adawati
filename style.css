@@ -81,6 +81,10 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:18px 0 34px;colo
 img,canvas{background:var(--img-bg)}
 footer a{color:var(--muted);text-decoration:none}
 footer .fl{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
+footer .fsites{margin-top:4px;padding-top:12px;border-top:1px dashed var(--line);font-size:13px;gap:10px 14px}
+footer .fsites .fsl{color:var(--muted)}
+footer .fsites a{color:var(--accent-dark);font-weight:700;text-decoration:none;border-bottom:1px solid transparent}
+footer .fsites a:hover,footer .fsites a:focus-visible{border-bottom-color:var(--accent-dark)}
 .err{color:var(--err-ink);font-size:14px;margin-top:10px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .logo svg{width:18px;height:18px;display:block}
