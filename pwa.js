@@ -661,6 +661,7 @@
       if(!hits.length){
         showPanel('<div class="hs-empty"><b>مفيش أداة بالاسم ده</b><span>جرّب: ضغط · PDF · Word · قص · نص</span></div>');
         filterCards('');   // keep the full grid visible instead of an empty page
+        return;
       }else{
         showPanel(hits.map(item).join(''));
       }
