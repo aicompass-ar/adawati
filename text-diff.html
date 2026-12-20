@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مقارنة نصين وإظهار الفروق مجانًا — أدواتي</title>
+<meta name="description" content="قارن نصين سطر بسطر وشوف المضاف والمحذوف بالألوان، داخل المتصفح بدون رفع أو حساب.">
+<link rel="canonical" href="https://aicompass-ar.github.io/adawati/text-diff.html">
+<meta property="og:title" content="مقارنة نصين وإظهار الفروق مجانًا — أدواتي">
+<meta property="og:description" content="قارن نصين سطر بسطر وشوف المضاف والمحذوف بالألوان، داخل المتصفح بدون رفع أو حساب.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aicompass-ar.github.io/adawati/text-diff.html">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d7d70">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="أدواتي">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"مقارنة نصين وإظهار الفروق مجانًا — أدواتي","url":"https://aicompass-ar.github.io/adawati/text-diff.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"><path d="M4 7.5h9M18.5 7.5H20M4 16.5h4M13 16.5h7"/><circle cx="15.5" cy="7.5" r="2.3"/><circle cx="10.5" cy="16.5" r="2.3"/></svg></span> أدواتي</a>
+    <nav>
+      <a href="compress-images.html">ضغط الصور</a>
+      <a href="images-to-pdf.html">صور إلى PDF</a>
+      <a href="pdf-tools.html">PDF</a>
+      <a href="compress-pdf.html">ضغط PDF</a>
+      <a href="pdf-to-images.html">PDF إلى صور</a>
+      <a href="crop-rotate.html">قص وتدوير</a>
+      <a href="heic-to-jpg.html">HEIC</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>مقارنة نصين</h1>
+    <p>الصق النسختين وشوف الفروق سطر بسطر — كله على جهازك.</p>
+  </section>
+
+  <section class="panel">
+    <div class="field">
+      <label for="a">النص الأصلي</label>
+      <textarea id="a" rows="7" placeholder="الصق النسخة القديمة…" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--card);color:var(--ink);line-height:1.8"></textarea>
+    </div>
+    <div class="field">
+      <label for="b">النص الجديد</label>
+      <textarea id="b" rows="7" placeholder="الصق النسخة الجديدة…" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--card);color:var(--ink);line-height:1.8"></textarea>
+    </div>
+    <div class="seg">
+      <button class="btn small" id="go">قارن</button>
+      <button class="btn small secondary" id="swap">بدّل النصين</button>
+      <button class="btn small secondary" id="clear">فضّي</button>
+    </div>
+    <div id="stats" class="summary" hidden></div>
+    <div id="diff" class="diff-box" hidden></div>
+    <div class="seg" id="dlWrap" hidden><button class="btn small secondary" id="dl">نزّل الفروق txt</button></div>
+    <div id="err" class="err" hidden></div>
+  </section>
+
+  <article class="prose">
+    <h2>كيف تقارن نصين؟</h2>
+    <ol>
+      <li>الصق النسخة القديمة في الأول والجديدة في الثاني.</li>
+      <li>اضغط «قارن» — الأسطر المتغيرة بتظهر بالأخضر (مضاف) والأحمر (محذوف).</li>
+      <li>تقدر تنزّل نتيجة المقارنة كملف نصي.</li>
+    </ol>
+
+    <h2>إمتى تحتاجها؟</h2>
+    <ul>
+      <li>عقد أو مستند اتعدّل وعايز تعرف إيه اللي اتغير بالظبط.</li>
+      <li>مراجعة ترجمة أو مقال بين نسختين.</li>
+      <li>مقارنة قائمة أسعار أو أسماء بين ملفين.</li>
+    </ul>
+
+    <h2>حدود لازم تعرفها</h2>
+    <ul>
+      <li>المقارنة <b>سطر بسطر</b>، مش كلمة بكلمة. سطر اتغير حرف واحد بيظهر كسطر محذوف وسطر مضاف.</li>
+      <li>المسافات الزيادة في آخر السطر بتعتبر فرق — نظّف النصين الأول لو مش عايز ده.</li>
+      <li>المقارنة بتشتغل على النص اللي في المتصفح، مفيش أي رفع أو حفظ.</li>
+    </ul>
+
+    <h2>أسئلة متكررة</h2>
+    <details><summary>هل ملفاتي بتترفع على سيرفر؟</summary><p>لأ. كل العمل بيحصل جوه المتصفح على جهازك، ومفيش أي إرسال. تقدر تفصل الإنترنت بعد فتح الصفحة.</p></details>
+    <details><summary>هل فيه حد لحجم الملف؟</summary><p>مفيش حد من جهتنا. الحد الحقيقي هو ذاكرة جهازك، والملفات الكبيرة جدًا ممكن تبطئ الموبايل.</p></details>
+  </article>
+</main>
+
+<footer class="wrap">
+  <div class="fl">
+    <a href="index.html">الرئيسية</a>
+    <a href="text-lines.html">ترتيب الأسطر</a>
+    <a href="word-counter.html">عدّاد الكلمات</a>
+    <a href="text-case.html">حالة النص</a>
+  </div>
+  <div>أدواتي — كل الأدوات تعمل داخل متصفحك، وملفاتك لا تُرفع لأي سيرفر.</div>
+</footer>
+
+<script>
+(function(){
+  var A=document.getElementById('a'), B=document.getElementById('b'),
+      box=document.getElementById('diff'), stats=document.getElementById('stats'),
+      errEl=document.getElementById('err'), dlWrap=document.getElementById('dlWrap');
+  var last=[];
+  function err(m){ errEl.textContent=m; errEl.hidden=false; }
+  function lines(el){ return el.value.replace(/\r/g,'').split('\n'); }
+
+  function lcs(a,b){
+    var n=a.length,m=b.length;
+    var dp=[]; for(var i=0;i<=n;i++){ dp.push(new Array(m+1).fill(0)); }
+    for(var i2=n-1;i2>=0;i2--){
+      for(var j2=m-1;j2>=0;j2--){
+        dp[i2][j2] = a[i2]===b[j2] ? dp[i2+1][j2+1]+1 : Math.max(dp[i2+1][j2],dp[i2][j2+1]);
+      }
+    }
+    var out=[], i=0, j=0;
+    while(i<n && j<m){
+      if(a[i]===b[j]){ out.push(['=',a[i]]); i++; j++; }
+      else if(dp[i+1][j] >= dp[i][j+1]){ out.push(['-',a[i]]); i++; }
+      else { out.push(['+',b[j]]); j++; }
+    }
+    while(i<n){ out.push(['-',a[i]]); i++; }
+    while(j<m){ out.push(['+',b[j]]); j++; }
+    return out;
+  }
+
+  document.getElementById('go').addEventListener('click',function(){
+    errEl.hidden=true;
+    var a=lines(A), b=lines(B);
+    if(!a.join('').trim() && !b.join('').trim()){ err('اكتب نص في الخانتين الأول.'); return; }
+    if(a.length*b.length>250000){ err('النصين طويلين جدًا للمقارنة في المتصفح — قسّمهم لأجزاء أصغر.'); return; }
+    var d=lcs(a,b);
+    var add=0, del=0;
+    box.innerHTML=d.map(function(x){
+      if(x[0]==='+'){ add++; return '<div class="d-add">+ '+escapeHtml(x[1])+'</div>'; }
+      if(x[0]==='-'){ del++; return '<div class="d-del">− '+escapeHtml(x[1])+'</div>'; }
+      return '<div class="d-same">'+escapeHtml(x[1])+'</div>';
+    }).join('');
+    box.hidden=false;
+    stats.innerHTML='<b style="color:#0a5f55">'+add+' سطر مضاف</b> · <b style="color:#b42318">'+del+' سطر محذوف</b> · '+(d.length-add-del)+' سطر زي ما هو';
+    stats.hidden=false;
+    last=d;
+    dlWrap.hidden=false;
+  });
+
+  function escapeHtml(s){ return String(s).replace(/[&<>]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); }
+
+  document.getElementById('swap').addEventListener('click',function(){
+    var t=A.value; A.value=B.value; B.value=t;
+  });
+  document.getElementById('clear').addEventListener('click',function(){
+    A.value=''; B.value=''; box.innerHTML=''; box.hidden=true; stats.hidden=true; dlWrap.hidden=true;
+  });
+  document.getElementById('dl').addEventListener('click',function(){
+    var txt=last.map(function(x){ return (x[0]==='='?'  ':x[0]==='+'?'+ ':'- ')+x[1]; }).join('\n');
+    var blob=new Blob([txt],{type:'text/plain;charset=utf-8'});
+    var a=document.createElement('a'); a.className='btn'; a.href=URL.createObjectURL(blob);
+    a.download='diff.txt'; a.textContent='تنزيل'; a.click();
+  });
+})();
+</script>
+
+</body>
+</html>
