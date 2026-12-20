@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تنظيف النص العربي — أدواتي</title>
+<meta name="description" content="شيل التشكيل والتطويل، وحّد الهمزات والألف، ونظّف المسافات في نص عربي واحد أو دفعة نصوص.">
+<link rel="canonical" href="https://aicompass-ar.github.io/adawati/arabic-cleanup.html">
+<meta property="og:title" content="تنظيف النص العربي — أدواتي">
+<meta property="og:description" content="شيل التشكيل والتطويل، وحّد الهمزات والألف، ونظّف المسافات في نص عربي واحد أو دفعة نصوص.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aicompass-ar.github.io/adawati/arabic-cleanup.html">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d7d70">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="أدواتي">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"تنظيف النص العربي — أدواتي","url":"https://aicompass-ar.github.io/adawati/arabic-cleanup.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"><path d="M4 7.5h9M18.5 7.5H20M4 16.5h4M13 16.5h7"/><circle cx="15.5" cy="7.5" r="2.3"/><circle cx="10.5" cy="16.5" r="2.3"/></svg></span> أدواتي</a>
+    <nav>
+      <a href="index.html">الرئيسية</a>
+      <a href="tafqeet.html">تفقيط المبالغ</a>
+      <a href="arabic-digits.html">الأرقام</a>
+      <a href="arabic-counter.html">عدّاد عربي</a>
+      <a href="hijri-date.html">هجري وميلادي</a>
+      <a href="arabic-cleanup.html">تنظيف النص</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1>تنظيف النص العربي</h1>
+    <p>شيل التشكيل والتطويل، وحّد الهمزات والألف، ونظّف المسافات — في نص واحد أو نص طويل.</p>
+  </section>
+
+  <section class="panel">
+    <div class="field">
+      <label for="t">النص الأصلي</label>
+      <textarea id="t" rows="8" placeholder="الصق النص هنا…" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--card);color:var(--ink);line-height:1.9"></textarea>
+    </div>
+
+    <div class="field">
+      <label>خيارات التنظيف</label>
+      <div class="seg">
+        <label><input type="checkbox" data-k="tashkeel" checked> إزالة التشكيل</label>
+        <label><input type="checkbox" data-k="tatweel" checked> إزالة التطويل ـــ</label>
+        <label><input type="checkbox" data-k="alef" checked> توحيد الألف (أ إ آ ٱ ← ا)</label>
+        <label><input type="checkbox" data-k="hamza" checked> توحيد الهمزة (ؤ ← و، ئ ← ي)</label>
+        <label><input type="checkbox" data-k="maqsura"> الألف المقصورة (ى ← ي)</label>
+        <label><input type="checkbox" data-k="marbuta"> التاء المربوطة (ة ← ه)</label>
+        <label><input type="checkbox" data-k="spaces" checked> تنظيف المسافات الزائدة</label>
+        <label><input type="checkbox" data-k="blank"> حذف الأسطر الفارغة</label>
+        <label><input type="checkbox" data-k="hidden" checked> حذف المحارف الخفية</label>
+        <label><input type="checkbox" data-k="digits"> تحويل الأرقام العربية لإنجليزية</label>
+      </div>
+    </div>
+
+    <button class="btn" id="go">نظّف النص</button>
+
+    <div id="out" class="result" hidden>
+      <div class="result-txt" id="outTxt"></div>
+      <div class="result-sub" id="outSub"></div>
+      <div class="seg" style="margin-top:12px">
+        <button class="btn small secondary" id="copy">انسخ الناتج</button>
+        <button class="btn small secondary" id="useAsInput">خليه هو الأصل</button>
+      </div>
+    </div>
+    <div id="err" class="err" hidden></div>
+  </section>
+
+  <article class="prose">
+    <h2>إيه اللي بتعمله الأداة؟</h2>
+    <p>بتاخد نص عربي ملخبط — جاي من وورد أو من صفحة ويب أو من PDF — وتنضّفه: تشيل التشكيل والتطويل، توحّد أشكال الألف والهمزة، تلمّ المسافات المكرّرة، وتحذف المحارف الخفية اللي مش بتتشاف بس بتلخبط البحث والنسخ.</p>
+
+    <h2>إزاي تستخدمها؟</h2>
+    <ol>
+      <li>الصق النص في الخانة.</li>
+      <li>اختار اللي عايز تعمله — كل خيار مستقل، وتقدر تسيب الباقي.</li>
+      <li>اضغط «نظّف النص»، وبعدها «انسخ الناتج». لو عايز تنظّف على مراحل، اضغط «خليه هو الأصل» وطبّق خيار تاني.</li>
+    </ol>
+
+    <h2>إمتى تحتاجها؟</h2>
+    <ul>
+      <li>نص عربي فيه تشكيل وعايز تحوّله لنص بسيط للبحث أو للنسخ.</li>
+      <li>مقارنة نسختين من نفس النص، والفرق بينهم همزات وألفات بس.</li>
+      <li>نص ملزوق من PDF فيه مسافات غريبة و«ـــ» وسط الكلمات.</li>
+      <li>تجهيز نص لمحرّر أو نظام قديم مش بيستقبل التشكيل.</li>
+    </ul>
+
+    <h2>حدود لازم تعرفها</h2>
+    <ul>
+      <li>التشكيل بيغيّر المعنى أحيانًا: «عَلِم» و«عِلْم» مش زي «علم». شيله بس لو مش مهم.</li>
+      <li>«توحيد الألف» بيصلح البحث والفرز، لكنه بيغيّر الكتابة الصحيحة («إلى» تبقى «الي» لو فعّلت كمان الألف المقصورة).</li>
+      <li>«التاء المربوطة ← هاء» مطفية افتراضيًا لأنها بتغيّر الكلمات الصح («مدرسة» تبقى «مدرسه»).</li>
+      <li>الأداة مش مصحح إملائي ولا نحوي — بتنضّف الشكل بس.</li>
+      <li>مفيش حفظ ولا إرسال: النص بيفضل في الصفحة على جهازك.</li>
+    </ul>
+
+    <h2>أسئلة متكررة</h2>
+    <details><summary>هل النص بيتبعت لأي سيرفر؟</summary><p>لأ. كل التنظيف بيحصل جوه المتصفح على جهازك.</p></details>
+    <details><summary>ليه عدد الأحرف قل؟</summary><p>لأن التشكيل والتطويل والمسافات الزيادة اتشالوا. الرقم اللي تحت الناتج بيقولك كام محرف اتشال.</p></details>
+    <details><summary>هل بيمسح النص الأصلي؟</summary><p>لأ. الأصل بيفضل في الخانة، والناتج لوحده تحتها.</p></details>
+  </article>
+</main>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var t=$('t'),out=$('out'),outTxt=$('outTxt'),outSub=$('outSub'),errEl=$('err');
+  function on(k){ var el=document.querySelector('input[data-k="'+k+'"]'); return el&&el.checked; }
+
+  function clean(s){
+    var before=s.length;
+    if(on('hidden')) s=s.replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u2064\uFEFF\u00AD]/g,'');
+    if(on('tashkeel')) s=s.replace(/[\u064B-\u0652\u0670\u0653-\u0655]/g,'');
+    if(on('tatweel')) s=s.replace(/\u0640/g,'');
+    if(on('alef')) s=s.replace(/[\u0622\u0623\u0625\u0671]/g,'\u0627');
+    if(on('hamza')) s=s.replace(/\u0624/g,'\u0648').replace(/\u0626/g,'\u064A');
+    if(on('maqsura')) s=s.replace(/\u0649/g,'\u064A');
+    if(on('marbuta')) s=s.replace(/\u0629/g,'\u0647');
+    if(on('digits')) s=s.replace(/[\u0660-\u0669]/g,function(d){return String.fromCharCode(d.charCodeAt(0)-0x0660+48);})
+                      .replace(/[\u06F0-\u06F9]/g,function(d){return String.fromCharCode(d.charCodeAt(0)-0x06F0+48);});
+    if(on('spaces')){
+      s=s.replace(/[ \t\u00A0]+/g,' ').replace(/ *\n */g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+    }
+    if(on('blank')) s=s.split('\n').filter(function(l){return l.trim().length;}).join('\n');
+    return {text:s,removed:Math.max(0,before-s.length)};
+  }
+
+  $('go').addEventListener('click',function(){
+    errEl.hidden=true;
+    if(!t.value.trim()){ errEl.textContent='الصق نص الأول.'; errEl.hidden=false; out.hidden=true; return; }
+    var r=clean(t.value);
+    outTxt.textContent=r.text;
+    outSub.textContent='اتشال '+r.removed+' محرف · الطول بعد التنظيف '+r.text.length;
+    out.hidden=false;
+  });
+
+  $('copy').addEventListener('click',function(){
+    var v=outTxt.textContent;
+    if(!v) return;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(v).then(function(){ outSub.textContent='اتنسخ الناتج.'; },function(){ outSub.textContent='النسخ مش متاح، حدد النص وانسخه بإيدك.'; });
+    }else{ outSub.textContent='النسخ مش متاح، حدد النص وانسخه بإيدك.'; }
+  });
+
+  $('useAsInput').addEventListener('click',function(){
+    if(!outTxt.textContent) return;
+    t.value=outTxt.textContent; out.hidden=true; t.focus();
+  });
+})();
+</script>
+<footer class="wrap">
+  <div class="fl">
+    <a href="index.html">الرئيسية</a>
+    <a href="tafqeet.html">تفقيط المبالغ</a>
+    <a href="arabic-digits.html">تحويل الأرقام</a>
+    <a href="arabic-counter.html">عدّاد عربي</a>
+    <a href="hijri-date.html">هجري وميلادي</a>
+    <a href="arabic-cleanup.html">تنظيف النص</a>
+    <a href="about.html">من نحن</a>
+    <a href="privacy.html">الخصوصية</a>
+    <a href="terms.html">الشروط</a>
+  </div>
+  <div>أدواتي — كل الأدوات تعمل داخل متصفحك، وملفاتك لا تُرفع لأي سيرفر.</div>
+</footer>
+</body>
+</html>
