@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عدّاد الحروف والكلمات العربي — أدواتي</title>
+<meta name="description" content="عدّ الحروف والكلمات والأسطر في النص العربي بدقة، مع حروف بدون مسافات ووقت القراءة.">
+<link rel="canonical" href="https://aicompass-ar.github.io/adawati/arabic-counter.html">
+<meta property="og:title" content="عدّاد الحروف والكلمات العربي — أدواتي">
+<meta property="og:description" content="عدّ الحروف والكلمات والأسطر في النص العربي بدقة، مع حروف بدون مسافات ووقت القراءة.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aicompass-ar.github.io/adawati/arabic-counter.html">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d7d70">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="أدواتي">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"عدّاد الحروف والكلمات العربي — أدواتي","url":"https://aicompass-ar.github.io/adawati/arabic-counter.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"><path d="M4 7.5h9M18.5 7.5H20M4 16.5h4M13 16.5h7"/><circle cx="15.5" cy="7.5" r="2.3"/><circle cx="10.5" cy="16.5" r="2.3"/></svg></span> أدواتي</a>
+    <nav>
+      <a href="index.html">الرئيسية</a>
+      <a href="tafqeet.html">تفقيط المبالغ</a>
+      <a href="arabic-digits.html">الأرقام</a>
+      <a href="arabic-counter.html">عدّاد عربي</a>
+      <a href="hijri-date.html">هجري وميلادي</a>
+      <a href="arabic-cleanup.html">تنظيف النص</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1>عدّاد الحروف والكلمات العربي</h1>
+    <p>الصق النص، وشوف فورًا: كلمات، حروف، حروف عربية بس، كلمات فريدة، وأسطر.</p>
+  </section>
+
+  <section class="panel">
+    <div class="field">
+      <label for="t">النص</label>
+      <textarea id="t" rows="9" placeholder="اكتب أو الصق النص العربي هنا…" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--card);color:var(--ink);line-height:1.9"></textarea>
+    </div>
+
+    <div class="grid" style="margin:8px 0 0">
+      <div class="card"><h3 style="margin:0;font-size:15px">الكلمات</h3><p class="stat" id="cWords">0</p></div>
+      <div class="card"><h3 style="margin:0;font-size:15px">الحروف (بدون مسافات)</h3><p class="stat" id="cChars">0</p></div>
+      <div class="card"><h3 style="margin:0;font-size:15px">حروف عربية فقط</h3><p class="stat" id="cArabic">0</p></div>
+      <div class="card"><h3 style="margin:0;font-size:15px">كلمات فريدة</h3><p class="stat" id="cUnique">0</p></div>
+      <div class="card"><h3 style="margin:0;font-size:15px">الأسطر</h3><p class="stat" id="cLines">0</p></div>
+      <div class="card"><h3 style="margin:0;font-size:15px">وقت القراءة</h3><p class="stat" id="cRead">0 د</p></div>
+    </div>
+
+    <div class="seg" style="margin-top:14px">
+      <button class="btn small secondary" id="copy">انسخ النص</button>
+      <button class="btn small secondary" id="clear">فضّي</button>
+    </div>
+    <div id="status" class="summary" hidden></div>
+  </section>
+
+  <article class="prose">
+    <h2>إيه اللي الأداة بتحسبه بالظبط؟</h2>
+    <ul>
+      <li><b>الكلمات:</b> بتقسم النص على المسافات والأسطر، وأي جزء فيه حرف أو رقم بيتحسب كلمة.</li>
+      <li><b>الحروف (بدون مسافات):</b> كل المحارف اللي مش مسافة — حروف وأرقام ورموز ترقيم.</li>
+      <li><b>حروف عربية فقط:</b> الحروف من ا لـ ي بس، من غير أرقام ولا رموز ولا حروف إنجليزية.</li>
+      <li><b>كلمات فريدة:</b> عدد الكلمات المختلفة بعد تجاهل التشكيل والهمزات (أ/إ/آ = ا) — مفيد لمعرفة تنوّع النص.</li>
+      <li><b>الأسطر:</b> الأسطر اللي فيها محتوى فعلي.</li>
+      <li><b>وقت القراءة:</b> على أساس ٢٠٠ كلمة في الدقيقة.</li>
+    </ul>
+
+    <h2>إزاي تستخدمها؟</h2>
+    <ol>
+      <li>الصق النص في الخانة، والعدّ بيتحدّث وأنت بتكتب.</li>
+      <li>شوف الرقم اللي محتاجه في الصناديق فوق.</li>
+      <li>«انسخ النص» بينسخ النص زي ما هو، مش الأرقام.</li>
+    </ol>
+
+    <h2>إمتى تحتاجها؟</h2>
+    <ul>
+      <li>بوست أو وصف فيديو ليه حد أقصى للحروف.</li>
+      <li>مقال أو بحث بعدد كلمات مطلوب.</li>
+      <li>ترجمة عايز تعرف طول النص الأصلي قبل ما تبدأ.</li>
+      <li>محتوى إعلاني محتاج تعرف كام كلمة فريدة فيه (تنوّع المفردات).</li>
+    </ul>
+
+    <h2>حدود لازم تعرفها</h2>
+    <ul>
+      <li>العدّ بيعتمد على <b>المسافات</b>. النص الملتزق من PDF ساعات بيبقى فيه مسافات زيادة أو ناقصة، فالأرقام تطلع مش مظبوطة.</li>
+      <li>التشكيل (الفتحة والضمة والشدّة) بيتحسب في خانة «الحروف بدون مسافات»، بس <b>مش</b> في «حروف عربية فقط».</li>
+      <li>الأرقام والرموز (١٢٣ ! ؟ ،) مش حروف عربية، فمش بتتحسب في الخانة دي.</li>
+      <li>«وقت القراءة» تقدير تقريبي، والقراءة الجهرية أبطأ من كده.</li>
+      <li>الأداة مش بتدقق النحو ولا الإملاء — بتعدّ بس. لو محتاج عدّاد عام لأي لغة استخدم <a href="word-counter.html">عدّاد الكلمات والحروف</a>.</li>
+    </ul>
+
+    <h2>أسئلة متكررة</h2>
+    <details><summary>هل النص بيتحفظ أو بيتبعت؟</summary><p>لأ. النص بيفضل في الصفحة على جهازك، ومفيش أي إرسال ولا حفظ عندنا. لو قفلت الصفحة بيروح.</p></details>
+    <details><summary>ليه «الكلمات» و«الكلمات الفريدة» مختلفين؟</summary><p>الكلمات بتعدّ كل مرة تتكرر فيها الكلمة، والفريدة بتعدّ الكلمة مرة واحدة بس.</p></details>
+    <details><summary>بيعدّ الإيموجي؟</summary><p>الإيموجي بيتحسب في خانة الحروف بدون مسافات، ومش حرف عربي، وساعات بيتحسب كلمة لوحده.</p></details>
+  </article>
+</main>
+
+<script>
+(function(){
+  var t=document.getElementById('t');
+  var el={words:document.getElementById('cWords'),chars:document.getElementById('cChars'),arabic:document.getElementById('cArabic'),
+          unique:document.getElementById('cUnique'),lines:document.getElementById('cLines'),read:document.getElementById('cRead')};
+  var statusEl=document.getElementById('status');
+
+  function normWord(w){
+    return w.toLowerCase().replace(/[\u064B-\u0652\u0670\u0640]/g,'')
+      .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+      .replace(/[^\u0621-\u064A0-9a-z]/g,'');
+  }
+
+  function count(){
+    var s=t.value||'';
+    var tokens=s.split(/[\s\u00A0]+/).filter(function(w){ return /[\p{L}\p{N}]/u.test(w); });
+    var chars=(s.match(/[^\s\u00A0]/g)||[]).length;
+    var arabic=(s.match(/[\u0621-\u064A]/g)||[]).length;
+    var lines=s.split(/\n/).filter(function(l){ return l.trim().length; }).length;
+    var uniq={},n=0;
+    tokens.forEach(function(w){ var k=normWord(w); if(k && !uniq[k]){ uniq[k]=1; n++; } });
+    var mins=Math.max(1,Math.round(tokens.length/200));
+    el.words.textContent=tokens.length;
+    el.chars.textContent=chars;
+    el.arabic.textContent=arabic;
+    el.unique.textContent=n;
+    el.lines.textContent=lines;
+    el.read.textContent=(tokens.length?mins:0)+' د';
+  }
+  t.addEventListener('input',count);
+
+  document.getElementById('copy').addEventListener('click',function(){
+    if(!t.value){ statusEl.textContent='مفيش نص تنسخه.'; statusEl.hidden=false; return; }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t.value).then(function(){ statusEl.textContent='اتنسخ النص.'; statusEl.hidden=false; },function(){ statusEl.textContent='النسخ مش متاح، حدد النص وانسخه بإيدك.'; statusEl.hidden=false; });
+    }else{ statusEl.textContent='النسخ مش متاح، حدد النص وانسخه بإيدك.'; statusEl.hidden=false; }
+  });
+  document.getElementById('clear').addEventListener('click',function(){ t.value=''; count(); statusEl.hidden=true; t.focus(); });
+  count();
+})();
+</script>
+<footer class="wrap">
+  <div class="fl">
+    <a href="index.html">الرئيسية</a>
+    <a href="tafqeet.html">تفقيط المبالغ</a>
+    <a href="arabic-digits.html">تحويل الأرقام</a>
+    <a href="arabic-counter.html">عدّاد عربي</a>
+    <a href="hijri-date.html">هجري وميلادي</a>
+    <a href="arabic-cleanup.html">تنظيف النص</a>
+    <a href="about.html">من نحن</a>
+    <a href="privacy.html">الخصوصية</a>
+    <a href="terms.html">الشروط</a>
+  </div>
+  <div>أدواتي — كل الأدوات تعمل داخل متصفحك، وملفاتك لا تُرفع لأي سيرفر.</div>
+</footer>
+</body>
+</html>
