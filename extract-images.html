@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>استخراج الصور من PDF مجانًا — أدواتي</title>
+<meta name="description" content="استخرج الصور المدمجة جوه ملف PDF كملفات منفصلة، داخل المتصفح وبدون رفع أي ملف.">
+<link rel="canonical" href="https://aicompass-ar.github.io/adawati/extract-images.html">
+<meta property="og:title" content="استخراج الصور من PDF مجانًا — أدواتي">
+<meta property="og:description" content="استخرج الصور المدمجة جوه ملف PDF كملفات منفصلة، داخل المتصفح وبدون رفع أي ملف.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aicompass-ar.github.io/adawati/extract-images.html">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d7d70">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="أدواتي">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"استخراج الصور من PDF مجانًا — أدواتي","url":"https://aicompass-ar.github.io/adawati/extract-images.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"><path d="M4 7.5h9M18.5 7.5H20M4 16.5h4M13 16.5h7"/><circle cx="15.5" cy="7.5" r="2.3"/><circle cx="10.5" cy="16.5" r="2.3"/></svg></span> أدواتي</a>
+    <nav>
+      <a href="compress-images.html">ضغط الصور</a>
+      <a href="images-to-pdf.html">صور إلى PDF</a>
+      <a href="pdf-tools.html">PDF</a>
+      <a href="compress-pdf.html">ضغط PDF</a>
+      <a href="pdf-to-images.html">PDF إلى صور</a>
+      <a href="crop-rotate.html">قص وتدوير</a>
+      <a href="heic-to-jpg.html">HEIC</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>استخراج الصور من PDF</h1>
+    <p>اسحب الصور اللي جوه ملف PDF كملفات منفصلة، من غير ما ترفع الملف.</p>
+  </section>
+
+  <section class="panel">
+    <label class="drop" id="drop">
+      <strong>اضغط لاختيار ملف PDF</strong>
+      <span>PDF — بيستخرج الصور المدمجة جواه</span>
+      <input type="file" id="file" accept="application/pdf,.pdf">
+    </label>
+    <div class="field" id="info" hidden><div class="summary" id="infoTxt"></div></div>
+
+    <button class="btn" id="go" disabled>استخرج الصور</button>
+
+    <div id="list"></div>
+    <div id="status" class="summary" hidden></div>
+    <div id="err" class="err" hidden></div>
+    <div class="note" id="tip" hidden><b>ملاحظة:</b> لو الملف صفحاته صور ممسوحة (سكانر) ومفيش صور مدمجة منفصلة، استخدم أداة <a href="pdf-to-images.html">PDF إلى صور</a> — هي بتحوّل كل صفحة لصورة كاملة.</div>
+  </section>
+
+  <article class="prose">
+    <h2>إيه اللي بتعمله الأداة؟</h2>
+    <p>بتفتح ملف PDF وتدوّر على الصور المدمجة جواه (الصور اللي اتحطت في المستند وقت إنشائه) وتنزّلها كملفات منفصلة JPG أو PNG، من غير ما ترفع الملف.</p>
+
+    <h2>إمتى تحتاجها؟</h2>
+    <ul>
+      <li>ملف عرض أو كتالوج فيه صور عايزها لوحدها.</li>
+      <li>تقرير جاي من حد وعايز تستخدم الصور اللي جواه.</li>
+      <li>ملف PDF فيه شعار أو رسمة محتاجها بجودة أعلى.</li>
+    </ul>
+
+    <h2>حدود لازم تعرفها</h2>
+    <ul>
+      <li>الأداة بتستخرج الصور <b>المدمجة</b> بس. لو الصفحة نفسها عبارة عن صورة واحدة كبيرة (سكانر)، هتطلع لك صورة الصفحة كاملة.</li>
+      <li>الصور اللي متقسمة شرائح أو متداخلة في رسم متجه (vector) ممكن ماتطلعش كنصيب منفصل.</li>
+      <li>الأداة مش بتفك التشفير ولا بترجع جودة أعلى من اللي في الملف.</li>
+    </ul>
+
+    <h2>أسئلة متكررة</h2>
+    <details><summary>هل ملفاتي بتترفع على سيرفر؟</summary><p>لأ. كل العمل بيحصل جوه المتصفح على جهازك، ومفيش أي إرسال. تقدر تفصل الإنترنت بعد فتح الصفحة.</p></details>
+    <details><summary>هل فيه حد لحجم الملف؟</summary><p>مفيش حد من جهتنا. الحد الحقيقي هو ذاكرة جهازك، والملفات الكبيرة جدًا ممكن تبطئ الموبايل.</p></details>
+  </article>
+</main>
+
+<footer class="wrap">
+  <div class="fl">
+    <a href="index.html">الرئيسية</a>
+    <a href="pdf-to-images.html">PDF إلى صور</a>
+    <a href="rotate-pdf.html">تدوير PDF</a>
+    <a href="pdf-tools.html">دمج وتقسيم PDF</a>
+  </div>
+  <div>أدواتي — كل الأدوات تعمل داخل متصفحك، وملفاتك لا تُرفع لأي سيرفر.</div>
+</footer>
+
+<script src="pdf.min.js"></script>
+<script>
+(function(){
+  if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc='pdf.worker.min.js';
+  var input=document.getElementById('file'), drop=document.getElementById('drop'),
+      go=document.getElementById('go'), out=document.getElementById('list'),
+      statusEl=document.getElementById('status'), errEl=document.getElementById('err'),
+      info=document.getElementById('info'), infoTxt=document.getElementById('infoTxt'), tip=document.getElementById('tip');
+  var file=null;
+  function err(m){ errEl.textContent=m; errEl.hidden=false; statusEl.hidden=true; }
+  function fmt(n){ return n<1048576?(n/1024).toFixed(0)+' ك.ب':(n/1048576).toFixed(1)+' م.ب'; }
+  function setFile(f){
+    if(!f) return;
+    if(!/\.pdf$/i.test(f.name)){ err('الملف لازم يكون PDF.'); return; }
+    file=f; errEl.hidden=true; statusEl.hidden=true; out.innerHTML='';
+    infoTxt.textContent=f.name+' · '+fmt(f.size); info.hidden=false; go.disabled=false;
+  }
+  input.addEventListener('change',function(e){ if(e.target.files[0]) setFile(e.target.files[0]); input.value=''; });
+  ['dragenter','dragover'].forEach(function(ev){ drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('drag')}) });
+  ['dragleave','drop'].forEach(function(ev){ drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('drag')}) });
+  drop.addEventListener('drop',function(e){ if(e.dataTransfer&&e.dataTransfer.files[0]) setFile(e.dataTransfer.files[0]); });
+
+  function objToCanvas(obj){
+    if(!obj) return null;
+    var w=obj.width||obj.w, h=obj.height||obj.h;
+    if(!w||!h) return null;
+    var cv=document.createElement('canvas'); cv.width=w; cv.height=h;
+    var ctx=cv.getContext('2d');
+    if(obj.bitmap){ try{ ctx.drawImage(obj.bitmap,0,0); return cv; }catch(e){} }
+    var data=obj.data||obj.imageData;
+    if(!data||!data.length||data.length<w*h*3) return null;
+    var img=ctx.createImageData(w,h);
+    if(obj.kind===3 || data.length===w*h*4){ img.data.set(data.subarray(0,w*h*4)); }
+    else{
+      for(var i=0,j=0;i<w*h;i++,j+=3){
+        img.data[i*4]=data[j]; img.data[i*4+1]=data[j+1]; img.data[i*4+2]=data[j+2]; img.data[i*4+3]=255;
+      }
+    }
+    ctx.putImageData(img,0,0);
+    return cv;
+  }
+
+  go.addEventListener('click',async function(){
+    if(!file) return;
+    go.disabled=true; errEl.hidden=true; statusEl.hidden=true; out.innerHTML=''; tip.hidden=true;
+    if(window.AdawatiProgress) window.AdawatiProgress.show('بيتم قراءة الملف…');
+    var found=0, seen={};
+    try{
+      var buf=await file.arrayBuffer();
+      var pdf=await pdfjsLib.getDocument({data:buf}).promise;
+      for(var p=1;p<=pdf.numPages;p++){
+        if(window.AdawatiProgress) window.AdawatiProgress.set(0.1+0.8*(p/pdf.numPages),'بيتم فحص الصفحة '+p+' من '+pdf.numPages+'…');
+        var page=await pdf.getPage(p);
+        var ops=await page.getOperatorList();
+        for(var i=0;i<ops.fnArray.length;i++){
+          var fn=ops.fnArray[i];
+          if(fn!==pdfjsLib.OPS.paintImageXObject && fn!==pdfjsLib.OPS.paintJpegXObject) continue;
+          var name=ops.argsArray[i][0];
+          if(seen[name]) continue;
+          seen[name]=1;
+          var obj=null;
+          try{ obj=page.objs.get(name)||null; }catch(e){ obj=null; }
+          if(!obj){ try{ obj=page.commonObjs.get(name)||null; }catch(e){ obj=null; } }
+          var cv=objToCanvas(obj);
+          if(!cv) continue;
+          var blob=await new Promise(function(res){ cv.toBlob(res,'image/png'); });
+          if(!blob) continue;
+          found++;
+          var nm='page'+p+'-image'+found+'.png';
+          var row=document.createElement('div');
+          row.className='item';
+          row.innerHTML='<div class="nm"><b></b><small></small></div>';
+          row.querySelector('b').textContent=nm;
+          row.querySelector('small').textContent=cv.width+'×'+cv.height+' · '+fmt(blob.size);
+          var a=document.createElement('a'); a.className='dl'; a.href=URL.createObjectURL(blob);
+          a.download=nm; a.textContent='تنزيل';
+          row.appendChild(a);
+          out.appendChild(row);
+        }
+        await new Promise(function(r){ setTimeout(r,0); });
+      }
+      if(!found){
+        err('مفيش صور مدمجة اتلاقت في الملف.');
+        tip.hidden=false;
+      }else{
+        statusEl.innerHTML='اتلاقت '+found+' صورة';
+        statusEl.hidden=false;
+      }
+    }catch(ex){ err('حصلت مشكلة: '+ex.message); }
+    if(window.AdawatiProgress) window.AdawatiProgress.hide();
+    go.disabled=false;
+  });
+})();
+</script>
+
+</body>
+</html>
