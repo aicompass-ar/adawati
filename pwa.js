@@ -590,23 +590,98 @@
   }
 
 
+  var HKEY='adawati-search-history';
+  function readHistory(){
+    try{ var a=JSON.parse(localStorage.getItem(HKEY)||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; }
+  }
+  function pushHistory(q){
+    q=String(q||'').trim();
+    if(q.length<2) return;
+    var a=readHistory().filter(function(x){ return x!==q; });
+    a.unshift(q);
+    try{ localStorage.setItem(HKEY,JSON.stringify(a.slice(0,6))); }catch(e){}
+  }
+  function clearHistory(){ try{ localStorage.removeItem(HKEY); }catch(e){} }
+
   function wireHeroSearch(){
     var inp=document.getElementById('heroSearch');
     if(!inp) return;
-    function byHref(h){ for(var i=0;i<TOOLS.length;i++) if(TOOLS[i].href===h) return TOOLS[i]; return null; }
-    inp.addEventListener('input',function(){
-      var q=norm(inp.value);
+    var panel=document.getElementById('hsPanel');
+    var clearBtn=document.getElementById('hsClear');
+    var field=inp.closest('.hs-field')||inp;
+    var active=false;
+
+    function byHref(href){ for(var i=0;i<TOOLS.length;i++) if(TOOLS[i].href===href) return TOOLS[i]; return null; }
+
+    function filterCards(q){
+      var nq=norm(q);
       Array.prototype.forEach.call(document.querySelectorAll('.cat .card'),function(c){
         var a=c.querySelector('a.go'), t=a?byHref(a.getAttribute('href')):null;
         var hay=t?norm(t.ar+' '+t.en+' '+t.kw):norm(c.textContent);
-        c.hidden=!!q && hay.indexOf(q)<0;
+        c.hidden=!!nq && hay.indexOf(nq)<0;
       });
       Array.prototype.forEach.call(document.querySelectorAll('.cat'),function(sec){
         if(!sec.querySelector('.card')) return;
         var any=Array.prototype.some.call(sec.querySelectorAll('.card'),function(c){ return !c.hidden; });
         sec.hidden=!any;
       });
+    }
+
+    function item(t){
+      return '<a class="hs-item" role="option" href="'+t.href+'"><span class="di">'+iconSvg(t.id)+'</span>'+
+        '<span class="dt">'+t.ar+'<small>'+t.en+'</small></span></a>';
+    }
+
+    function showPanel(html){
+      if(!html){ panel.hidden=true; panel.innerHTML=''; return; }
+      panel.innerHTML=html; panel.hidden=false;
+      Array.prototype.forEach.call(panel.querySelectorAll('.hs-item'),function(a){
+        a.addEventListener('click',function(){ pushHistory(inp.value); });
+      });
+      var clr=panel.querySelector('.hs-hist-clear');
+      if(clr) clr.addEventListener('click',function(e){ e.preventDefault(); clearHistory(); render(); inp.focus(); });
+    }
+
+    function render(){
+      var q=inp.value.trim();
+      clearBtn.hidden = !q;
+      if(!q){
+        var hist=readHistory();
+        if(!active||!hist.length){ showPanel(''); filterCards(''); return; }
+        showPanel('<div class="hs-hist-head"><span>بحثت عنه قبل كده</span><button type="button" class="hs-hist-clear">امسح</button></div>'+
+          hist.map(function(h){ return '<button type="button" class="hs-chip" data-q="'+escapeHtml(h)+'">'+escapeHtml(h)+'</button>'; }).join(''));
+        Array.prototype.forEach.call(panel.querySelectorAll('.hs-chip'),function(b){
+          b.addEventListener('click',function(){ inp.value=b.getAttribute('data-q'); render(); inp.focus(); });
+        });
+        filterCards('');
+        return;
+      }
+      var nq=norm(q);
+      var hits=TOOLS.filter(function(t){ return norm(t.ar+' '+t.en+' '+t.kw).indexOf(nq)>=0; }).slice(0,6);
+      if(!hits.length){
+        showPanel('<div class="hs-empty"><b>مفيش أداة بالاسم ده</b><span>جرّب: ضغط · PDF · Word · قص · نص</span></div>');
+        filterCards('');   // keep the full grid visible instead of an empty page
+      }else{
+        showPanel(hits.map(item).join(''));
+      }
+      filterCards(q);
+    }
+
+    inp.addEventListener('input',function(){ active=true; render(); });
+    inp.addEventListener('focus',function(){ active=true; render(); });
+    inp.addEventListener('keydown',function(e){
+      if(e.key==='Enter'){
+        var first=panel.querySelector('.hs-item');
+        if(first){ pushHistory(inp.value); first.click(); }
+        else if(inp.value.trim()){ pushHistory(inp.value); }
+      }
+      if(e.key==='Escape'){ panel.hidden=true; inp.blur(); }
     });
+    clearBtn.addEventListener('click',function(){ inp.value=''; render(); inp.focus(); });
+    document.addEventListener('click',function(e){
+      if(!panel.hidden && !panel.contains(e.target) && !field.contains(e.target)){ panel.hidden=true; active=false; }
+    });
+    render();
   }
 
   function ready(fn){
