@@ -1,8 +1,8 @@
 /* أدواتي — service worker */
-var V='adawati-v8';
+var V='adawati-v9';
 var SHELL=['index.html','style.css','pwa.js','manifest.json','icon-192.png','icon-512.png','apple-touch-icon.png',
   'compress-images.html','images-to-pdf.html','pdf-tools.html','compress-pdf.html','pdf-to-images.html',
-  'crop-rotate.html','heic-to-jpg.html','word-to-pdf.html','pdf-to-word.html','resize-images.html','convert-images.html','watermark-images.html','collage-images.html','rotate-pdf.html','word-counter.html','text-case.html','text-lines.html','number-pdf.html','extract-images.html','text-diff.html','text-to-speech.html','excel-to-pdf.html','csv-excel.html','markdown-to-pdf.html','toolkit.js','404.html'];
+  'crop-rotate.html','heic-to-jpg.html','word-to-pdf.html','pdf-to-word.html','resize-images.html','convert-images.html','watermark-images.html','collage-images.html','rotate-pdf.html','word-counter.html','text-case.html','text-lines.html','number-pdf.html','extract-images.html','text-diff.html','text-to-speech.html','excel-to-pdf.html','csv-excel.html','markdown-to-pdf.html','tafqeet.html','arabic-digits.html','arabic-counter.html','hijri-date.html','arabic-cleanup.html','about.html','privacy.html','terms.html','toolkit.js','404.html'];
 var LIBS=['pdf-lib.min.js','pdf.min.js','pdf.worker.min.js','heic2any.min.js','mammoth.browser.min.js','html2canvas.min.js','jspdf.umd.min.js','jszip.min.js','xlsx.full.min.js','marked.min.js'];
 
 self.addEventListener('install',function(e){
