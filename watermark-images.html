@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>علامة مائية على الصور مجانًا بدون رفع — أدواتي</title>
+<meta name="description" content="حط علامة مائية نصية على صورك داخل المتصفح: المكان والحجم والشفافية واللون، بدون رفع أي ملف.">
+<link rel="canonical" href="https://aicompass-ar.github.io/adawati/watermark-images.html">
+<meta property="og:title" content="علامة مائية على الصور مجانًا بدون رفع — أدواتي">
+<meta property="og:description" content="حط علامة مائية نصية على صورك داخل المتصفح: المكان والحجم والشفافية واللون، بدون رفع أي ملف.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aicompass-ar.github.io/adawati/watermark-images.html">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d7d70">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="أدواتي">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"علامة مائية على الصور مجانًا بدون رفع — أدواتي","url":"https://aicompass-ar.github.io/adawati/watermark-images.html","applicationCategory":"MultimediaApplication","operatingSystem":"Any","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"><path d="M4 7.5h9M18.5 7.5H20M4 16.5h4M13 16.5h7"/><circle cx="15.5" cy="7.5" r="2.3"/><circle cx="10.5" cy="16.5" r="2.3"/></svg></span> أدواتي</a>
+    <nav>
+      <a href="compress-images.html">ضغط الصور</a>
+      <a href="images-to-pdf.html">صور إلى PDF</a>
+      <a href="pdf-tools.html">PDF</a>
+      <a href="compress-pdf.html">ضغط PDF</a>
+      <a href="pdf-to-images.html">PDF إلى صور</a>
+      <a href="crop-rotate.html">قص وتدوير</a>
+      <a href="heic-to-jpg.html">HEIC</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>علامة مائية على الصور</h1>
+    <p>اكتب اسمك أو حقوقك على الصور قبل ما تشاركها — العلامة بتترسم على جهازك.</p>
+  </section>
+
+  <section class="panel">
+    <label class="drop" id="drop">
+      <strong>اضغط لاختيار الصور</strong>
+      <span>JPG · PNG · WebP — يمكنك اختيار أكثر من صورة</span>
+      <input type="file" id="file" accept="image/*" multiple>
+    </label>
+
+    <div class="field">
+      <label for="txt">نص العلامة</label>
+      <input type="text" id="txt" value="أدواتي" maxlength="40">
+      <span class="hint">اكتب اسمك أو اسم صفحتك أو حقوق النشر.</span>
+    </div>
+
+    <div class="field">
+      <label>المكان</label>
+      <div class="seg">
+        <label><input type="radio" name="pos" value="br" checked> أسفل يمين</label>
+        <label><input type="radio" name="pos" value="bl"> أسفل يسار</label>
+        <label><input type="radio" name="pos" value="center"> في النص</label>
+        <label><input type="radio" name="pos" value="tile"> مكرر</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="size">حجم الخط: <span id="sv">4%</span><span class="hint">نسبة من عرض الصورة.</span></label>
+      <input type="range" id="size" min="2" max="12" value="4">
+    </div>
+
+    <div class="field">
+      <label for="op">الشفافية: <span id="ov">45%</span></label>
+      <input type="range" id="op" min="10" max="100" value="45">
+    </div>
+
+    <div class="field">
+      <label>اللون</label>
+      <div class="seg">
+        <label><input type="radio" name="col" value="#ffffff" checked> أبيض</label>
+        <label><input type="radio" name="col" value="#000000"> أسود</label>
+      </div>
+    </div>
+
+    <button class="btn" id="go" disabled>حط العلامة المائية</button>
+    <div id="list"></div>
+    <div id="total" class="summary" hidden></div>
+    <div id="err" class="err" hidden></div>
+  </section>
+
+  <article class="prose">
+    <h2>كيف تحط علامة مائية على صورك؟</h2>
+    <ol>
+      <li>اختار صورة أو أكثر (أو اسحبهم على المربع).</li>
+      <li>اكتب النص، واختار مكانه وحجمه وشفافيته ولونه.</li>
+      <li>اضغط «حط العلامة المائية» ونزّل الصور.</li>
+    </ol>
+
+    <h2>نصايح تطلع نتيجة نضيفة</h2>
+    <ul>
+      <li><b>الشفافية:</b> بين ٣٥٪ و٥٥٪ بتقرأ ومالهاش تقل على الصورة. فوق ٧٠٪ بتبقى واضحة جدًا.</li>
+      <li><b>الحجم:</b> ٣–٥٪ من عرض الصورة مناسب لمعظم الصور.</li>
+      <li><b>المكان:</b> أسفل يمين هو الأكثر استخدامًا، و«مكرر» بيصعّب إزالة العلامة لكنه بيشوّش الصورة.</li>
+      <li>الأداة بتحط ظل خفيف حوالين النص عشان يبان على الصور الفاتحة والغامقة.</li>
+    </ul>
+
+    <h2>حدود لازم تعرفها</h2>
+    <ul>
+      <li>العلامة بتبقى <b>محروقة</b> في الصورة — مفيش طريقة تشيلها بعد الحفظ، فاحتفظ بالأصل.</li>
+      <li>النص بيترسم بخط الجهاز، فشكل الخط ممكن يختلف بين الموبايل والكمبيوتر.</li>
+      <li>الصور الشفافة (PNG) بتفضل PNG، والباقي بيتحفظ JPG.</li>
+    </ul>
+
+    <h2>أسئلة متكررة</h2>
+    <details><summary>هل ملفاتي بتترفع على سيرفر؟</summary><p>لأ. كل العمل بيحصل جوه المتصفح على جهازك، ومفيش أي إرسال. تقدر تفصل الإنترنت بعد فتح الصفحة.</p></details>
+    <details><summary>هل فيه حد لحجم الملف؟</summary><p>مفيش حد من جهتنا. الحد الحقيقي هو ذاكرة جهازك، والملفات الكبيرة جدًا ممكن تبطئ الموبايل.</p></details>
+  </article>
+</main>
+
+<footer class="wrap">
+  <div class="fl">
+    <a href="index.html">الرئيسية</a>
+    <a href="compress-images.html">ضغط الصور</a>
+    <a href="resize-images.html">تغيير المقاس</a>
+    <a href="convert-images.html">تحويل الصيغة</a>
+  </div>
+  <div>أدواتي — كل الأدوات تعمل داخل متصفحك، وملفاتك لا تُرفع لأي سيرفر.</div>
+</footer>
+<script src="toolkit.js"></script>
+
+<script>
+(function(){
+  var input=AT.$('file'), drop=AT.$('drop'), go=AT.$('go'), listEl=AT.$('list'),
+      totalEl=AT.$('total'), errEl=AT.$('err');
+  var files=[];
+  function err(m){ errEl.textContent=m; AT.show(errEl); }
+  AT.wireDrop(drop,input,function(f){
+    files=f.filter(AT.isImage);
+    AT.hide(errEl); AT.hide(totalEl); listEl.innerHTML='';
+    go.disabled=!files.length;
+    if(!files.length) err('مفيش صور في الملفات دي.');
+  });
+  var sizeEl=AT.$('size'), opEl=AT.$('op');
+  sizeEl.addEventListener('input',function(){ AT.$('sv').textContent=sizeEl.value+'%'; });
+  opEl.addEventListener('input',function(){ AT.$('ov').textContent=opEl.value+'%'; });
+  function val(n){ var r=document.querySelector('input[name='+n+']:checked'); return r?r.value:null; }
+
+  function drawMark(ctx,w,h){
+    var text=(AT.$('txt').value||'').trim();
+    if(!text) return;
+    var fs=Math.max(10,Math.round(w*parseInt(sizeEl.value,10)/100));
+    ctx.font='700 '+fs+'px "Segoe UI",Tahoma,Arial,sans-serif';
+    ctx.textBaseline='middle';
+    var col=val('col')||'#ffffff';
+    ctx.fillStyle=col;
+    ctx.globalAlpha=parseInt(opEl.value,10)/100;
+    ctx.shadowColor=col==='#ffffff'?'rgba(0,0,0,.45)':'rgba(255,255,255,.45)';
+    ctx.shadowBlur=Math.max(2,fs*0.25);
+    var pos=val('pos');
+    if(pos==='tile'){
+      var tw=ctx.measureText(text).width, stepX=tw+fs*3, stepY=fs*4;
+      for(var y=stepY/2;y<h;y+=stepY){
+        for(var x=stepX/2;x<w;x+=stepX){ ctx.fillText(text,x-tw/2,y); }
+      }
+    }else{
+      var pad=Math.round(w*0.03);
+      var tw2=ctx.measureText(text).width;
+      var x,y2;
+      if(pos==='center'){ x=(w-tw2)/2; y2=h/2; }
+      else if(pos==='bl'){ x=pad; y2=h-pad-fs/2; }
+      else { x=w-pad-tw2; y2=h-pad-fs/2; }
+      ctx.fillText(text,x,y2);
+    }
+    ctx.globalAlpha=1; ctx.shadowBlur=0;
+  }
+
+  go.addEventListener('click',async function(){
+    if(!files.length) return;
+    if(!(AT.$('txt').value||'').trim()){ err('اكتب نص العلامة الأول.'); return; }
+    go.disabled=true; AT.hide(errEl); listEl.innerHTML=''; AT.hide(totalEl);
+    AT.progShow('بيتم إضافة العلامة…');
+    var done=0;
+    for(var i=0;i<files.length;i++){
+      var f=files[i];
+      AT.progress((i+0.4)/files.length,'بيتم تجهيز الصورة '+(i+1)+' من '+files.length+'…');
+      try{
+        var im=await AT.loadImage(f);
+        var type=/png/i.test(f.type)?'image/png':'image/jpeg';
+        var cv=document.createElement('canvas');
+        cv.width=im.naturalWidth; cv.height=im.naturalHeight;
+        var ctx=cv.getContext('2d');
+        if(type==='image/jpeg'){ ctx.fillStyle='#fff'; ctx.fillRect(0,0,cv.width,cv.height); }
+        ctx.drawImage(im,0,0);
+        drawMark(ctx,cv.width,cv.height);
+        var blob=await AT.toBlob(cv,type,0.92);
+        var name=AT.baseName(f.name)+'-wm.'+AT.extFor(type);
+        done++;
+        var r=AT.row(name, AT.fmt(blob.size));
+        var a=AT.dlLink(blob,name,'تنزيل'); a.className='dl'; r.appendChild(a);
+        listEl.appendChild(r);
+      }catch(ex){ err('مشكلة في «'+f.name+'»: '+ex.message); }
+      await new Promise(function(r){ setTimeout(r,0); });
+    }
+    if(done){ totalEl.innerHTML=done+' صورة اتضافت لها العلامة'; AT.show(totalEl); }
+    AT.progHide(); go.disabled=false;
+  });
+})();
+</script>
+
+</body>
+</html>
