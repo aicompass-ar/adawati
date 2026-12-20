@@ -827,24 +827,38 @@
   }
 
   var GUIDES={
-    'compress-images.html':['compress-image-mobile.html','إزاي أضغط صورة من الموبايل؟'],
-    'pdf-to-word.html':['pdf-to-word-arabic.html','دليل تحويل PDF إلى Word بالعربي'],
-    'tafqeet.html':['tafqeet-amount-words.html','دليل تفقيط المبلغ بالحروف'],
-    'pdf-to-images.html':['pdf-to-images-guide.html','دليل تحويل PDF إلى صور'],
-    'images-to-pdf.html':['images-to-pdf-guide.html','دليل تحويل الصور إلى PDF'],
-    'heic-to-jpg.html':['heic-to-jpg-guide.html','دليل تحويل HEIC إلى JPG'],
-    'word-to-pdf.html':['word-to-pdf-arabic.html','دليل تحويل Word إلى PDF بالعربي'],
-    'compress-pdf.html':['compress-pdf-guide.html','دليل ضغط ملفات PDF']
+    'compress-images.html':[['compress-image-mobile.html','إزاي أضغط صورة من الموبايل؟'],['compress-image-to-size.html','دليل ضغط صورة لحجم معين']],
+    'pdf-to-word.html':[['pdf-to-word-arabic.html','دليل تحويل PDF إلى Word بالعربي']],
+    'tafqeet.html':[['tafqeet-amount-words.html','دليل تفقيط المبلغ بالحروف']],
+    'pdf-to-images.html':[['pdf-to-images-guide.html','دليل تحويل PDF إلى صور']],
+    'images-to-pdf.html':[['images-to-pdf-guide.html','دليل تحويل الصور إلى PDF']],
+    'heic-to-jpg.html':[['heic-to-jpg-guide.html','دليل تحويل HEIC إلى JPG']],
+    'word-to-pdf.html':[['word-to-pdf-arabic.html','دليل تحويل Word إلى PDF بالعربي']],
+    'compress-pdf.html':[['compress-pdf-guide.html','دليل ضغط ملفات PDF']],
+    'watermark-images.html':[['watermark-image-mobile.html','دليل العلامة المائية من الموبايل']],
+    'resize-images.html':[['instagram-image-size.html','مقاسات انستجرام وفيسبوك']],
+    'convert-images.html':[['png-to-jpg.html','دليل تحويل PNG وJPG']],
+    'collage-images.html':[['merge-images-one.html','دليل دمج الصور']],
+    'number-pdf.html':[['pdf-page-numbers.html','دليل ترقيم صفحات PDF']],
+    'extract-images.html':[['extract-images-pdf.html','دليل استخراج الصور من PDF']],
+    'rotate-pdf.html':[['rotate-pdf-guide.html','دليل تدوير صفحات PDF']],
+    'text-diff.html':[['compare-two-texts.html','دليل مقارنة نصين']],
+    'text-to-speech.html':[['arabic-text-to-speech.html','دليل النص إلى صوت عربي']],
+    'arabic-digits.html':[['arabic-english-numbers.html','دليل تحويل الأرقام']],
+    'hijri-date.html':[['hijri-gregorian-guide.html','دليل التحويل بين الهجري والميلادي']]
   };
   function addGuideLink(){
     var t=currentTool(); if(!t) return;
-    var g=GUIDES[t.href]; if(!g) return;
-    var hero=document.querySelector('.hero'); if(!hero||hero.querySelector('.guide-link')) return;
-    var a=document.createElement('a');
-    a.className='share-btn guide-link';
-    a.href=g[0];
-    a.textContent=g[1]+' ←';
-    hero.appendChild(a);
+    var list=GUIDES[t.href]; if(!list) return;
+    var hero=document.querySelector('.hero'); if(!hero) return;
+    list.forEach(function(g){
+      if(hero.querySelector('a[href="'+g[0]+'"]')) return;
+      var a=document.createElement('a');
+      a.className='share-btn guide-link';
+      a.href=g[0];
+      a.textContent=g[1]+' ←';
+      hero.appendChild(a);
+    });
   }
 
   function ready(fn){
