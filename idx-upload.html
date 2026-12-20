@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أدواتي — أدوات عربية مجانية تعمل على جهازك بدون رفع ملفات</title>
+<meta name="description" content="سبع أدوات مجانية: ضغط الصور، تحويل الصور إلى PDF، دمج وتقسيم PDF، ضغط PDF، تحويل PDF إلى صور، قص وتدوير الصور، وتحويل HEIC إلى JPG. كلها تعمل داخل المتصفح بدون رفع وبدون تسجيل.">
+<link rel="canonical" href="https://aicompass-ar.github.io/adawati/">
+<meta property="og:title" content="أدواتي — أدوات عربية مجانية تعمل على جهازك">
+<meta property="og:description" content="ضغط الصور وتحويلها إلى PDF، دمج وتقسيم وضغط PDF، تحويل PDF إلى صور، قص وتدوير، وتحويل HEIC. مجانًا وبدون رفع ملفاتك.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aicompass-ar.github.io/adawati/">
+<meta property="og:locale" content="ar_EG">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d7d70">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="أدواتي">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<script src="pwa.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"أدواتي","alternateName":"Adawati","url":"https://aicompass-ar.github.io/adawati/","inLanguage":"ar","description":"سبع أدوات عربية مجانية تعمل داخل المتصفح: ضغط الصور، تحويل الصور إلى PDF، دمج وتقسيم وضغط PDF، تحويل PDF إلى صور، قص وتدوير الصور، وتحويل HEIC إلى JPG."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"هل تُرفع ملفاتي إلى الإنترنت؟","acceptedAnswer":{"@type":"Answer","text":"لا. كل أداة تعمل داخل متصفحك بجافاسكريبت، ولا يوجد سيرفر يستقبل صورك أو ملفات PDF. يمكنك فصل الإنترنت بعد فتح الصفحة وستكمل الأداة عملها."}},
+{"@type":"Question","name":"هل توجد حدود لحجم الملف؟","acceptedAnswer":{"@type":"Answer","text":"لا يوجد حد من جهتنا، لأن الملفات لا تمر على سيرفر. الحد الحقيقي هو ذاكرة جهازك: الملفات الكبيرة جدًا قد تبطئ الهاتف."}},
+{"@type":"Question","name":"هل يمكن تثبيت الموقع كتطبيق؟","acceptedAnswer":{"@type":"Answer","text":"نعم. في كروم على الأندرويد اختر «إضافة إلى الشاشة الرئيسية» من قائمة المتصفح، وفي سفاري على الآيفون اختر مشاركة ثم «إضافة إلى الشاشة الرئيسية». بعد التثبيت يعمل بدون إنترنت."}},
+{"@type":"Question","name":"هل الموقع مجاني؟","acceptedAnswer":{"@type":"Answer","text":"نعم، كل الأدوات مجانية بالكامل وبدون تسجيل أو حساب."}}]}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"><path d="M4 7.5h9M18.5 7.5H20M4 16.5h4M13 16.5h7"/><circle cx="15.5" cy="7.5" r="2.3"/><circle cx="10.5" cy="16.5" r="2.3"/></svg></span> أدواتي</a>
+    <nav>
+      <a href="compress-images.html">ضغط الصور</a>
+      <a href="images-to-pdf.html">صور إلى PDF</a>
+      <a href="pdf-tools.html">PDF</a>
+      <a href="compress-pdf.html">ضغط PDF</a>
+      <a href="pdf-to-images.html">PDF إلى صور</a>
+      <a href="crop-rotate.html">قص وتدوير</a>
+      <a href="heic-to-jpg.html">HEIC</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>أدوات مجانية تعمل داخل متصفحك</h1>
+    <p>اضغط صورك، حوّلها إلى PDF، ادمج ملفات PDF أو اضغطها، حوّلها إلى صور، اقصص ولفّ الصور، وحوّل HEIC إلى JPG. كل شيء على جهازك، بدون تسجيل.</p>
+    <ul class="badges">
+      <li class="badge">بدون رفع ملفات</li>
+      <li class="badge">بدون تسجيل</li>
+      <li class="badge">يعمل على الموبايل</li>
+      <li class="badge">يعمل بدون إنترنت</li>
+    </ul>
+    <div class="installbar">
+      <button class="btn secondary" id="install" hidden>ثبّت أدواتي على الشاشة</button>
+      <span class="hint">في الآيفون: مشاركة ← إضافة إلى الشاشة الرئيسية</span>
+    </div>
+  </section>
+
+  <section class="grid" aria-label="الأدوات">
+    <div class="card">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 12h6M15 12h6M9.5 8.5 6 12l3.5 3.5M14.5 8.5 18 12l-3.5 3.5"/></svg></div>
+      <h2>ضغط الصور</h2>
+      <p>قلّل حجم صورة أو عدة صور مع تحكم في الجودة والمقاس، وشاهد الحجم قبل وبعد.</p>
+      <a class="go" href="compress-images.html">افتح الأداة ←</a>
+    </div>
+    <div class="card">
+      <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="11" height="11" rx="2"/><path d="M9 20h9a2 2 0 0 0 2-2v-9"/></svg></div>
+      <h2>تحويل الصور إلى PDF</h2>
+      <p>اجمع صورك في ملف PDF واحد مرتب، بمقاس A4 أو بمقاس الصور نفسها.</p>
+      <a class="go" href="images-to-pdf.html">افتح الأداة ←</a>
+    </div>
+    <div class="card">
+      <div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="7" height="12" rx="1.6"/><rect x="13" y="9" width="7" height="12" rx="1.6"/></svg></div>
+      <h2>دمج وتقسيم PDF</h2>
+      <p>ادمج عدة ملفات PDF في ملف واحد، أو استخرج صفحات محددة في ملف جديد.</p>
+      <a class="go" href="pdf-tools.html">افتح الأداة ←</a>
+    </div>
+    <div class="card">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M9 12h6M9 16h6"/></svg></div>
+      <h2>ضغط ملفات PDF</h2>
+      <p>صغّر حجم PDF بوضع خفيف يحافظ على النص، أو وضع قوي لتوفير أكبر.</p>
+      <a class="go" href="compress-pdf.html">افتح الأداة ←</a>
+    </div>
+    <div class="card">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><circle cx="11" cy="13" r="2"/><path d="M8 19l3-3 2 2 2-2 1 1"/></svg></div>
+      <h2>تحويل PDF إلى صور</h2>
+      <p>كل صفحة في ملف PDF تصبح صورة JPG أو PNG جاهزة للمشاركة أو العرض.</p>
+      <a class="go" href="pdf-to-images.html">افتح الأداة ←</a>
+    </div>
+    <div class="card">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M6 2v16h16"/><path d="M2 6h16v16"/></svg></div>
+      <h2>قص وتدوير الصور</h2>
+      <p>حدد الجزء الذي تريده من الصورة، لفّها أو اقلبها، ونزّل النتيجة بنفس دقتها.</p>
+      <a class="go" href="crop-rotate.html">افتح الأداة ←</a>
+    </div>
+    <div class="card">
+      <div class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.2"/><path d="M10.5 18.5h3"/></svg></div>
+      <h2>تحويل HEIC إلى JPG</h2>
+      <p>صور الآيفون بصيغة HEIC حوّلها إلى JPG تفتح في أي برنامج وتُقبل في أي موقع.</p>
+      <a class="go" href="heic-to-jpg.html">افتح الأداة ←</a>
+    </div>
+  </section>
+  <p class="hint" style="text-align:center;margin:4px 0 0">محتاج أداة معيّنة؟ <a href="mailto:malakatm28@gmail.com?subject=اقتراح أداة">اقترحها</a>.</p>
+
+  <article class="prose">
+    <h2>لماذا «أدواتي» مختلفة؟</h2>
+    <p>معظم مواقع الأدوات تطلب منك رفع الملف إلى سيرفرها، ثم تنتظر المعالجة، ثم تُنزّل الناتج. هذا يعني أن صورك ومستنداتك تُخزَّن على جهاز لا تعرفه، وأن سرعة العمل تتوقف على سرعة الإنترنت، وأن هناك حدًا لحجم الملف المسموح.</p>
+    <p>في «أدواتي» لا يوجد سيرفر يستقبل الملفات. الصفحة نفسها تحتوي الكود الذي يقوم بالعمل، والمتصفح هو الذي ينفّذه على جهازك. هذا يغيّر ثلاثة أشياء:</p>
+    <ul>
+      <li><b>الخصوصية:</b> الملف لا يترك هاتفك أو حاسوبك أبدًا، حتى لو كان يحتوي على أوراق رسمية أو صور شخصية.</li>
+      <li><b>السرعة:</b> لا يوجد وقت انتظار للرفع أو التنزيل. الوقت يعتمد على جهازك فقط.</li>
+      <li><b>الحجم:</b> لا حد مفروض من السيرفر. الحد الوحيد هو ذاكرة الجهاز المتاحة.</li>
+    </ul>
+
+    <h2>كيف تعمل الأداة بدون سيرفر؟</h2>
+    <p>الصور تُقرأ داخل الصفحة وتُرسم على لوحة رسم داخلية (canvas)، ثم يُعيد المتصفح ترميزها بصيغة JPEG أو WebP بجودة محددة. تقليل الجودة والمقاس هو ما يخفّض الحجم.</p>
+    <p>ملفات PDF تُفتح وتُعدّل بمكتبة تعمل في المتصفح: تُنسخ الصفحات المطلوبة إلى مستند جديد، ويُبنى ملف PDF ويُحمَّل إلى جهازك مباشرة. ولأن الرسم والتحويل يحدثان على جهازك، فإن الملفات الكبيرة تحتاج ذاكرة أكبر ووقتًا أطول.</p>
+
+    <h2>ثبّت الموقع كتطبيق</h2>
+    <p>يمكنك تثبيت «أدواتي» على شاشة هاتفك ليفتح في نافذة مستقلة بدون شريط عنوان، ويعمل بعد أول فتح بدون إنترنت. على الأندرويد: قائمة المتصفح ← «إضافة إلى الشاشة الرئيسية» أو زر التثبيت أعلاه. على الآيفون في سفاري: زر المشاركة ← «إضافة إلى الشاشة الرئيسية».</p>
+
+    <h2>أشياء يجب أن تعرفها قبل الاستخدام</h2>
+    <ul>
+      <li>الملفات لا تُحفظ عندنا ولا يمكن استرجاعها، فاحتفظ دائمًا بنسخة أصلية.</li>
+      <li>الضغط بالجودة المنخفضة جدًا يقلل الحجم لكنه يُظهر تشويشًا حول الحروف والخطوط.</li>
+      <li>ملفات PDF المشفّرة بكلمة مرور لا تُفتح في أدوات PDF.</li>
+    </ul>
+  </article>
+
+  <article class="prose">
+    <h2>أسئلة متكررة</h2>
+    <details><summary>هل تُرفع ملفاتي إلى الإنترنت؟</summary><p>لا. كل المعالجة تحدث داخل المتصفح. يمكنك فصل الإنترنت بعد فتح الصفحة وستكمل الأداة عملها.</p></details>
+    <details><summary>هل توجد حدود لحجم الملف؟</summary><p>لا حد من جهتنا. الحد الحقيقي هو ذاكرة جهازك؛ الملفات الكبيرة جدًا قد تبطئ الهاتف.</p></details>
+    <details><summary>هل يمكن تثبيت الموقع كتطبيق؟</summary><p>نعم، من قائمة المتصفح «إضافة إلى الشاشة الرئيسية». بعد التثبيت يفتح كتطبيق مستقل ويعمل بدون إنترنت.</p></details>
+    <details><summary>هل الموقع مجاني؟</summary><p>نعم، وبدون تسجيل أو حساب. لا نطلب بريدًا ولا رقم هاتف.</p></details>
+    <details><summary>هل يعمل على الآيفون والأندرويد؟</summary><p>نعم، الموقع مصمم للموبايل أولًا ويعمل في سفاري وكروم وأغلب المتصفحات الحديثة.</p></details>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fl">
+      <a href="compress-images.html">ضغط الصور</a>
+      <a href="images-to-pdf.html">صور إلى PDF</a>
+      <a href="pdf-tools.html">PDF</a>
+      <a href="compress-pdf.html">ضغط PDF</a>
+      <a href="pdf-to-images.html">PDF إلى صور</a>
+      <a href="crop-rotate.html">قص وتدوير</a>
+      <a href="heic-to-jpg.html">HEIC</a>
+    </div>
+    <div>أدواتي — أدوات عربية مجانية تعمل على جهازك.</div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحويل PDF إلى صور JPG وPNG مجانًا — أدواتي</title>
+<meta name="description" content="حوّل صفحات ملف PDF إلى صور جاهزة للمشاركة. اختر الدقة والصيغة، وحمّل كل صفحة كصورة. كل شيء داخل متصفحك بدون رفع.">
+<link rel="canonical" href="https://aicompass-ar.github.io/adawati/pdf-to-images.html">
+<meta property="og:title" content="تحويل PDF إلى صور — أدواتي">
+<meta property="og:description" content="كل صفحة من ملف PDF تصبح صورة، داخل المتصفح بدون رفع.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aicompass-ar.github.io/adawati/pdf-to-images.html">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d7d70">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="أدواتي">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"تحويل PDF إلى صور — أدواتي","url":"https://aicompass-ar.github.io/adawati/pdf-to-images.html","applicationCategory":"MultimediaApplication","operatingSystem":"Any","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"><path d="M4 7.5h9M18.5 7.5H20M4 16.5h4M13 16.5h7"/><circle cx="15.5" cy="7.5" r="2.3"/><circle cx="10.5" cy="16.5" r="2.3"/></svg></span> أدواتي</a>
+    <nav>
+      <a href="compress-images.html">ضغط الصور</a>
+      <a href="images-to-pdf.html">صور إلى PDF</a>
+      <a href="pdf-tools.html">PDF</a>
+      <a href="compress-pdf.html">ضغط PDF</a>
+      <a href="pdf-to-images.html">PDF إلى صور</a>
+      <a href="crop-rotate.html">قص وتدوير</a>
+      <a href="heic-to-jpg.html">HEIC</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>تحويل PDF إلى صور</h1>
+    <p>كل صفحة من ملف PDF تتحول إلى صورة JPG أو PNG جاهزة للمشاركة أو العرض. الصفحات تُرسم داخل متصفحك، والملف لا يُرفع.</p>
+  </section>
+
+  <section class="panel">
+    <label class="drop" id="drop">
+      <strong>اضغط لاختيار ملف PDF</strong>
+      <span>PDF — ملف واحد في المرة</span>
+      <input type="file" id="file" accept="application/pdf,.pdf">
+    </label>
+
+    <div id="info" class="note" hidden></div>
+
+    <div class="field">
+      <label>الدقة
+        <span class="hint">72 للعرض السريع، 110 للاستخدام العادي، 150 لصورة أوضح.</span>
+      </label>
+      <div class="seg">
+        <label><input type="radio" name="dpi" value="72"> 72</label>
+        <label><input type="radio" name="dpi" value="110" checked> 110</label>
+        <label><input type="radio" name="dpi" value="150"> 150</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>صيغة الصور</label>
+      <div class="seg">
+        <label><input type="radio" name="fmt" value="image/jpeg" checked> JPG</label>
+        <label><input type="radio" name="fmt" value="image/png"> PNG</label>
+      </div>
+    </div>
+
+    <button class="btn" id="go" disabled>حوّل الصفحات</button>
+    <div id="status" class="summary" hidden></div>
+    <div id="err" class="err" hidden></div>
+    <div id="pages"></div>
+    <div id="all" style="margin-top:12px"></div>
+  </section>
+
+  <article class="prose">
+    <h2>لماذا تحتاج تحويل PDF إلى صور؟</h2>
+    <ul>
+      <li><b>المشاركة على واتساب أو فيسبوك:</b> كثير من الناس لا يفتحون ملفات PDF على الهاتف، لكنهم يفتحون الصور.</li>
+      <li><b>عرض صفحة داخل عرض تقديمي:</b> الصور تُدرج مباشرة في PowerPoint أو Google Slides أو Canva.</li>
+      <li><b>وضع صفحة في منشور أو ستوري:</b> المنشور يحتاج صورة لا مستندًا.</li>
+      <li><b>استخراج صفحة واحدة:</b> من عقد أو تقرير، لتبقى صورة واضحة يمكن إرسالها.</li>
+    </ul>
+
+    <h2>كيف تعمل الأداة؟</h2>
+    <ol>
+      <li>اختر ملف PDF. ستظهر عدد صفحاته.</li>
+      <li>حدد الدقة والصيغة: JPG أصغر حجمًا وأسرع في المشاركة، PNG أوضح للحدود والنصوص الدقيقة.</li>
+      <li>اضغط «حوّل الصفحات». تُرسم كل صفحة وتحصل على صورة مستقلة.</li>
+      <li>نزّل أي صفحة وحدها، أو استخدم «تنزيل الكل».</li>
+    </ol>
+
+    <h2>ما الذي يجب أن تعرفه؟</h2>
+    <ul>
+      <li><b>الصفحة تصبح صورة:</b> النص فيها لن يبقى قابلًا للتحديد أو البحث أو النسخ، وهذا طبيعي في أي تحويل من PDF إلى صورة.</li>
+      <li><b>الدقة تحدد الحجم والوضوح:</b> دقة أعلى تعني صورة أوضح وملفًا أكبر. للقراءة على الشاشة، 110 كافية.</li>
+      <li><b>الملفات الطويلة:</b> تحويل ملف من ١٠٠ صفحة على الهاتف يستهلك وقتًا وذاكرة. ابدأ بعدد صفحات قليل إن كان جهازك قديمًا.</li>
+      <li><b>الملفات المحمية بكلمة مرور</b> لا تُفتح هنا.</li>
+      <li><b>الملف الأصلي لا يتغير.</b> كل الناتج نسخ جديدة تُحمَّل إلى جهازك.</li>
+    </ul>
+
+    <h2>أسئلة متكررة</h2>
+    <details><summary>هل يُرفع ملفي إلى الإنترنت؟</summary><p>لا. الصفحات تُرسم داخل المتصفح على جهازك. أول مرة قد تستغرق ثانية أو اثنتين لتحميل قارئ PDF، ثم يعمل بسرعة.</p></details>
+    <details><summary>هل يمكن تحويل الصور إلى PDF بالعكس؟</summary><p>نعم، من أداة <a href="images-to-pdf.html">تحويل الصور إلى PDF</a>.</p></details>
+    <details><summary>لماذا الصورة الناتجة كبيرة الحجم؟</summary><p>لأن الدقة عالية أو الصيغة PNG. جرّب JPG بدقة 110، أو مرّر الصور بعد التحويل على أداة <a href="compress-images.html">ضغط الصور</a>.</p></details>
+    <details><summary>هل يمكن تحويل نطاق صفحات فقط؟</summary><p>ليس في هذه النسخة؛ كل الصفحات تُحوَّل ويمكنك تنزيل ما تريد منها.</p></details>
+    <details><summary>هل يعمل على الآيفون؟</summary><p>نعم في سفاري. عند التنزيل قد يسألك النظام عن مكان حفظ الصور، اختر «حفظ الصورة».</p></details>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fl"><a href="index.html">الرئيسية</a><a href="pdf-tools.html">دمج وتقسيم PDF</a><a href="compress-pdf.html">ضغط PDF</a><a href="images-to-pdf.html">صور إلى PDF</a></div>
+    <div>أدواتي — أدوات عربية مجانية تعمل على جهازك.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var input=document.getElementById('file'),drop=document.getElementById('drop'),
+      info=document.getElementById('info'),go=document.getElementById('go'),
+      statusEl=document.getElementById('status'),errEl=document.getElementById('err'),
+      pagesEl=document.getElementById('pages'),allEl=document.getElementById('all');
+  var src=null,total=0,libsLoaded=false,outputs=[];
+  function fmt(b){ if(b<1024) return b+' بايت'; if(b<1048576) return (b/1024).toFixed(0)+' ك.ب'; return (b/1048576).toFixed(2)+' م.ب'; }
+  function show(el,t){el.hidden=false;el.textContent=t;}
+  function hide(el){el.hidden=true;el.textContent='';}
+  function loadPdfJs(){
+    if(libsLoaded) return Promise.resolve();
+    return new Promise(function(res,rej){
+      if(window.pdfjsLib){ pdfjsLib.GlobalWorkerOptions.workerSrc='pdf.worker.min.js'; libsLoaded=true; return res(); }
+      var s=document.createElement('script');
+      s.src='pdf.min.js';
+      s.onload=function(){ pdfjsLib.GlobalWorkerOptions.workerSrc='pdf.worker.min.js'; libsLoaded=true; res(); };
+      s.onerror=function(){ rej(new Error('تعذّر تحميل قارئ PDF')); };
+      document.head.appendChild(s);
+    });
+  }
+  function pick(f){
+    hide(errEl);hide(statusEl);hide(info);pagesEl.innerHTML='';allEl.innerHTML='';go.disabled=true;src=null;total=0;outputs=[];
+    if(!/pdf$/i.test(f.name)&&f.type!=='application/pdf'){ show(errEl,'الملف ليس PDF.'); return; }
+    src=f;
+    f.arrayBuffer().then(function(buf){
+      window.__buf=buf;
+      return loadPdfJs();
+    }).then(function(){
+      return pdfjsLib.getDocument({data:new Uint8Array(window.__buf.slice(0))}).promise;
+    }).then(function(doc){
+      total=doc.numPages;
+      try{doc.destroy()}catch(_){}
+      show(info,f.name+' — '+total+' صفحة · '+fmt(f.size));
+      go.disabled=false;
+    }).catch(function(e){
+      show(errEl,'تعذّر فتح الملف. إن كان محميًا بكلمة مرور فأزل الحماية أولًا.');
+    });
+  }
+  input.addEventListener('change',function(e){if(e.target.files[0])pick(e.target.files[0]);input.value='';});
+  ['dragenter','dragover'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('drag')})});
+  ['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('drag')})});
+  drop.addEventListener('drop',function(e){if(e.dataTransfer&&e.dataTransfer.files[0])pick(e.dataTransfer.files[0])});
+
+  go.addEventListener('click',function(){
+    if(!src) return;
+    hide(errEl);hide(statusEl);pagesEl.innerHTML='';allEl.innerHTML='';outputs=[];
+    go.disabled=true;
+    var dpi=parseInt(document.querySelector('input[name=dpi]:checked').value,10);
+    var fmtv=document.querySelector('input[name=fmt]:checked').value;
+    var ext=fmtv==='image/png'?'png':'jpg';
+    var doc;
+    show(statusEl,'جارٍ التحويل… 0 / '+total);
+    pdfjsLib.getDocument({data:new Uint8Array(window.__buf.slice(0))}).promise.then(function(d){
+      doc=d;
+      function step(i){
+        if(i>d.numPages){
+          try{doc.destroy()}catch(_){}
+          hide(statusEl);
+          var sum=outputs.reduce(function(s,o){return s+o.blob.size},0);
+          show(statusEl,total+' صورة · الحجم الكلي '+fmt(sum));
+          var btn=document.createElement('button');
+          btn.className='btn secondary';btn.textContent='تنزيل الكل ('+total+' صورة)';
+          btn.onclick=function(){
+            outputs.forEach(function(o,i){
+              setTimeout(function(){
+                var a=document.createElement('a');a.href=o.url;a.download='page-'+(i+1)+'.'+ext;
+                document.body.appendChild(a);a.click();a.remove();
+              },i*500);
+            });
+          };
+          allEl.appendChild(btn);
+          go.disabled=false;
+          return Promise.resolve();
+        }
+        return d.getPage(i).then(function(page){
+          var vp=page.getViewport({scale:dpi/72});
+          var c=document.createElement('canvas');
+          c.width=Math.round(vp.width);c.height=Math.round(vp.height);
+          var ctx=c.getContext('2d');
+          ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);
+          return page.render({canvasContext:ctx,viewport:vp}).promise.then(function(){
+            return new Promise(function(res){
+              c.toBlob(function(blob){
+                var url=URL.createObjectURL(blob);
+                outputs.push({blob:blob,url:url});
+                var row=document.createElement('div');row.className='item';
+                var thumb=document.createElement('img');
+                thumb.src=url;thumb.alt='';thumb.style.width='44px';thumb.style.height='56px';thumb.style.objectFit='cover';thumb.style.borderRadius='8px';thumb.style.border='1px solid var(--line)';
+                var nm=document.createElement('div');nm.className='nm';
+                var b=document.createElement('b');b.textContent='صفحة '+i;
+                var s=document.createElement('small');s.textContent=c.width+'×'+c.height+' · '+fmt(blob.size);
+                nm.appendChild(b);nm.appendChild(s);
+                var a=document.createElement('a');a.className='dl';a.textContent='تنزيل';a.href=url;a.download='page-'+i+'.'+ext;
+                row.appendChild(thumb);row.appendChild(nm);row.appendChild(a);
+                pagesEl.appendChild(row);
+                statusEl.textContent='جارٍ التحويل… '+i+' / '+d.numPages;
+                res();
+              },fmtv,0.9);
+            });
+          });
+        }).then(function(){ return step(i+1); });
+      }
+      return step(1);
+    }).catch(function(e){
+      hide(statusEl);show(errEl,'تعذّر التحويل: '+(e&&e.message?e.message:e));go.disabled=false;
+    });
+  });
+})();
+</script>
+</body>
+</html>

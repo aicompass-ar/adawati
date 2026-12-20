@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ضغط ملفات PDF وتصغير حجمها مجانًا — أدواتي</title>
+<meta name="description" content="قلّل حجم ملف PDF على الموبايل: وضع خفيف يحافظ على النص، ووضع قوي يحوّل الصفحات لصور لتوفير أكبر. كل شيء داخل متصفحك بدون رفع.">
+<link rel="canonical" href="https://aicompass-ar.github.io/adawati/compress-pdf.html">
+<meta property="og:title" content="ضغط ملفات PDF مجانًا — أدواتي">
+<meta property="og:description" content="صغّر حجم ملف PDF داخل المتصفح، بدون رفع.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aicompass-ar.github.io/adawati/compress-pdf.html">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d7d70">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="أدواتي">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"ضغط PDF — أدواتي","url":"https://aicompass-ar.github.io/adawati/compress-pdf.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"><path d="M4 7.5h9M18.5 7.5H20M4 16.5h4M13 16.5h7"/><circle cx="15.5" cy="7.5" r="2.3"/><circle cx="10.5" cy="16.5" r="2.3"/></svg></span> أدواتي</a>
+    <nav>
+      <a href="compress-images.html">ضغط الصور</a>
+      <a href="images-to-pdf.html">صور إلى PDF</a>
+      <a href="pdf-tools.html">PDF</a>
+      <a href="compress-pdf.html">ضغط PDF</a>
+      <a href="pdf-to-images.html">PDF إلى صور</a>
+      <a href="crop-rotate.html">قص وتدوير</a>
+      <a href="heic-to-jpg.html">HEIC</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>ضغط ملفات PDF</h1>
+    <p>صغّر حجم ملف PDF قبل إرساله أو رفعه. اختر الوضع الخفيف للحفاظ على النص، أو القوي لتوفير أكبر. الملف لا يترك جهازك.</p>
+  </section>
+
+  <section class="panel">
+    <label class="drop" id="drop">
+      <strong>اضغط لاختيار ملف PDF</strong>
+      <span>PDF — ملف واحد في المرة</span>
+      <input type="file" id="file" accept="application/pdf,.pdf">
+    </label>
+
+    <div id="info" class="note" hidden></div>
+
+    <div class="field">
+      <label>طريقة الضغط
+        <span class="hint">الوضع القوي يحوّل كل صفحة إلى صورة، فيصغر الملف كثيرًا لكن النص لا يبقى قابلًا للتحديد أو البحث.</span>
+      </label>
+      <div class="seg">
+        <label><input type="radio" name="mode" value="light" checked> خفيف (بدون تغيير الجودة)</label>
+        <label><input type="radio" name="mode" value="strong"> قوي (تحويل الصفحات لصور)</label>
+      </div>
+    </div>
+
+    <div class="field" id="strongOpts" hidden>
+      <label>دقة الصفحات
+        <span class="hint">72 مناسبة للقراءة على الشاشة، 110 للاستخدام العادي، 150 للأرشفة والطباعة.</span>
+      </label>
+      <div class="seg">
+        <label><input type="radio" name="dpi" value="72"> 72</label>
+        <label><input type="radio" name="dpi" value="110" checked> 110</label>
+        <label><input type="radio" name="dpi" value="150"> 150</label>
+      </div>
+    </div>
+
+    <button class="btn" id="go" disabled>اضغط الملف</button>
+    <div id="status" class="summary" hidden></div>
+    <div id="err" class="err" hidden></div>
+    <div id="out" style="margin-top:12px"></div>
+  </section>
+
+  <article class="prose">
+    <h2>لماذا يكبر ملف PDF؟</h2>
+    <p>حجم ملف PDF يتحدد أساسًا بما داخله: الصور المضمنة فيه، والخطوط، والبيانات الإضافية. الملف الذي أُنشئ من مسح ضوئي قد يحتوي صورة بدقة عالية لكل صفحة، وصورة بدقة 300 نقطة/بوصة لصفحة A4 تساوي عدة ميجابايتات. الملف الذي أُنشئ من برنامج كتابة يحتوي نصًا وخطوطًا فقط، ويكون صغيرًا بطبيعته مهما كان عدد صفحاته.</p>
+    <p>لهذا لا يوجد «مقاس واحد» يناسب كل الملفات: ملف نصي صغير لا يمكن تصغيره كثيرًا دون فقدان النص، وملف ممسوح ضوئيًا يمكن تصغيره إلى عُشر حجمه تقريبًا بدقة أقل.</p>
+
+    <h2>الوضعان، وأيهما تختار؟</h2>
+    <ul>
+      <li><b>الخفيف:</b> يعيد بناء الملف بكفاءة أكبر دون إعادة ضغط الصور ولا تحويل النص إلى صورة. النص يبقى قابلًا للبحث والتحديد، والجودة كما هي. التوفير في هذا الوضع صغير في الغالب — بضعة بالمئة — لأنه لا يمس المحتوى الثقيل.</li>
+      <li><b>القوي:</b> يرسم كل صفحة كصورة بدقة تختارها ثم يعيد بناء الملف من الصور. هذا هو الوضع الذي يصغّر الملفات الممسوحة ضوئيًا والملفات المصوّرة بشكل واضح، لكنه يفقد طبقة النص: لا يمكن بعدها البحث داخل الملف ولا تحديد الكلمات.</li>
+    </ul>
+    <div class="note"><b>قاعدة سريعة:</b> إن كان الملف نصيًا وتحتاج البحث فيه، استخدم الخفيف. إن كان ممسوحًا ضوئيًا أو صورًا، أو تحتاج إرساله بأي شكل، فالقوي أنسب.</div>
+
+    <h2>خطوات الضغط</h2>
+    <ol>
+      <li>اختر ملف PDF. ستظهر عدد صفحاته وحجمه الحالي.</li>
+      <li>اختر الطريقة: خفيف أو قوي، وحدد الدقة إن اخترت القوي.</li>
+      <li>اضغط «اضغط الملف». تظهر النتيجة بالحجم قبل وبعد ونسبة التوفير.</li>
+      <li>اضغط «تنزيل» للحصول على الملف الجديد. الملف الأصلي يبقى كما هو.</li>
+    </ol>
+
+    <h2>ما الذي يجب أن تتوقعه؟</h2>
+    <ul>
+      <li>الوضع القوي على ملف نصي طويل قد ينتج ملفًا <b>أكبر</b> من الأصلي، لأن النص الخفيف يتحول إلى صورة ثقيلة. الأداة تخبرك بذلك بوضوح قبل التنزيل.</li>
+      <li>الملفات المحمية بكلمة مرور لا تُفتح هنا.</li>
+      <li>الملفات الكبيرة جدًا (فوق ٥٠ ميجابايت) قد تستهلك ذاكرة الهاتف؛ الأفضل تجربتها على الكمبيوتر.</li>
+      <li>التوقيعات الرقمية تفقد صلاحيتها بعد أي إعادة بناء للملف، وهذا طبيعي في كل أدوات الضغط.</li>
+    </ul>
+
+    <h2>أسئلة متكررة</h2>
+    <details><summary>هل يُرفع ملفي إلى الإنترنت؟</summary><p>لا. الملف يُقرأ ويُعالج داخل المتصفح على جهازك، وملف الناتج يُنزَّل مباشرة إليه.</p></details>
+    <details><summary>كم يوفر الضغط فعلًا؟</summary><p>يعتمد على الملف: الملفات الممسوحة ضوئيًا تنزل كثيرًا في الوضع القوي، والملفات النصية قليلًا. الأداة تعرض الرقم الحقيقي قبل التنزيل، ولا تدّعي توفيرًا لا يحدث.</p></details>
+    <details><summary>هل يمكن الرجوع للنص بعد الوضع القوي؟</summary><p>لا. النص يصبح جزءًا من الصورة. احتفظ دائمًا بنسخة أصلية من الملف.</p></details>
+    <details><summary>هل يعمل مع الملفات الممسوحة ضوئيًا؟</summary><p>نعم، وهي الحالة التي يعطي فيها أكبر توفير.</p></details>
+    <details><summary>الملف طلع أكبر من الأصلي، لماذا؟</summary><p>يحدث في الوضع القوي مع الملفات النصية الصغيرة، لأن الصفحة النصية أخف بكثير من صورتها. جرّب الوضع الخفيف، أو ارفع الدقة لأقل قيمة.</p></details>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fl"><a href="index.html">الرئيسية</a><a href="pdf-tools.html">دمج وتقسيم PDF</a><a href="pdf-to-images.html">PDF إلى صور</a><a href="compress-images.html">ضغط الصور</a></div>
+    <div>أدواتي — أدوات عربية مجانية تعمل على جهازك.</div>
+  </div>
+</footer>
+
+<script src="pdf-lib.min.js"></script>
+<script>
+(function(){
+  var input=document.getElementById('file'),drop=document.getElementById('drop'),
+      info=document.getElementById('info'),go=document.getElementById('go'),
+      statusEl=document.getElementById('status'),errEl=document.getElementById('err'),
+      out=document.getElementById('out'),strongOpts=document.getElementById('strongOpts');
+  var src=null,pages=0,libsLoaded=false;
+  function fmt(b){ if(b<1024) return b+' بايت'; if(b<1048576) return (b/1024).toFixed(0)+' ك.ب'; return (b/1048576).toFixed(2)+' م.ب'; }
+  function r2(v){ return Math.round(v*100)/100; }
+  function show(el,t){el.hidden=false;el.textContent=t;}
+  function hide(el){el.hidden=true;el.textContent='';}
+
+  [].forEach.call(document.querySelectorAll('input[name=mode]'),function(r){
+    r.addEventListener('change',function(){ strongOpts.hidden = document.querySelector('input[name=mode]:checked').value!=='strong'; });
+  });
+
+  function loadPdfJs(){
+    if(libsLoaded) return Promise.resolve();
+    return new Promise(function(res,rej){
+      if(window.pdfjsLib){ pdfjsLib.GlobalWorkerOptions.workerSrc='pdf.worker.min.js'; libsLoaded=true; return res(); }
+      var s=document.createElement('script');
+      s.src='pdf.min.js';
+      s.onload=function(){ pdfjsLib.GlobalWorkerOptions.workerSrc='pdf.worker.min.js'; libsLoaded=true; res(); };
+      s.onerror=function(){ rej(new Error('تعذّر تحميل قارئ PDF')); };
+      document.head.appendChild(s);
+    });
+  }
+
+  function pick(f){
+    hide(errEl);hide(statusEl);hide(info);out.innerHTML='';go.disabled=true;src=null;pages=0;
+    if(!/pdf$/i.test(f.name)&&f.type!=='application/pdf'){ show(errEl,'الملف ليس PDF.'); return; }
+    f.arrayBuffer().then(function(buf){
+      return PDFLib.PDFDocument.load(buf,{ignoreEncryption:true});
+    }).then(function(d){
+      pages=d.getPageCount();src=f;
+      show(info,f.name+' — '+pages+' صفحة · الحجم الحالي '+fmt(f.size));
+      go.disabled=false;
+    }).catch(function(e){
+      show(errEl,'تعذّر فتح الملف. إن كان محميًا بكلمة مرور فأزل الحماية أولًا.');
+    });
+  }
+  input.addEventListener('change',function(e){if(e.target.files[0])pick(e.target.files[0]);input.value='';});
+  ['dragenter','dragover'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('drag')})});
+  ['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('drag')})});
+  drop.addEventListener('drop',function(e){if(e.dataTransfer&&e.dataTransfer.files[0])pick(e.dataTransfer.files[0])});
+
+  function buildPDF(imgs,opt){
+    var A4=[595.28,841.89],enc=new TextEncoder();
+    var parts=[],len=0,offsets=[];
+    function add(x){var b=(typeof x==='string')?enc.encode(x):x;parts.push(b);len+=b.length;}
+    function obj(num,dict,stream){offsets[num]=len;add(num+' 0 obj\n'+dict+'\n');if(stream){add('stream\n');add(stream);add('\nendstream\n');}add('endobj\n');}
+    add('%PDF-1.4\n');add(new Uint8Array([0x25,0xE2,0xE3,0xCF,0xD3,0x0A]));
+    var n=imgs.length,kids=[];
+    for(var i=0;i<n;i++) kids.push((3+i*3)+' 0 R');
+    obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+    obj(2,'<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+n+' >>');
+    for(i=0;i<n;i++){
+      var im=imgs[i],pw,ph;
+      if(im.w>im.h){pw=A4[1];ph=A4[0];} else {pw=A4[0];ph=A4[1];}
+      var m=0,sc=Math.min((pw-2*m)/im.w,(ph-2*m)/im.h);
+      var dw=im.w*sc,dh=im.h*sc,x=(pw-dw)/2,y=(ph-dh)/2;
+      var po=3+i*3,co=4+i*3,io=5+i*3;
+      obj(po,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+r2(pw)+' '+r2(ph)+'] /Resources << /XObject << /Im0 '+io+' 0 R >> >> /Contents '+co+' 0 R >>');
+      var content='q '+r2(dw)+' 0 0 '+r2(dh)+' '+r2(x)+' '+r2(y)+' cm /Im0 Do Q';
+      obj(co,'<< /Length '+content.length+' >>',content);
+      obj(io,'<< /Type /XObject /Subtype /Image /Width '+im.w+' /Height '+im.h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+im.bytes.length+' >>',im.bytes);
+    }
+    var total=2+n*3+1,xref=len,x='xref\n0 '+total+'\n0000000000 65535 f \n';
+    for(var k=1;k<total;k++){var o=''+(offsets[k]||0);while(o.length<10)o='0'+o;x+=o+' 00000 n \n';}
+    add(x);
+    add('trailer\n<< /Size '+total+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF');
+    return new Blob(parts,{type:'application/pdf'});
+  }
+
+  function light(buf){
+    return PDFLib.PDFDocument.load(buf,{ignoreEncryption:true}).then(function(d){
+      return d.save({useObjectStreams:true,addDefaultPage:false,objectsPerTick:200});
+    }).then(function(bytes){ return new Blob([bytes],{type:'application/pdf'}); });
+  }
+
+  function strong(buf,dpi){
+    return loadPdfJs().then(function(){
+      return pdfjsLib.getDocument({data:buf.slice(0)}).promise;
+    }).then(function(doc){
+      var imgs=[];
+      function next(i){
+        if(i>doc.numPages) return Promise.resolve();
+        return doc.getPage(i).then(function(page){
+          var vp=page.getViewport({scale:dpi/72});
+          var c=document.createElement('canvas');
+          c.width=Math.round(vp.width);c.height=Math.round(vp.height);
+          var ctx=c.getContext('2d');
+          ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);
+          return page.render({canvasContext:ctx,viewport:vp}).promise.then(function(){
+            return new Promise(function(res){
+              c.toBlob(function(blob){
+                blob.arrayBuffer().then(function(ab){
+                  imgs.push({bytes:new Uint8Array(ab),w:c.width,h:c.height});
+                  res();
+                });
+              },'image/jpeg',0.75);
+            });
+          });
+        }).then(function(){ return next(i+1); });
+      }
+      return next(1).then(function(){
+        try{doc.destroy()}catch(_){}
+        return buildPDF(imgs,{});
+      });
+    });
+  }
+
+  go.addEventListener('click',function(){
+    if(!src) return;
+    hide(errEl);hide(statusEl);out.innerHTML='';go.disabled=true;
+    var mode=document.querySelector('input[name=mode]:checked').value;
+    var dpi=parseInt(document.querySelector('input[name=dpi]:checked').value,10);
+    show(statusEl, mode==='strong'?'جارٍ ضغط الصفحات… قد يأخذ وقتًا في الملفات الطويلة':'جارٍ الضغط…');
+    src.arrayBuffer().then(function(buf){
+      return (mode==='strong'?strong(buf,dpi):light(buf));
+    }).then(function(blob){
+      var pct=Math.round((1-blob.size/src.size)*100);
+      hide(statusEl);
+      var a=document.createElement('a');
+      a.className='btn';a.href=URL.createObjectURL(blob);
+      a.download='compressed.pdf';
+      a.textContent='تنزيل الملف ('+fmt(blob.size)+')';
+      out.appendChild(a);
+      var msg='قبل: '+fmt(src.size)+' · بعد: '+fmt(blob.size)+' · '+(pct>0?('توفير '+pct+'%'):'الملف مش أصغر');
+      if(pct<=0) msg+=(mode==='strong'?' — الوضع القوي كبّر الملف لأن صفحاته نصية خفيفة. جرّب الوضع الخفيف.':' — جرّب الوضع القوي أو دقة أقل.');
+      statusEl.hidden=false;
+      statusEl.className='summary'+(pct<=0?' bad':'');
+      statusEl.textContent=msg;
+    }).catch(function(e){
+      hide(statusEl);show(errEl,'تعذّر الضغط: '+(e&&e.message?e.message:e));
+    }).then(function(){go.disabled=false;});
+  });
+})();
+</script>
+</body>
+</html>

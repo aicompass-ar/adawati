@@ -1,0 +1,19 @@
+{
+  "name": "أدواتي — أدوات عربية تعمل على جهازك",
+  "short_name": "أدواتي",
+  "description": "ضغط الصور وتحويلها إلى PDF، دمج وتقسيم وضغط ملفات PDF، تحويل PDF إلى صور، قص وتدوير الصور، وتحويل HEIC إلى JPG. كل الأدوات تعمل داخل المتصفح.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f8f8",
+  "theme_color": "#0d7d70",
+  "categories": ["utilities", "productivity", "photo"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
