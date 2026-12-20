@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دمج الصور في صورة واحدة مجانًا — أدواتي</title>
+<meta name="description" content="اجمع عدة صور في صورة واحدة: فوق بعض أو جنب بعض أو شبكة ٢×٢ و٣×٣، داخل المتصفح بدون رفع.">
+<link rel="canonical" href="https://aicompass-ar.github.io/adawati/collage-images.html">
+<meta property="og:title" content="دمج الصور في صورة واحدة مجانًا — أدواتي">
+<meta property="og:description" content="اجمع عدة صور في صورة واحدة: فوق بعض أو جنب بعض أو شبكة ٢×٢ و٣×٣، داخل المتصفح بدون رفع.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aicompass-ar.github.io/adawati/collage-images.html">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d7d70">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="أدواتي">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"دمج الصور في صورة واحدة مجانًا — أدواتي","url":"https://aicompass-ar.github.io/adawati/collage-images.html","applicationCategory":"MultimediaApplication","operatingSystem":"Any","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"><path d="M4 7.5h9M18.5 7.5H20M4 16.5h4M13 16.5h7"/><circle cx="15.5" cy="7.5" r="2.3"/><circle cx="10.5" cy="16.5" r="2.3"/></svg></span> أدواتي</a>
+    <nav>
+      <a href="compress-images.html">ضغط الصور</a>
+      <a href="images-to-pdf.html">صور إلى PDF</a>
+      <a href="pdf-tools.html">PDF</a>
+      <a href="compress-pdf.html">ضغط PDF</a>
+      <a href="pdf-to-images.html">PDF إلى صور</a>
+      <a href="crop-rotate.html">قص وتدوير</a>
+      <a href="heic-to-jpg.html">HEIC</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>دمج الصور في صورة واحدة</h1>
+    <p>اختار الصور وترتيبها، وهتطلع لك صورة واحدة جاهزة للمشاركة.</p>
+  </section>
+
+  <section class="panel">
+    <label class="drop" id="drop">
+      <strong>اضغط لاختيار الصور</strong>
+      <span>اختار من صورتين لحد ٩ صور</span>
+      <input type="file" id="file" accept="image/*" multiple>
+    </label>
+
+    <div class="field">
+      <label>الترتيب</label>
+      <div class="seg">
+        <label><input type="radio" name="layout" value="v" checked> فوق بعض</label>
+        <label><input type="radio" name="layout" value="h"> جنب بعض</label>
+        <label><input type="radio" name="layout" value="g2"> شبكة ٢×٢</label>
+        <label><input type="radio" name="layout" value="g3"> شبكة ٣×٣</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="gap">المسافة بين الصور: <span id="gv">12</span> بكسل</label>
+      <input type="range" id="gap" min="0" max="40" value="12">
+    </div>
+
+    <div class="field">
+      <label>خلفية المسافات</label>
+      <div class="seg">
+        <label><input type="radio" name="bg" value="#ffffff" checked> أبيض</label>
+        <label><input type="radio" name="bg" value="#0a1413"> غامق</label>
+        <label><input type="radio" name="bg" value="#e6f4f1"> أخضر فاتح</label>
+      </div>
+    </div>
+
+    <button class="btn" id="go" disabled>اعمل الصورة المجمعة</button>
+    <div id="out" style="margin-top:12px"></div>
+    <div id="status" class="summary" hidden></div>
+    <div id="err" class="err" hidden></div>
+  </section>
+
+  <article class="prose">
+    <h2>كيف تدمج عدة صور في صورة واحدة؟</h2>
+    <ol>
+      <li>اختار الصور (من صورتين لحد ٩).</li>
+      <li>اختار الترتيب: فوق بعض، جنب بعض، أو شبكة ٢×٢ / ٣×٣.</li>
+      <li>اضبط المسافة والخلفية، واضغط الزر.</li>
+      <li>نزّل الصورة النهائية بجودة عالية.</li>
+    </ol>
+
+    <h2>إمتى تستخدم كل ترتيب؟</h2>
+    <ul>
+      <li><b>فوق بعض:</b> لقطات شاشة متتالية أو محادثة طويلة عايز تجمعها في صورة واحدة.</li>
+      <li><b>جنب بعض:</b> مقارنة صورتين قبل وبعد.</li>
+      <li><b>شبكة ٢×٢ أو ٣×٣:</b> ألبوم سريع أو منشور بأكثر من صورة.</li>
+    </ul>
+
+    <h2>حدود لازم تعرفها</h2>
+    <ul>
+      <li>الصور بتتقص من النص في الشبكات عشان تملأ المربع بنفس النسبة — مش بتتمطط.</li>
+      <li>الحد الأقصى ٩ صور في المرة عشان الذاكرة على الموبايل.</li>
+      <li>النتيجة بتتحفظ JPG، فمفيش شفافية.</li>
+    </ul>
+
+    <h2>أسئلة متكررة</h2>
+    <details><summary>هل ملفاتي بتترفع على سيرفر؟</summary><p>لأ. كل العمل بيحصل جوه المتصفح على جهازك، ومفيش أي إرسال. تقدر تفصل الإنترنت بعد فتح الصفحة.</p></details>
+    <details><summary>هل فيه حد لحجم الملف؟</summary><p>مفيش حد من جهتنا. الحد الحقيقي هو ذاكرة جهازك، والملفات الكبيرة جدًا ممكن تبطئ الموبايل.</p></details>
+  </article>
+</main>
+
+<footer class="wrap">
+  <div class="fl">
+    <a href="index.html">الرئيسية</a>
+    <a href="resize-images.html">تغيير المقاس</a>
+    <a href="images-to-pdf.html">صور إلى PDF</a>
+    <a href="watermark-images.html">علامة مائية</a>
+  </div>
+  <div>أدواتي — كل الأدوات تعمل داخل متصفحك، وملفاتك لا تُرفع لأي سيرفر.</div>
+</footer>
+<script src="toolkit.js"></script>
+
+<script>
+(function(){
+  var input=AT.$('file'), drop=AT.$('drop'), go=AT.$('go'),
+      out=AT.$('out'), statusEl=AT.$('status'), errEl=AT.$('err');
+  var files=[];
+  function err(m){ errEl.textContent=m; AT.show(errEl); }
+  AT.wireDrop(drop,input,function(f){
+    files=f.filter(AT.isImage).slice(0,9);
+    AT.hide(errEl); AT.hide(statusEl); out.innerHTML='';
+    go.disabled=files.length<2;
+    if(files.length<2) err('اختار صورتين على الأقل.');
+  });
+  var gapEl=AT.$('gap');
+  gapEl.addEventListener('input',function(){ AT.$('gv').textContent=gapEl.value; });
+  function val(n){ var r=document.querySelector('input[name='+n+']:checked'); return r?r.value:null; }
+
+  go.addEventListener('click',async function(){
+    if(files.length<2) return;
+    go.disabled=true; AT.hide(errEl); out.innerHTML=''; AT.hide(statusEl);
+    AT.progShow('بيتم تجميع الصور…');
+    try{
+      var imgs=[];
+      for(var i=0;i<files.length;i++){
+        AT.progress(0.1+0.5*(i/files.length),'بيتم تجهيز الصورة '+(i+1)+' من '+files.length+'…');
+        imgs.push(await AT.loadImage(files[i]));
+        await new Promise(function(r){ setTimeout(r,0); });
+      }
+      var gap=parseInt(gapEl.value,10), layout=val('layout'), bg=val('bg')||'#fff';
+      var cols = layout==='h'?imgs.length : layout==='v'?1 : layout==='g2'?2 : 3;
+      var rows = Math.ceil(imgs.length/cols);
+      var base = 1400;
+      var cell = Math.floor((base-(cols+1)*gap)/cols);
+      var W = cols*cell+(cols+1)*gap;
+      var H = rows*cell+(rows+1)*gap;
+      var cv=document.createElement('canvas'); cv.width=W; cv.height=H;
+      var ctx=cv.getContext('2d');
+      ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+      ctx.imageSmoothingQuality='high';
+      for(var k=0;k<imgs.length;k++){
+        var im=imgs[k], r=Math.floor(k/cols), c=k%cols;
+        var dx=gap+c*(cell+gap), dy=gap+r*(cell+gap);
+        var s=Math.max(cell/im.naturalWidth,cell/im.naturalHeight);
+        var sw=Math.round(cell/s), sh=Math.round(cell/s);
+        var sx=Math.round((im.naturalWidth-sw)/2), sy=Math.round((im.naturalHeight-sh)/2);
+        ctx.save(); ctx.beginPath(); ctx.rect(dx,dy,cell,cell); ctx.clip();
+        ctx.drawImage(im,sx,sy,sw,sh,dx,dy,cell,cell);
+        ctx.restore();
+        AT.progress(0.6+0.35*(k/imgs.length),'بيتم الرسم…');
+      }
+      var blob=await AT.toBlob(cv,'image/jpeg',0.92);
+      var name='collage-'+Date.now()+'.jpg';
+      var a=AT.dlLink(blob,name,'تنزيل الصورة ('+AT.fmt(blob.size)+' · '+W+'×'+H+')');
+      out.appendChild(a);
+      statusEl.innerHTML='جاهزة · '+imgs.length+' صور · '+W+'×'+H;
+      AT.show(statusEl);
+    }catch(ex){ err('حصلت مشكلة: '+ex.message); }
+    AT.progHide(); go.disabled=false;
+  });
+})();
+</script>
+
+</body>
+</html>
