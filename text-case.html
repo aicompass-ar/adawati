@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تغيير حالة النص (كبير/صغير) مجانًا — أدواتي</title>
+<meta name="description" content="غيّر حالة الحروف الإنجليزية في أي نص: كبير أو صغير أو أول حرف كبير، ونظّف المسافات — داخل المتصفح.">
+<link rel="canonical" href="https://aicompass-ar.github.io/adawati/text-case.html">
+<meta property="og:title" content="تغيير حالة النص (كبير/صغير) مجانًا — أدواتي">
+<meta property="og:description" content="غيّر حالة الحروف الإنجليزية في أي نص: كبير أو صغير أو أول حرف كبير، ونظّف المسافات — داخل المتصفح.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aicompass-ar.github.io/adawati/text-case.html">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d7d70">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="أدواتي">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"تغيير حالة النص (كبير/صغير) مجانًا — أدواتي","url":"https://aicompass-ar.github.io/adawati/text-case.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"><path d="M4 7.5h9M18.5 7.5H20M4 16.5h4M13 16.5h7"/><circle cx="15.5" cy="7.5" r="2.3"/><circle cx="10.5" cy="16.5" r="2.3"/></svg></span> أدواتي</a>
+    <nav>
+      <a href="compress-images.html">ضغط الصور</a>
+      <a href="images-to-pdf.html">صور إلى PDF</a>
+      <a href="pdf-tools.html">PDF</a>
+      <a href="compress-pdf.html">ضغط PDF</a>
+      <a href="pdf-to-images.html">PDF إلى صور</a>
+      <a href="crop-rotate.html">قص وتدوير</a>
+      <a href="heic-to-jpg.html">HEIC</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>حالة النص</h1>
+    <p>حوّل النص لكبير أو صغير أو أول حرف كبير، وانزله كملف نصي.</p>
+  </section>
+
+  <section class="panel">
+    <div class="field">
+      <label for="t">النص الأصلي</label>
+      <textarea id="t" rows="8" placeholder="الصق النص هنا…" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--card);color:var(--ink);line-height:1.8"></textarea>
+    </div>
+    <div class="seg">
+      <button class="btn small secondary" data-mode="upper">ABC كبير</button>
+      <button class="btn small secondary" data-mode="lower">abc صغير</button>
+      <button class="btn small secondary" data-mode="title">أول حرف كبير</button>
+      <button class="btn small secondary" data-mode="sentence">أول الجملة كبير</button>
+      <button class="btn small secondary" data-mode="toggle">اعكس الحالة</button>
+      <button class="btn small secondary" data-mode="spaces">نظّف المسافات</button>
+    </div>
+    <div class="field" style="margin-top:16px">
+      <label for="o">الناتج</label>
+      <textarea id="o" rows="8" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--card);color:var(--ink);line-height:1.8"></textarea>
+    </div>
+    <div class="seg">
+      <button class="btn small" id="copy">انسخ</button>
+      <button class="btn small secondary" id="dl">نزّل txt</button>
+    </div>
+    <div id="status" class="summary" hidden></div>
+  </section>
+
+  <article class="prose">
+    <h2>إيه اللي كل زر بيعمله؟</h2>
+    <ul>
+      <li><b>ABC كبير:</b> كل الحروف الإنجليزية كبيرة.</li>
+      <li><b>abc صغير:</b> كل الحروف الإنجليزية صغيرة.</li>
+      <li><b>أول حرف كبير:</b> أول حرف في كل كلمة كبير (Title Case).</li>
+      <li><b>أول الجملة كبير:</b> أول حرف في كل جملة كبير والباقي صغير.</li>
+      <li><b>اعكس الحالة:</b> الكبير يبقى صغير والصغير يبقى كبير.</li>
+      <li><b>نظّف المسافات:</b> بيشيل المسافات الزيادة والأسطر الفاضية.</li>
+    </ul>
+
+    <h2>حدود لازم تعرفها</h2>
+    <ul>
+      <li>الأزرار دي بتأثر على <b>الحروف الإنجليزية</b> فقط؛ النص العربي مالوش حالة أحرف، فبيفضل زي ما هو.</li>
+      <li>«أول الجملة كبير» بيعتمد على علامات الترقيم (. ! ? ؟)، فالنص اللي بدون ترقيم بيتعامل كجملة واحدة.</li>
+      <li>التنظيف بيحافظ على معنى النص، لكنه بيغيّر شكل الأسطر — خد نسخة من الأصل لو محتاجها.</li>
+    </ul>
+
+    <h2>أسئلة متكررة</h2>
+    <details><summary>هل ملفاتي بتترفع على سيرفر؟</summary><p>لأ. كل العمل بيحصل جوه المتصفح على جهازك، ومفيش أي إرسال. تقدر تفصل الإنترنت بعد فتح الصفحة.</p></details>
+    <details><summary>هل فيه حد لحجم الملف؟</summary><p>مفيش حد من جهتنا. الحد الحقيقي هو ذاكرة جهازك، والملفات الكبيرة جدًا ممكن تبطئ الموبايل.</p></details>
+  </article>
+</main>
+
+<footer class="wrap">
+  <div class="fl">
+    <a href="index.html">الرئيسية</a>
+    <a href="word-counter.html">عدّاد الكلمات</a>
+    <a href="text-lines.html">ترتيب الأسطر</a>
+    <a href="index.html">كل الأدوات</a>
+  </div>
+  <div>أدواتي — كل الأدوات تعمل داخل متصفحك، وملفاتك لا تُرفع لأي سيرفر.</div>
+</footer>
+
+<script>
+(function(){
+  var t=document.getElementById('t'), o=document.getElementById('o'), st=document.getElementById('status');
+  function note(m){ st.textContent=m; st.hidden=false; setTimeout(function(){ st.hidden=true; },1400); }
+  function titleCase(s){ return s.replace(/\S+/g,function(w){ return w.charAt(0).toUpperCase()+w.slice(1).toLowerCase(); }); }
+  function sentenceCase(s){
+    return s.toLowerCase().replace(/(^|[.!?؟۔]\s+)([a-z])/g,function(m,a,b){ return a+b.toUpperCase(); });
+  }
+  function toggleCase(s){ return s.replace(/[a-zA-Z]/g,function(c){ return c===c.toUpperCase()?c.toLowerCase():c.toUpperCase(); }); }
+  var modes={
+    upper:function(s){ return s.toUpperCase(); },
+    lower:function(s){ return s.toLowerCase(); },
+    title:titleCase,
+    sentence:sentenceCase,
+    toggle:toggleCase,
+    spaces:function(s){ return s.replace(/[ \t]+/g,' ').replace(/ *\n */g,'\n').replace(/\n{3,}/g,'\n\n').trim(); }
+  };
+  document.querySelectorAll('[data-mode]').forEach(function(b){
+    b.addEventListener('click',function(){ o.value=modes[b.getAttribute('data-mode')](t.value); note('تم'); });
+  });
+  document.getElementById('copy').addEventListener('click',async function(){
+    try{ await navigator.clipboard.writeText(o.value); note('اتنسخ'); }
+    catch(e){ o.select(); document.execCommand('copy'); note('اتنسخ'); }
+  });
+  document.getElementById('dl').addEventListener('click',function(){
+    var blob=new Blob([o.value],{type:'text/plain;charset=utf-8'});
+    var a=document.createElement('a'); a.className='btn'; a.href=URL.createObjectURL(blob);
+    a.download='text.txt'; a.textContent='تنزيل النص'; a.click();
+  });
+})();
+</script>
+
+</body>
+</html>
