@@ -36,9 +36,17 @@
     'crop-rotate':'<path d="M6 2v16h16"/><path d="M2 6h16v16"/>',
     'heic-to-jpg':'<rect x="7" y="2" width="10" height="20" rx="2.2"/><path d="M10.5 18.5h3"/>',
     'word-to-pdf':'<path d="M5 3h9l5 5v13H5z"/><path d="M8 13l1.4 5 1.9-3.6 1.9 3.6L15 13"/>',
-    'pdf-to-word':'<path d="M5 3h9l5 5v13H5z"/><path d="M14.6 15.4l3.6-3.6 1.5 1.5-3.6 3.6-2 .5z"/>'
+    'pdf-to-word':'<path d="M5 3h9l5 5v13H5z"/><path d="M14.6 15.4l3.6-3.6 1.5 1.5-3.6 3.6-2 .5z"/>',
+    'resize-images':'<rect x="3" y="3" width="13" height="13" rx="2"/><path d="M21 14v7h-7"/><path d="M21 21l-4.5-4.5"/>',
+    'convert-images':'<path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/>',
+    'watermark-images':'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 10h8M12 10v6"/>',
+    'collage-images':'<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/>',
+    'rotate-pdf':'<path d="M6 3h8l4 4v14H6z"/><path d="M9.5 13.6a3 3 0 1 1 4.1 2.6"/><path d="M13.4 14.8l.5 2-2 .4"/>',
+    'word-counter':'<path d="M4 6h16M4 11h11M4 16h14M4 21h8"/>',
+    'text-case':'<path d="M3 18l3.6-10L10.2 18M4.4 14.4h4.4"/><circle cx="16.2" cy="13.4" r="2.9"/><path d="M19.1 10.5V16"/>',
+    'text-lines':'<path d="M4 6h10M4 10h16M4 14h12M4 18h7"/><path d="M16 15l3 3-3 3"/>'
   };
-  var CATS={images:'صور',pdf:'PDF',convert:'تحويل صيغ'};
+  var CATS={images:'صور',pdf:'PDF',convert:'تحويل صيغ',text:'نصوص'};
   var TOOLS=[
     {id:'compress-images',href:'compress-images.html',ar:'ضغط الصور',en:'Compress Images',cat:'images',kw:'compress image images jpeg jpg png webp حجم تصغير ضغط صورة صور'},
     {id:'images-to-pdf',href:'images-to-pdf.html',ar:'تحويل الصور إلى PDF',en:'Images to PDF',cat:'pdf',kw:'images to pdf jpg png صور pdf تحويل جمع دمج ملف'},
@@ -48,7 +56,15 @@
     {id:'crop-rotate',href:'crop-rotate.html',ar:'قص وتدوير الصور',en:'Crop & Rotate',cat:'images',kw:'crop rotate flip قص تدوير قلب لف صورة صور اقتصاص'},
     {id:'heic-to-jpg',href:'heic-to-jpg.html',ar:'تحويل HEIC إلى JPG',en:'HEIC to JPG',cat:'convert',kw:'heic heif jpg iphone آيفون صور تحويل صيغة'},
     {id:'word-to-pdf',href:'word-to-pdf.html',ar:'تحويل Word إلى PDF',en:'Word to PDF',cat:'convert',kw:'word docx pdf تحويل وورد مستند ملف'},
-    {id:'pdf-to-word',href:'pdf-to-word.html',ar:'تحويل PDF إلى Word',en:'PDF to Word',cat:'convert',kw:'pdf word docx تحويل استخراج نص مستند تعديل'}
+    {id:'pdf-to-word',href:'pdf-to-word.html',ar:'تحويل PDF إلى Word',en:'PDF to Word',cat:'convert',kw:'pdf word docx تحويل استخراج نص مستند تعديل'},
+    {id:'resize-images',href:'resize-images.html',ar:'تغيير مقاس الصور',en:'Resize Images',cat:'images',kw:'resize image مقاس ابعاد تصغير تكبير صورة'},
+    {id:'convert-images',href:'convert-images.html',ar:'تحويل صيغة الصور',en:'Image Converter',cat:'convert',kw:'convert image jpg png webp تحويل صيغة صور'},
+    {id:'watermark-images',href:'watermark-images.html',ar:'علامة مائية على الصور',en:'Watermark Images',cat:'images',kw:'watermark علامة مائية حقوق اسم صورة'},
+    {id:'collage-images',href:'collage-images.html',ar:'دمج الصور في صورة واحدة',en:'Collage',cat:'images',kw:'collage merge دمج صور كولاج صورة واحدة'},
+    {id:'rotate-pdf',href:'rotate-pdf.html',ar:'تدوير صفحات PDF',en:'Rotate PDF',cat:'pdf',kw:'rotate pdf تدوير صفحات قلب pdf'},
+    {id:'word-counter',href:'word-counter.html',ar:'عدّاد الكلمات والحروف',en:'Word Counter',cat:'text',kw:'word count عد كلمات حروف اسطر جمل نص'},
+    {id:'text-case',href:'text-case.html',ar:'حالة النص',en:'Text Case',cat:'text',kw:'case upper lower title حالة نص كبير صغير'},
+    {id:'text-lines',href:'text-lines.html',ar:'ترتيب وإزالة تكرار الأسطر',en:'Sort & Dedupe Lines',cat:'text',kw:'sort lines unique ترتيب تكرار اسطر قائمة'}
   ];
   function toolById(id){ for(var i=0;i<TOOLS.length;i++) if(TOOLS[i].id===id) return TOOLS[i]; return null; }
   function currentTool(){
