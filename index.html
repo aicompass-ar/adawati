@@ -48,13 +48,14 @@
 
 <main class="wrap">
   <section class="hero">
-    <h1>أدوات مجانية تعمل داخل متصفحك</h1>
-    <p>اضغط صورك، حوّلها إلى PDF، ادمج ملفات PDF أو اضغطها، حوّلها إلى صور، اقصص ولفّ الصور، وحوّل HEIC إلى JPG. كل شيء على جهازك، بدون تسجيل.</p>
+    <h1>كل أدوات ملفاتك في مكان واحد</h1>
+    <p class="lede">اضغط صورك، حوّل بين PDF وWord وHEIC، وادمج أو قسّم ملفاتك — كل ده جوه متصفحك، وملفاتك مش بتترفع لأي سيرفر.</p>
+    <div class="hero-search"><input type="search" id="heroSearch" placeholder="ابحث عن أداة… مثال: ضغط، PDF، Word" aria-label="بحث عن أداة"></div>
     <ul class="badges">
       <li class="badge">بدون رفع ملفات</li>
       <li class="badge">بدون تسجيل</li>
-      <li class="badge">يعمل على الموبايل</li>
       <li class="badge">يعمل بدون إنترنت</li>
+      <li class="badge">يعمل على الموبايل</li>
     </ul>
     <div class="installbar">
       <button class="btn secondary" id="install" hidden>ثبّت أدواتي على الشاشة</button>
@@ -106,10 +107,22 @@
     <h2 class="cat-title" id="catConvert">تحويل صيغ</h2>
     <div class="grid">
     <div class="card">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5z"/><path d="M8 13l1.4 5 1.9-3.6 1.9 3.6L15 13"/></svg></div>
+      <h2>تحويل Word إلى PDF</h2>
+      <p>حوّل ملف docx إلى PDF جاهز للمشاركة، مع العناوين والقوائم والجداول والصور.</p>
+      <a class="go" href="word-to-pdf.html">افتح الأداة ←</a>
+    </div>
+    <div class="card">
       <div class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><circle cx="11" cy="13" r="2"/><path d="M8 19l3-3 2 2 2-2 1 1"/></svg></div>
       <h2>تحويل PDF إلى صور</h2>
       <p>كل صفحة في ملف PDF تصبح صورة JPG أو PNG جاهزة للمشاركة أو العرض.</p>
       <a class="go" href="pdf-to-images.html">افتح الأداة ←</a>
+    </div>
+    <div class="card">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5z"/><path d="M14.6 15.4l3.6-3.6 1.5 1.5-3.6 3.6-2 .5z"/></svg></div>
+      <h2>تحويل PDF إلى Word</h2>
+      <p>استخرج نص ملف PDF في ملف Word تقدر تعدّل فيه، عربي وإنجليزي.</p>
+      <a class="go" href="pdf-to-word.html">افتح الأداة ←</a>
     </div>
     <div class="card">
       <div class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.2"/><path d="M10.5 18.5h3"/></svg></div>
