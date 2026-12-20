@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تفقيط المبالغ بالحروف — أدواتي</title>
+<meta name="description" content="اكتب المبلغ وطلع صياغته بالحروف العربية جاهزة للفواتير والشيكات، داخل المتصفح وبدون رفع أي بيانات.">
+<link rel="canonical" href="https://aicompass-ar.github.io/adawati/tafqeet.html">
+<meta property="og:title" content="تفقيط المبالغ بالحروف — أدواتي">
+<meta property="og:description" content="اكتب المبلغ وطلع صياغته بالحروف العربية جاهزة للفواتير والشيكات، داخل المتصفح وبدون رفع أي بيانات.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aicompass-ar.github.io/adawati/tafqeet.html">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d7d70">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="أدواتي">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"تفقيط المبالغ بالحروف — أدواتي","url":"https://aicompass-ar.github.io/adawati/tafqeet.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"><path d="M4 7.5h9M18.5 7.5H20M4 16.5h4M13 16.5h7"/><circle cx="15.5" cy="7.5" r="2.3"/><circle cx="10.5" cy="16.5" r="2.3"/></svg></span> أدواتي</a>
+    <nav>
+      <a href="index.html">الرئيسية</a>
+      <a href="tafqeet.html">تفقيط المبالغ</a>
+      <a href="arabic-digits.html">الأرقام</a>
+      <a href="arabic-counter.html">عدّاد عربي</a>
+      <a href="hijri-date.html">هجري وميلادي</a>
+      <a href="arabic-cleanup.html">تنظيف النص</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1>تفقيط المبالغ بالحروف</h1>
+    <p>اكتب المبلغ بالأرقام، وطلع صياغته بالحروف جاهزة للفاتورة أو الشيك — كله جوه متصفحك.</p>
+  </section>
+
+  <section class="panel">
+    <div class="field">
+      <label for="amount">المبلغ بالأرقام</label>
+      <input type="text" id="amount" inputmode="decimal" placeholder="مثال: 1250.75" autocomplete="off">
+      <span class="hint">تقدر تكتب ١٢٥٠٫٧٥ بالأرقام العربية كمان، والفاصلة أو النقطة للكسور.</span>
+    </div>
+
+    <div class="field">
+      <label for="cur">العملة</label>
+      <select id="cur">
+        <option value="EGP" selected>جنيه مصري (قرش)</option>
+        <option value="SAR">ريال سعودي (هللة)</option>
+        <option value="AED">درهم إماراتي (فلس)</option>
+        <option value="KWD">دينار كويتي (فلس)</option>
+        <option value="USD">دولار أمريكي (سنت)</option>
+        <option value="EUR">يورو (سنت)</option>
+      </select>
+    </div>
+
+    <div class="seg" style="margin:2px 0 0">
+      <label><input type="checkbox" id="cheque" checked> صيغة الشيكات (فقط … لا غير)</label>
+    </div>
+
+    <button class="btn" id="go">حوّل المبلغ لحروف</button>
+
+    <div id="out" class="result" hidden>
+      <div class="result-txt" id="outTxt"></div>
+      <div class="seg" style="margin-top:12px">
+        <button class="btn small secondary" id="copy">انسخ النص</button>
+      </div>
+    </div>
+    <div id="status" class="summary" hidden></div>
+    <div id="err" class="err" hidden></div>
+  </section>
+
+  <article class="prose">
+    <h2>إيه هي أداة التفقيط؟</h2>
+    <p>التفقيط معناه إنك تكتب المبلغ اللي بالأرقام بالحروف: <b>1250.75</b> تبقى <b>ألف ومئتان وخمسون جنيهًا وخمسة وسبعون قرشًا</b>. الصيغة دي مطلوبة في الشيكات والفواتير والعقود والإيصالات، لأن الرقم لوحده سهل يتغيّر أو يتقري غلط، والحروف بتحسم المبلغ.</p>
+
+    <h2>إزاي تستخدمها؟</h2>
+    <ol>
+      <li>اكتب المبلغ في الخانة (بالعربي أو الإنجليزي، بفاصلة أو نقطة للكسور).</li>
+      <li>اختار العملة، والكسور بتتكتب لوحدها: قرش، هللة، فلس، سنت.</li>
+      <li>اضغط «حوّل المبلغ لحروف» وانسخ الناتج زي ما هو.</li>
+    </ol>
+
+    <h2>إمتى تحتاجها؟</h2>
+    <ul>
+      <li>شيك بنكي لازم فيه المبلغ بالحروف جنب الأرقام.</li>
+      <li>فاتورة أو عرض سعر لعملاء بيفضّلوا الصيغة المكتوبة.</li>
+      <li>إيصال استلام أو عقد إيجار فيه مبلغ التأمين.</li>
+      <li>مراجعة شيك قديم مكتوب بالحروف والتأكد إنه مطابق للأرقام.</li>
+    </ul>
+
+    <h2>حدود لازم تعرفها</h2>
+    <ul>
+      <li>الأداة بتكتب <b>بالفصحى</b>: «خمسمائة جنيه» مش «خمسمية جنيه». الصيغة دي هي اللي البنوك والمحاكم بتقبلها.</li>
+      <li>الكسور بتتحسب على أساس <b>١٠٠</b> للوحدة (قرش، هللة، فلس، سنت). لو العملة بتتقسم بطريقة تانية، الناتج هيكون تقريبي.</li>
+      <li>أقصى مبلغ تقدر تفقّطه <b>٩٩٩ مليار</b> و٩٩ من الكسور. فوق كده الأداة هترفض.</li>
+      <li>الأرقام بالحروف مش بديل عن مراجعة بشرية: راجع المبلغ مرة تانية قبل ما تمضي شيك أو عقد.</li>
+      <li>لو المبلغ صفر، الناتج «صفر جنيه» — بعض البنوك بترفض شيك بمبلغ صفر أصلًا.</li>
+    </ul>
+
+    <h2>أسئلة متكررة</h2>
+    <details><summary>هل المبلغ بيتبعت لأي سيرفر؟</summary><p>لأ. التحويل بيحصل جوه الصفحة على جهازك، ومفيش أي إرسال لأي مكان.</p></details>
+    <details><summary>هل بيدعم الدينار والريال والدرهم؟</summary><p>أيوه، ومعاهم الجنيه والدولار واليورو. لو محتاج عملة تانية قول لنا.</p></details>
+    <details><summary>ليه بيقول «جنيهًا» مرة و«جنيهات» مرة؟</summary><p>دي قواعد العربي: من ٣ لـ١٠ بنجمع (ثلاثة جنيهات)، وفوق كده بنفرد (خمسة عشر جنيهًا). الأداة بتطبّق القاعدة دي أوتوماتيك.</p></details>
+    <details><summary>أعرف أستخدمها في شيك بنكي؟</summary><p>أيوه كمساعد في الصياغة، بس الشيك بيتكتب بالإيد أو بالطابعة، ومسؤولية المراجعة عليك.</p></details>
+  </article>
+</main>
+
+<script>
+(function(){
+  var UNITS=['','واحد','اثنان','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة'];
+  var TEENS=['عشرة','أحد عشر','اثنا عشر','ثلاثة عشر','أربعة عشر','خمسة عشر','ستة عشر','سبعة عشر','ثمانية عشر','تسعة عشر'];
+  var TENS=['','عشرة','عشرون','ثلاثون','أربعون','خمسون','ستون','سبعون','ثمانون','تسعون'];
+  var HUND=['','مائة','مئتان','ثلاثمائة','أربعمائة','خمسمائة','ستمائة','سبعمائة','ثمانمائة','تسعمائة'];
+  var SCALES=[
+    [1000000000,'مليار','ملياران','مليارات','مليارًا'],
+    [1000000,'مليون','مليونان','ملايين','مليونًا'],
+    [1000,'ألف','ألفان','آلاف','ألفًا']
+  ];
+  var CUR={
+    EGP:{one:'جنيه واحد',two:'جنيهان',n:'جنيه',few:'جنيهات',many:'جنيهًا',f:{one:'قرش واحد',two:'قرشان',n:'قرش',few:'قروش',many:'قرشًا'}},
+    SAR:{one:'ريال واحد',two:'ريالان',n:'ريال',few:'ريالات',many:'ريالًا',f:{one:'هللة واحدة',two:'هللتان',n:'هللة',few:'هللات',many:'هللة'}},
+    AED:{one:'درهم واحد',two:'درهمان',n:'درهم',few:'دراهم',many:'درهمًا',f:{one:'فلس واحد',two:'فلسان',n:'فلس',few:'فلوس',many:'فلسًا'}},
+    KWD:{one:'دينار واحد',two:'ديناران',n:'دينار',few:'دنانير',many:'دينارًا',f:{one:'فلس واحد',two:'فلسان',n:'فلس',few:'فلوس',many:'فلسًا'}},
+    USD:{one:'دولار واحد',two:'دولاران',n:'دولار',few:'دولارات',many:'دولارًا',f:{one:'سنت واحد',two:'سنتان',n:'سنت',few:'سنتات',many:'سنتًا'}},
+    EUR:{one:'يورو واحد',two:'يوروان',n:'يورو',few:'يوروات',many:'يورو',f:{one:'سنت واحد',two:'سنتان',n:'سنت',few:'سنتات',many:'سنتًا'}}
+  };
+
+  function g3(n){
+    var out=[],h=Math.floor(n/100),r=n%100;
+    if(h) out.push(HUND[h]);
+    if(r){
+      if(r<10) out.push(UNITS[r]);
+      else if(r<20) out.push(TEENS[r-10]);
+      else{
+        var u=r%10,t=Math.floor(r/10);
+        out.push(u?UNITS[u]+' و'+TENS[t]:TENS[t]);
+      }
+    }
+    return out.join(' و');
+  }
+
+  function words(n){
+    if(n===0) return 'صفر';
+    var parts=[];
+    for(var i=0;i<SCALES.length;i++){
+      var v=Math.floor(n/SCALES[i][0]);
+      if(!v) continue;
+      n=n%SCALES[i][0];
+      var s=SCALES[i];
+      if(v===1) parts.push(s[1]);
+      else if(v===2) parts.push(s[2]);
+      else if(v<=10) parts.push(g3(v)+' '+s[3]);
+      else parts.push(g3(v)+' '+s[4]);
+    }
+    if(n) parts.push(g3(n));
+    return parts.join(' و');
+  }
+
+  function unitPhrase(v,u){
+    if(v===1) return u.one;
+    if(v===2) return u.two;
+    var l2=v%100,w=words(v);
+    if(l2>=3&&l2<=10) return w+' '+u.few;
+    if(l2>=11&&l2<=99) return w+' '+u.many;
+    return w+' '+u.n;
+  }
+
+  function parseAmount(str){
+    var s=String(str||'').replace(/[\u0660-\u0669]/g,function(d){return String.fromCharCode(d.charCodeAt(0)-0x0660+48);})
+      .replace(/[\u06F0-\u06F9]/g,function(d){return String.fromCharCode(d.charCodeAt(0)-0x06F0+48);})
+      .replace(/[٬,\s]/g,'').replace(/[٫،]/g,'.');
+    if(!s) return null;
+    if(!/^\d*(\.\d*)?$/.test(s)) return null;
+    var v=parseFloat(s);
+    return isNaN(v)?null:v;
+  }
+
+  var $=function(id){return document.getElementById(id);};
+  var errEl=$('err'),statusEl=$('status'),out=$('out'),outTxt=$('outTxt');
+
+  function fail(m){ errEl.textContent=m; errEl.hidden=false; statusEl.hidden=true; out.hidden=true; }
+  function ok(m){ statusEl.textContent=m; statusEl.hidden=false; errEl.hidden=true; }
+
+  function convert(){
+    errEl.hidden=true; statusEl.hidden=true;
+    var v=parseAmount($('amount').value);
+    if(v===null){ fail('اكتب مبلغ صحيح بالأرقام، مثال: 1250.75'); return; }
+    if(v<0){ fail('المبلغ لازم يكون صفر أو أكبر من صفر.'); return; }
+    if(v>=1000000000000){ fail('أقصى مبلغ تقدر تفقّطه ٩٩٩ مليار.'); return; }
+    var c=CUR[$('cur').value]||CUR.EGP;
+    var whole=Math.floor(v);
+    var frac=Math.round((v-whole)*100);
+    if(frac===100){ whole+=1; frac=0; }
+    var parts=[];
+    parts.push(whole===0?'صفر '+c.n:unitPhrase(whole,c));
+    if(frac>0) parts.push(unitPhrase(frac,c.f));
+    var txt=parts.join(' و');
+    if($('cheque').checked) txt='فقط '+txt+' لا غير';
+    outTxt.textContent=txt;
+    out.hidden=false;
+    ok('المبلغ بالأرقام: '+whole+(frac?'.'+(frac<10?'0'+frac:frac):'')+' — راجعه قبل الاستخدام الرسمي.');
+  }
+
+  $('go').addEventListener('click',convert);
+  $('amount').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); convert(); } });
+  $('copy').addEventListener('click',function(){
+    var t=outTxt.textContent;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ ok('اتنسخ. الصقه في الفاتورة أو الشيك.'); },function(){ ok('النسخ مش متاح، حدد النص وانسخه بإيدك.'); });
+    }else{ ok('النسخ مش متاح، حدد النص وانسخه بإيدك.'); }
+  });
+})();
+</script>
+<footer class="wrap">
+  <div class="fl">
+    <a href="index.html">الرئيسية</a>
+    <a href="tafqeet.html">تفقيط المبالغ</a>
+    <a href="arabic-digits.html">تحويل الأرقام</a>
+    <a href="arabic-counter.html">عدّاد عربي</a>
+    <a href="hijri-date.html">هجري وميلادي</a>
+    <a href="arabic-cleanup.html">تنظيف النص</a>
+    <a href="about.html">من نحن</a>
+    <a href="privacy.html">الخصوصية</a>
+    <a href="terms.html">الشروط</a>
+  </div>
+  <div>أدواتي — كل الأدوات تعمل داخل متصفحك، وملفاتك لا تُرفع لأي سيرفر.</div>
+</footer>
+</body>
+</html>
