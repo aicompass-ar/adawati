@@ -34,7 +34,9 @@
     'compress-pdf':'<path d="M6 3h8l4 4v14H6z"/><path d="M9 12h6M9 16h6"/>',
     'pdf-to-images':'<path d="M6 3h8l4 4v14H6z"/><circle cx="11" cy="13" r="2"/><path d="M8 19l3-3 2 2 2-2 1 1"/>',
     'crop-rotate':'<path d="M6 2v16h16"/><path d="M2 6h16v16"/>',
-    'heic-to-jpg':'<rect x="7" y="2" width="10" height="20" rx="2.2"/><path d="M10.5 18.5h3"/>'
+    'heic-to-jpg':'<rect x="7" y="2" width="10" height="20" rx="2.2"/><path d="M10.5 18.5h3"/>',
+    'word-to-pdf':'<path d="M5 3h9l5 5v13H5z"/><path d="M8 13l1.4 5 1.9-3.6 1.9 3.6L15 13"/>',
+    'pdf-to-word':'<path d="M5 3h9l5 5v13H5z"/><path d="M14.6 15.4l3.6-3.6 1.5 1.5-3.6 3.6-2 .5z"/>'
   };
   var CATS={images:'صور',pdf:'PDF',convert:'تحويل صيغ'};
   var TOOLS=[
@@ -44,7 +46,9 @@
     {id:'compress-pdf',href:'compress-pdf.html',ar:'ضغط ملفات PDF',en:'Compress PDF',cat:'pdf',kw:'compress pdf ضغط تصغير ملفات pdf حجم'},
     {id:'pdf-to-images',href:'pdf-to-images.html',ar:'تحويل PDF إلى صور',en:'PDF to Images',cat:'convert',kw:'pdf to images jpg png تحويل pdf صور استخراج صفحات'},
     {id:'crop-rotate',href:'crop-rotate.html',ar:'قص وتدوير الصور',en:'Crop & Rotate',cat:'images',kw:'crop rotate flip قص تدوير قلب لف صورة صور اقتصاص'},
-    {id:'heic-to-jpg',href:'heic-to-jpg.html',ar:'تحويل HEIC إلى JPG',en:'HEIC to JPG',cat:'convert',kw:'heic heif jpg iphone آيفون صور تحويل صيغة'}
+    {id:'heic-to-jpg',href:'heic-to-jpg.html',ar:'تحويل HEIC إلى JPG',en:'HEIC to JPG',cat:'convert',kw:'heic heif jpg iphone آيفون صور تحويل صيغة'},
+    {id:'word-to-pdf',href:'word-to-pdf.html',ar:'تحويل Word إلى PDF',en:'Word to PDF',cat:'convert',kw:'word docx pdf تحويل وورد مستند ملف'},
+    {id:'pdf-to-word',href:'pdf-to-word.html',ar:'تحويل PDF إلى Word',en:'PDF to Word',cat:'convert',kw:'pdf word docx تحويل استخراج نص مستند تعديل'}
   ];
   function toolById(id){ for(var i=0;i<TOOLS.length;i++) if(TOOLS[i].id===id) return TOOLS[i]; return null; }
   function currentTool(){
@@ -239,6 +243,70 @@
       return true;
     }catch(e){ return false; }
   }
+  /* ================= progress bar ================= */
+  var progEl=null, progBar=null, progText=null, progDone=null;
+  function buildProgress(){
+    if(progEl||!document.body) return;
+    progEl=document.createElement('div');
+    progEl.className='progress-wrap';
+    progEl.hidden=true;
+    progEl.innerHTML='<div class="progress-bar"><span></span></div><div class="progress-text"></div>';
+    (document.documentElement||document.body).appendChild(progEl);
+    progBar=progEl.querySelector('.progress-bar span');
+    progText=progEl.querySelector('.progress-text');
+  }
+  function showProgress(text){
+    buildProgress(); if(!progEl) return;
+    clearTimeout(progDone);
+    progEl.hidden=false;
+    progEl.classList.remove('done');
+    progText.textContent=text||'بيتم التحضير…';
+  }
+  function setProgress(p,text){
+    buildProgress(); if(!progEl) return;
+    progEl.hidden=false; progEl.classList.remove('done');
+    if(text) progText.textContent=text;
+    if(typeof p==='number'){
+      progEl.classList.add('det');
+      progBar.style.width=Math.max(4,Math.min(100,Math.round(p*100)))+'%';
+    }
+  }
+  function hideProgress(){
+    if(!progEl||progEl.hidden) return;
+    progEl.classList.add('done');
+    clearTimeout(progDone);
+    progDone=setTimeout(function(){
+      if(!progEl) return;
+      progEl.hidden=true;
+      progEl.classList.remove('done','det');
+      progBar.style.width='';
+    },340);
+  }
+  window.AdawatiProgress={show:showProgress,set:setProgress,hide:hideProgress};
+
+  function watchProgress(){
+    if(!currentTool()) return;
+    var pending=null;
+    function start(text){
+      clearTimeout(pending);
+      pending=setTimeout(function(){ showProgress(text); },350);
+    }
+    document.addEventListener('change',function(e){
+      var t=e.target;
+      if(!t||t.type!=='file') return;
+      if(document.querySelector('#go, #goM, #goS')) return;
+      start('بيتم تجهيز الملف…');
+    },true);
+    document.addEventListener('click',function(e){
+      var b=e.target&&e.target.closest?e.target.closest('.panel button.btn, .panel button'):null;
+      if(b&&!b.disabled) start('بيتم المعالجة…');
+    },true);
+    var obs=new MutationObserver(function(){
+      if(document.querySelector('a[download]')||document.querySelector('.summary:not([hidden])')||document.querySelector('.err:not([hidden])')) hideProgress();
+    });
+    obs.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','class']});
+  }
+
   /* ================= UI ================= */
   var LOGO='<span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"><path d="M4 7.5h9M18.5 7.5H20M4 16.5h4M13 16.5h7"/><circle cx="15.5" cy="7.5" r="2.3"/><circle cx="10.5" cy="16.5" r="2.3"/></svg></span>';
   var ICON_MENU='<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
@@ -491,6 +559,26 @@
     });
   }
 
+
+  function wireHeroSearch(){
+    var inp=document.getElementById('heroSearch');
+    if(!inp) return;
+    function byHref(h){ for(var i=0;i<TOOLS.length;i++) if(TOOLS[i].href===h) return TOOLS[i]; return null; }
+    inp.addEventListener('input',function(){
+      var q=norm(inp.value);
+      Array.prototype.forEach.call(document.querySelectorAll('.cat .card'),function(c){
+        var a=c.querySelector('a.go'), t=a?byHref(a.getAttribute('href')):null;
+        var hay=t?norm(t.ar+' '+t.en+' '+t.kw):norm(c.textContent);
+        c.hidden=!!q && hay.indexOf(q)<0;
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('.cat'),function(sec){
+        if(!sec.querySelector('.card')) return;
+        var any=Array.prototype.some.call(sec.querySelectorAll('.card'),function(c){ return !c.hidden; });
+        sec.hidden=!any;
+      });
+    });
+  }
+
   function ready(fn){
     if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fn);
     else fn();
@@ -506,6 +594,8 @@
     buildHistorySection();
     renderHistory();
     handleReuseHash();
+    wireHeroSearch();
+    watchProgress();
     if(location.hash==='#menu') openDrawer();
   });
 
