@@ -51,9 +51,14 @@
     'text-to-speech':'<path d="M4 10v4h3l4 3V7L7 10z"/><path d="M15 9a4 4 0 0 1 0 6"/><path d="M18 7a7 7 0 0 1 0 10"/>',
     'excel-to-pdf':'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16"/>',
     'csv-excel':'<path d="M4 7h9M4 12h13M4 17h7"/><path d="M17 5l3 3-3 3"/>',
-    'markdown-to-pdf':'<path d="M4 6v8M4 6l3 4 3-4v8"/><path d="M15 10v6M12 13l3 3 3-3"/>'
+    'markdown-to-pdf':'<path d="M4 6v8M4 6l3 4 3-4v8"/><path d="M15 10v6M12 13l3 3 3-3"/>',
+    'tafqeet':'<path d="M5 6h14M5 11h9M5 16h6"/><circle cx="17.5" cy="16" r="2.5"/>',
+    'arabic-digits':'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 10v4M12 10v4M16 10v4"/>',
+    'arabic-counter':'<path d="M4 7h9M4 12h13M4 17h7"/><circle cx="18" cy="17" r="2.5"/>',
+    'hijri-date':'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    'arabic-cleanup':'<path d="M4 20l7-7"/><path d="M9 5l1.5 3L14 9.5 10.5 11 9 14l-1.5-3L4 9.5 7.5 8z"/>'
   };
-  var CATS={images:'صور',pdf:'PDF',convert:'تحويل صيغ',text:'نصوص'};
+  var CATS={images:'صور',pdf:'PDF',convert:'تحويل صيغ',text:'نصوص',ar:'عربي'};
   var TOOLS=[
     {id:'compress-images',href:'compress-images.html',ar:'ضغط الصور',en:'Compress Images',cat:'images',kw:'compress image images jpeg jpg png webp حجم تصغير ضغط صورة صور'},
     {id:'images-to-pdf',href:'images-to-pdf.html',ar:'تحويل الصور إلى PDF',en:'Images to PDF',cat:'pdf',kw:'images to pdf jpg png صور pdf تحويل جمع دمج ملف'},
@@ -78,7 +83,12 @@
     {id:'text-to-speech',href:'text-to-speech.html',ar:'النص إلى صوت',en:'Text to Speech',cat:'text',kw:'tts speech voice صوت نطق قراءة'},
     {id:'excel-to-pdf',href:'excel-to-pdf.html',ar:'تحويل Excel و CSV إلى PDF',en:'Excel to PDF',cat:'convert',kw:'excel xlsx csv pdf تحويل جدول'},
     {id:'csv-excel',href:'csv-excel.html',ar:'تحويل CSV إلى Excel والعكس',en:'CSV to Excel',cat:'convert',kw:'csv xlsx excel تحويل جدول'},
-    {id:'markdown-to-pdf',href:'markdown-to-pdf.html',ar:'تحويل Markdown إلى PDF',en:'Markdown to PDF',cat:'convert',kw:'markdown html pdf تحويل مستند'}
+    {id:'markdown-to-pdf',href:'markdown-to-pdf.html',ar:'تحويل Markdown إلى PDF',en:'Markdown to PDF',cat:'convert',kw:'markdown html pdf تحويل مستند'},
+    {id:'tafqeet',href:'tafqeet.html',ar:'تفقيط المبالغ بالحروف',en:'Amount in Words',cat:'ar',kw:'tafqeet tafqit تفقيط مبلغ بالحروف شيك فاتورة جنيه قرش ريال درهم دولار كتابة المبلغ'},
+    {id:'arabic-digits',href:'arabic-digits.html',ar:'تحويل الأرقام',en:'Arabic Digits',cat:'ar',kw:'ارقام عربية هندية فارسية تحويل digits numbers ١٢٣ ۱۲۳ 123'},
+    {id:'arabic-counter',href:'arabic-counter.html',ar:'عدّاد الحروف والكلمات العربي',en:'Arabic Counter',cat:'ar',kw:'عد كلمات حروف عربي اسطر كلمات فريدة counter arabic'},
+    {id:'hijri-date',href:'hijri-date.html',ar:'تحويل التاريخ هجري وميلادي',en:'Hijri Date',cat:'ar',kw:'تاريخ هجري ميلادي تحويل hijri gregorian date تقويم'},
+    {id:'arabic-cleanup',href:'arabic-cleanup.html',ar:'تنظيف النص العربي',en:'Arabic Cleanup',cat:'ar',kw:'تنظيف نص تشكيل تطويل همزات مسافات عربي clean arabic'}
   ];
   function toolById(id){ for(var i=0;i<TOOLS.length;i++) if(TOOLS[i].id===id) return TOOLS[i]; return null; }
   function currentTool(){
@@ -507,6 +517,7 @@
 
   function buildHistorySection(){
     if(currentTool()||document.getElementById('historySection')) return;
+    if(!document.querySelector('.cat')) return;   // الصفحات التعريفية ملهاش سجل عمليات
     var article=document.querySelector('article.prose');
     if(!article) return;
     var sec=document.createElement('section');
@@ -685,6 +696,27 @@
     render();
   }
 
+  function addSiteLinks(){
+    var pages=[['about.html','من نحن'],['privacy.html','سياسة الخصوصية'],['terms.html','شروط الاستخدام']];
+    var fl=document.querySelector('footer .fl');
+    if(fl){
+      pages.forEach(function(p){
+        if(!fl.querySelector('a[href="'+p[0]+'"]')){
+          var a=document.createElement('a'); a.href=p[0]; a.textContent=p[1]; fl.appendChild(a);
+        }
+      });
+    }
+    var dr=document.getElementById('drawer');
+    if(dr&&!dr.querySelector('.drawer-pages')){
+      var nav=document.createElement('nav');
+      nav.className='drawer-nav drawer-pages';
+      nav.setAttribute('aria-label','صفحات الموقع');
+      nav.innerHTML=pages.map(function(p){ return '<a href="'+p[0]+'"><span class="dt">'+p[1]+'</span></a>'; }).join('');
+      var foot=dr.querySelector('.drawer-foot');
+      if(foot) dr.insertBefore(nav,foot); else dr.appendChild(nav);
+    }
+  }
+
   function ready(fn){
     if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fn);
     else fn();
@@ -693,6 +725,7 @@
   ready(function(){
     buildHeaderControls();
     buildDrawer();
+    addSiteLinks();
     applyTheme(savedTheme());
     toolPageIcon();
     addDropHints();
