@@ -189,16 +189,16 @@
         if(hdr){
           var hImg=await textPng(hdr,base*1.9,'#444444');
           var emb=await doc.embedPng(hImg.bytes);
-          var hw=size.width*0.6, hh=hw*hImg.h/hImg.w;
-          if(hh>size.height*0.08){ hh=size.height*0.08; hw=hh*hImg.w/hImg.h; }
+          var hh=size.height*0.034, hw=hh*hImg.w/hImg.h;
+          if(hw>size.width*0.9){ hw=size.width*0.9; hh=hw*hImg.h/hImg.w; }
           p.drawImage(emb,{x:(size.width-hw)/2,y:size.height-hh-size.height*0.02,width:hw,height:hh});
         }
         if(ftr){
           var fImg=await textPng(ftr,base*1.9,'#444444');
           var emb2=await doc.embedPng(fImg.bytes);
-          var fw=size.width*0.5, fh=fw*fImg.h/fImg.w;
-          if(fh>size.height*0.07){ fh=size.height*0.07; fw=fh*fImg.w/fImg.h; }
-          p.drawImage(emb2,{x:(size.width-fw)/2,y:size.height*0.02,width:fw,height:fh});
+          var fh=size.height*0.026, fw=fh*fImg.w/fImg.h;
+          if(fw>size.width*0.9){ fw=size.width*0.9; fh=fw*fImg.h/fImg.w; }
+          p.drawImage(emb2,{x:(size.width-fw)/2,y:size.height*(numMode!=='none'?0.05:0.02),width:fw,height:fh});
         }
         if(numMode!=='none'){
           var n=i+1+start;
@@ -207,7 +207,8 @@
                     : String(n);
           var nImg=await textPng(label,base*2.1,'#333333');
           var emb3=await doc.embedPng(nImg.bytes);
-          var nw=Math.min(size.width*0.35,size.width*0.42), nh=nw*nImg.h/nImg.w;
+          var nh=size.height*0.028, nw=nh*nImg.w/nImg.h;
+          if(nw>size.width*0.5){ nw=size.width*0.5; nh=nw*nImg.h/nImg.w; }
           var nx = pos==='right' ? size.width-nw-size.width*0.06 : pos==='left' ? size.width*0.06 : (size.width-nw)/2;
           p.drawImage(emb3,{x:nx,y:size.height*0.025,width:nw,height:nh});
         }
