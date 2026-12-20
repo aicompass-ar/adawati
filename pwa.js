@@ -810,6 +810,27 @@
     hero.appendChild(b);
   }
 
+  var GUIDES={
+    'compress-images.html':['compress-image-mobile.html','إزاي أضغط صورة من الموبايل؟'],
+    'pdf-to-word.html':['pdf-to-word-arabic.html','دليل تحويل PDF إلى Word بالعربي'],
+    'tafqeet.html':['tafqeet-amount-words.html','دليل تفقيط المبلغ بالحروف'],
+    'pdf-to-images.html':['pdf-to-images-guide.html','دليل تحويل PDF إلى صور'],
+    'images-to-pdf.html':['images-to-pdf-guide.html','دليل تحويل الصور إلى PDF'],
+    'heic-to-jpg.html':['heic-to-jpg-guide.html','دليل تحويل HEIC إلى JPG'],
+    'word-to-pdf.html':['word-to-pdf-arabic.html','دليل تحويل Word إلى PDF بالعربي'],
+    'compress-pdf.html':['compress-pdf-guide.html','دليل ضغط ملفات PDF']
+  };
+  function addGuideLink(){
+    var t=currentTool(); if(!t) return;
+    var g=GUIDES[t.href]; if(!g) return;
+    var hero=document.querySelector('.hero'); if(!hero||hero.querySelector('.guide-link')) return;
+    var a=document.createElement('a');
+    a.className='share-btn guide-link';
+    a.href=g[0];
+    a.textContent=g[1]+' ←';
+    hero.appendChild(a);
+  }
+
   function ready(fn){
     if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fn);
     else fn();
@@ -823,6 +844,7 @@
     buildFavSection();
     buildRecentSection();
     addShareButton();
+    addGuideLink();
     var __ct=currentTool(); if(__ct) recentPush(__ct.id);
     applyTheme(savedTheme());
     toolPageIcon();
