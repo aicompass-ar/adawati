@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عدّاد الكلمات والحروف مجانًا — أدواتي</title>
+<meta name="description" content="احسب عدد الكلمات والحروف والأسطر والجمل ووقت القراءة لأي نص عربي أو إنجليزي، لحظيًا في المتصفح.">
+<link rel="canonical" href="https://aicompass-ar.github.io/adawati/word-counter.html">
+<meta property="og:title" content="عدّاد الكلمات والحروف مجانًا — أدواتي">
+<meta property="og:description" content="احسب عدد الكلمات والحروف والأسطر والجمل ووقت القراءة لأي نص عربي أو إنجليزي، لحظيًا في المتصفح.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aicompass-ar.github.io/adawati/word-counter.html">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d7d70">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="أدواتي">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"عدّاد الكلمات والحروف مجانًا — أدواتي","url":"https://aicompass-ar.github.io/adawati/word-counter.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"><path d="M4 7.5h9M18.5 7.5H20M4 16.5h4M13 16.5h7"/><circle cx="15.5" cy="7.5" r="2.3"/><circle cx="10.5" cy="16.5" r="2.3"/></svg></span> أدواتي</a>
+    <nav>
+      <a href="compress-images.html">ضغط الصور</a>
+      <a href="images-to-pdf.html">صور إلى PDF</a>
+      <a href="pdf-tools.html">PDF</a>
+      <a href="compress-pdf.html">ضغط PDF</a>
+      <a href="pdf-to-images.html">PDF إلى صور</a>
+      <a href="crop-rotate.html">قص وتدوير</a>
+      <a href="heic-to-jpg.html">HEIC</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>عدّاد الكلمات والحروف</h1>
+    <p>الصق النص وهتشوف عدد الكلمات والحروف والأسطر ووقت القراءة فورًا.</p>
+  </section>
+
+  <section class="panel">
+    <div class="field">
+      <label for="t">النص</label>
+      <textarea id="t" rows="10" placeholder="الصق أو اكتب النص هنا…" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--card);color:var(--ink);line-height:1.8"></textarea>
+    </div>
+    <div class="grid" style="margin:8px 0 0">
+      <div class="card"><h3 style="margin:0;font-size:15px">الكلمات</h3><p id="cWords" style="font-size:26px;font-weight:800;color:var(--accent-dark);margin:4px 0 0">0</p></div>
+      <div class="card"><h3 style="margin:0;font-size:15px">الحروف</h3><p id="cChars" style="font-size:26px;font-weight:800;color:var(--accent-dark);margin:4px 0 0">0</p></div>
+      <div class="card"><h3 style="margin:0;font-size:15px">حروف بدون مسافات</h3><p id="cCharsNS" style="font-size:26px;font-weight:800;color:var(--accent-dark);margin:4px 0 0">0</p></div>
+      <div class="card"><h3 style="margin:0;font-size:15px">الأسطر</h3><p id="cLines" style="font-size:26px;font-weight:800;color:var(--accent-dark);margin:4px 0 0">0</p></div>
+      <div class="card"><h3 style="margin:0;font-size:15px">الجمل</h3><p id="cSent" style="font-size:26px;font-weight:800;color:var(--accent-dark);margin:4px 0 0">0</p></div>
+      <div class="card"><h3 style="margin:0;font-size:15px">وقت القراءة</h3><p id="cRead" style="font-size:26px;font-weight:800;color:var(--accent-dark);margin:4px 0 0">0 د</p></div>
+    </div>
+    <div class="seg" style="margin-top:14px">
+      <button class="btn small secondary" id="copy">انسخ النص</button>
+      <button class="btn small secondary" id="clear">فضّي</button>
+    </div>
+    <div id="status" class="summary" hidden></div>
+  </section>
+
+  <article class="prose">
+    <h2>إيه اللي الأداة بتحسبه؟</h2>
+    <ul>
+      <li><b>الكلمات:</b> بتقسم النص على المسافات والأسطر — علامات الترقيم لوحدها مش كلمة.</li>
+      <li><b>الحروف:</b> كل حرف ومسافة ورقم وعلامة ترقيم.</li>
+      <li><b>الحروف بدون مسافات:</b> الحروف والعلامات فقط، من غير أي مسافة.</li>
+      <li><b>الأسطر:</b> عدد الأسطر اللي فيها محتوى.</li>
+      <li><b>الجمل:</b> بتعدّ علامات النهاية (. ! ? ؟ ۔) — النص بدون علامات بيُحسب جملة واحدة.</li>
+      <li><b>وقت القراءة:</b> على أساس ٢٠٠ كلمة في الدقيقة، وهو متوسط القراءة للبالغين.</li>
+    </ul>
+
+    <h2>إمتى تحتاج عدّاد الكلمات؟</h2>
+    <ul>
+      <li>مقال أو بوست ليه حد أقصى للكلمات.</li>
+      <li>وصف فيديو أو صفحة منتج لازم يكون مختصر.</li>
+      <li>واجب دراسي أو ترجمة بمحدد عدد كلمات.</li>
+    </ul>
+
+    <h2>حدود لازم تعرفها</h2>
+    <ul>
+      <li>العدّ بيتم في المتصفح لحظيًا، ومفيش أي حفظ للنص عندنا.</li>
+      <li>النصوص العربية الملتزقة من PDF ممكن يكون فيها فواصل غريبة، فعدد الكلمات يطلع أعلى من المتوقع.</li>
+    </ul>
+
+    <h2>أسئلة متكررة</h2>
+    <details><summary>هل ملفاتي بتترفع على سيرفر؟</summary><p>لأ. كل العمل بيحصل جوه المتصفح على جهازك، ومفيش أي إرسال. تقدر تفصل الإنترنت بعد فتح الصفحة.</p></details>
+    <details><summary>هل فيه حد لحجم الملف؟</summary><p>مفيش حد من جهتنا. الحد الحقيقي هو ذاكرة جهازك، والملفات الكبيرة جدًا ممكن تبطئ الموبايل.</p></details>
+  </article>
+</main>
+
+<footer class="wrap">
+  <div class="fl">
+    <a href="index.html">الرئيسية</a>
+    <a href="text-case.html">حالة النص</a>
+    <a href="text-lines.html">ترتيب الأسطر</a>
+    <a href="index.html">كل الأدوات</a>
+  </div>
+  <div>أدواتي — كل الأدوات تعمل داخل متصفحك، وملفاتك لا تُرفع لأي سيرفر.</div>
+</footer>
+
+<script>
+(function(){
+  var t=document.getElementById('t');
+  function upd(){
+    var v=t.value;
+    var words=(v.trim().match(/[^\s]+/g)||[]).length;
+    var chars=v.length;
+    var charsNS=v.replace(/\s/g,'').length;
+    var lines=v.split(/\n/).filter(function(l){return l.trim().length}).length;
+    var sent=(v.match(/[.!?؟۔]+/g)||[]).length || (v.trim()?1:0);
+    var read=Math.max(1,Math.round(words/200));
+    document.getElementById('cWords').textContent=words;
+    document.getElementById('cChars').textContent=chars;
+    document.getElementById('cCharsNS').textContent=charsNS;
+    document.getElementById('cLines').textContent=lines;
+    document.getElementById('cSent').textContent=sent;
+    document.getElementById('cRead').textContent=(words?read:0)+' د';
+  }
+  t.addEventListener('input',upd);
+  document.getElementById('clear').addEventListener('click',function(){ t.value=''; upd(); });
+  document.getElementById('copy').addEventListener('click',async function(){
+    var st=document.getElementById('status');
+    try{ await navigator.clipboard.writeText(t.value); st.textContent='اتنسخ'; }
+    catch(e){ t.select(); document.execCommand('copy'); st.textContent='اتنسخ'; }
+    st.hidden=false; setTimeout(function(){ st.hidden=true; },1500);
+  });
+  upd();
+})();
+</script>
+
+</body>
+</html>
