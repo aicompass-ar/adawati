@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ترقيم صفحات PDF ورأس وتذييل مجانًا — أدواتي</title>
+<meta name="description" content="ضيف ترقيم صفحات ورأس وتذييل لملف PDF داخل المتصفح: نص عربي أو إنجليزي، وأرقام بصيغ مختلفة، بدون رفع الملف.">
+<link rel="canonical" href="https://aicompass-ar.github.io/adawati/number-pdf.html">
+<meta property="og:title" content="ترقيم صفحات PDF ورأس وتذييل مجانًا — أدواتي">
+<meta property="og:description" content="ضيف ترقيم صفحات ورأس وتذييل لملف PDF داخل المتصفح: نص عربي أو إنجليزي، وأرقام بصيغ مختلفة، بدون رفع الملف.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aicompass-ar.github.io/adawati/number-pdf.html">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d7d70">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="أدواتي">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"ترقيم صفحات PDF ورأس وتذييل مجانًا — أدواتي","url":"https://aicompass-ar.github.io/adawati/number-pdf.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"><path d="M4 7.5h9M18.5 7.5H20M4 16.5h4M13 16.5h7"/><circle cx="15.5" cy="7.5" r="2.3"/><circle cx="10.5" cy="16.5" r="2.3"/></svg></span> أدواتي</a>
+    <nav>
+      <a href="compress-images.html">ضغط الصور</a>
+      <a href="images-to-pdf.html">صور إلى PDF</a>
+      <a href="pdf-tools.html">PDF</a>
+      <a href="compress-pdf.html">ضغط PDF</a>
+      <a href="pdf-to-images.html">PDF إلى صور</a>
+      <a href="crop-rotate.html">قص وتدوير</a>
+      <a href="heic-to-jpg.html">HEIC</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>ترقيم صفحات PDF ورأس وتذييل</h1>
+    <p>ضيف أرقام الصفحات واسم المستند أعلى أو أسفل كل صفحة — والملف بيفضل على جهازك.</p>
+  </section>
+
+  <section class="panel">
+    <label class="drop" id="drop">
+      <strong>اضغط لاختيار ملف PDF</strong>
+      <span>PDF — ملف واحد في المرة</span>
+      <input type="file" id="file" accept="application/pdf,.pdf">
+    </label>
+    <div class="field" id="info" hidden><div class="summary" id="infoTxt"></div></div>
+
+    <div class="field">
+      <label for="hdr">نص الرأس<span class="hint">يظهر أعلى كل صفحة. سيبه فاضي لو مش عايزه.</span></label>
+      <input type="text" id="hdr" placeholder="مثال: تقرير شهري — سري">
+    </div>
+
+    <div class="field">
+      <label for="ftr">نص التذييل<span class="hint">يظهر أسفل كل صفحة.</span></label>
+      <input type="text" id="ftr" placeholder="مثال: اسم الشركة">
+    </div>
+
+    <div class="field">
+      <label>الترقيم</label>
+      <div class="seg">
+        <label><input type="radio" name="num" value="none"> بدون</label>
+        <label><input type="radio" name="num" value="plain" checked> 1</label>
+        <label><input type="radio" name="num" value="of"> 1 من 10</label>
+        <label><input type="radio" name="num" value="ar"> صفحة ١ من ١٠</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="start">ابدأ الترقيم من<span class="hint">لو الملف جزء من مستند أكبر.</span></label>
+      <input type="text" id="start" value="1" inputmode="numeric">
+    </div>
+
+    <div class="field">
+      <label>مكان الترقيم</label>
+      <div class="seg">
+        <label><input type="radio" name="pos" value="center" checked> في النص</label>
+        <label><input type="radio" name="pos" value="right"> يمين</label>
+        <label><input type="radio" name="pos" value="left"> يسار</label>
+      </div>
+    </div>
+
+    <button class="btn" id="go" disabled>طبّق على الملف</button>
+    <div id="out" style="margin-top:12px"></div>
+    <div id="status" class="summary" hidden></div>
+    <div id="err" class="err" hidden></div>
+  </section>
+
+  <article class="prose">
+    <h2>كيف تضيف ترقيم ورأس وتذييل لملف PDF؟</h2>
+    <ol>
+      <li>اختار ملف PDF — هتشوف عدد صفحاته.</li>
+      <li>اكتب نص الرأس والتذييل لو محتاجهم.</li>
+      <li>اختار شكل الترقيم ومكانه، وحدد رقم البداية.</li>
+      <li>اضغط «طبّق على الملف» ونزّل النسخة الجديدة.</li>
+    </ol>
+
+    <h2>ليه الرأس والتذييل بيتحفظوا كصورة؟</h2>
+    <p>عشان العربي يطلع بشكل صحيح ومتصل الحروف. مكتبة تعديل PDF بترسم الحروف منفصلة لو استخدمناها للنص العربي، فبنرسم النص على الجهاز كصورة صغيرة عالية الدقة وبعدين نحطها على الصفحة. النتيجة: العربي سليم، والنص الأصلي في الملف مش بيتغير.</p>
+
+    <h2>حدود لازم تعرفها</h2>
+    <ul>
+      <li>الرأس والتذييل والترقيم بيتضافوا كصورة — مش نص قابل للتحديد جوه الـPDF.</li>
+      <li>المسافة اللي بياخدوها فوق وتحت ثابتة (حوالي ٣٪ من ارتفاع الصفحة)، ومش بتزحزح محتوى الصفحة نفسها — فلو المحتوى واصل لحد الحرف ممكن يحصل تراكب.</li>
+      <li>الصفحات اللي فيها دوران ٩٠° ممكن يظهر الرأس فيها على الجنب — راجعها الأول.</li>
+      <li>الملفات المشفّرة لازم تتفك الأول.</li>
+    </ul>
+
+    <h2>أسئلة متكررة</h2>
+    <details><summary>هل ملفاتي بتترفع على سيرفر؟</summary><p>لأ. كل العمل بيحصل جوه المتصفح على جهازك، ومفيش أي إرسال. تقدر تفصل الإنترنت بعد فتح الصفحة.</p></details>
+    <details><summary>هل فيه حد لحجم الملف؟</summary><p>مفيش حد من جهتنا. الحد الحقيقي هو ذاكرة جهازك، والملفات الكبيرة جدًا ممكن تبطئ الموبايل.</p></details>
+  </article>
+</main>
+
+<footer class="wrap">
+  <div class="fl">
+    <a href="index.html">الرئيسية</a>
+    <a href="rotate-pdf.html">تدوير PDF</a>
+    <a href="pdf-tools.html">دمج وتقسيم PDF</a>
+    <a href="compress-pdf.html">ضغط PDF</a>
+  </div>
+  <div>أدواتي — كل الأدوات تعمل داخل متصفحك، وملفاتك لا تُرفع لأي سيرفر.</div>
+</footer>
+
+<script src="pdf-lib.min.js"></script>
+<script>
+(function(){
+  var input=document.getElementById('file'), drop=document.getElementById('drop'),
+      go=document.getElementById('go'), out=document.getElementById('out'),
+      statusEl=document.getElementById('status'), errEl=document.getElementById('err'),
+      info=document.getElementById('info'), infoTxt=document.getElementById('infoTxt');
+  var file=null;
+  function err(m){ errEl.textContent=m; errEl.hidden=false; statusEl.hidden=true; }
+  function fmt(n){ return n<1048576?(n/1024).toFixed(0)+' ك.ب':(n/1048576).toFixed(1)+' م.ب'; }
+  function setFile(f){
+    if(!f) return;
+    if(!/\.pdf$/i.test(f.name)){ err('الملف لازم يكون PDF.'); return; }
+    file=f; errEl.hidden=true; statusEl.hidden=true; out.innerHTML='';
+    infoTxt.textContent=f.name+' · '+fmt(f.size);
+    info.hidden=false; go.disabled=false;
+  }
+  input.addEventListener('change',function(e){ if(e.target.files[0]) setFile(e.target.files[0]); input.value=''; });
+  ['dragenter','dragover'].forEach(function(ev){ drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('drag')}) });
+  ['dragleave','drop'].forEach(function(ev){ drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('drag')}) });
+  drop.addEventListener('drop',function(e){ if(e.dataTransfer&&e.dataTransfer.files[0]) setFile(e.dataTransfer.files[0]); });
+
+  function arDigits(s){ return String(s).replace(/[0-9]/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+
+  function textPng(text,px,color){
+    var pad=Math.round(px*0.35);
+    var c=document.createElement('canvas'), ctx=c.getContext('2d');
+    ctx.font='600 '+px+'px "Segoe UI",Tahoma,Arial,sans-serif';
+    var w=Math.ceil(ctx.measureText(text).width)+pad*2;
+    c.width=w; c.height=Math.ceil(px*1.5);
+    ctx=c.getContext('2d');
+    ctx.font='600 '+px+'px "Segoe UI",Tahoma,Arial,sans-serif';
+    ctx.fillStyle=color||'#333333';
+    ctx.textBaseline='middle';
+    ctx.fillText(text,pad,c.height/2);
+    return new Promise(function(res){ c.toBlob(function(b){ b.arrayBuffer().then(function(ab){ res({bytes:new Uint8Array(ab),w:c.width,h:c.height}); }); },'image/png'); });
+  }
+
+  go.addEventListener('click',async function(){
+    if(!file) return;
+    go.disabled=true; errEl.hidden=true; statusEl.hidden=true; out.innerHTML='';
+    if(window.AdawatiProgress) window.AdawatiProgress.show('بيتم قراءة الملف…');
+    try{
+      var buf=await file.arrayBuffer();
+      var doc=await PDFLib.PDFDocument.load(buf,{ignoreEncryption:true});
+      var pages=doc.getPages();
+      var total=pages.length;
+      var start=Math.max(0,parseInt(document.getElementById('start').value,10)||1)-1;
+      var hdr=document.getElementById('hdr').value.trim();
+      var ftr=document.getElementById('ftr').value.trim();
+      var numMode=(document.querySelector('input[name=num]:checked')||{}).value||'plain';
+      var pos=(document.querySelector('input[name=pos]:checked')||{}).value||'center';
+
+      for(var i=0;i<total;i++){
+        var p=pages[i];
+        var size=p.getSize();
+        var base=Math.max(9,Math.round(size.width*0.018));
+        if(window.AdawatiProgress) window.AdawatiProgress.set(0.15+0.7*(i/total),'بيتم تجهيز الصفحة '+(i+1)+' من '+total+'…');
+        if(hdr){
+          var hImg=await textPng(hdr,base*1.9,'#444444');
+          var emb=await doc.embedPng(hImg.bytes);
+          var hw=size.width*0.6, hh=hw*hImg.h/hImg.w;
+          if(hh>size.height*0.08){ hh=size.height*0.08; hw=hh*hImg.w/hImg.h; }
+          p.drawImage(emb,{x:(size.width-hw)/2,y:size.height-hh-size.height*0.02,width:hw,height:hh});
+        }
+        if(ftr){
+          var fImg=await textPng(ftr,base*1.9,'#444444');
+          var emb2=await doc.embedPng(fImg.bytes);
+          var fw=size.width*0.5, fh=fw*fImg.h/fImg.w;
+          if(fh>size.height*0.07){ fh=size.height*0.07; fw=fh*fImg.w/fImg.h; }
+          p.drawImage(emb2,{x:(size.width-fw)/2,y:size.height*0.02,width:fw,height:fh});
+        }
+        if(numMode!=='none'){
+          var n=i+1+start;
+          var label = numMode==='of' ? (n+' / '+(total+start))
+                    : numMode==='ar' ? ('صفحة '+arDigits(n)+' من '+arDigits(total+start))
+                    : String(n);
+          var nImg=await textPng(label,base*2.1,'#333333');
+          var emb3=await doc.embedPng(nImg.bytes);
+          var nw=Math.min(size.width*0.35,size.width*0.42), nh=nw*nImg.h/nImg.w;
+          var nx = pos==='right' ? size.width-nw-size.width*0.06 : pos==='left' ? size.width*0.06 : (size.width-nw)/2;
+          p.drawImage(emb3,{x:nx,y:size.height*0.025,width:nw,height:nh});
+        }
+        await new Promise(function(r){ setTimeout(r,0); });
+      }
+      var bytes=await doc.save();
+      var blob=new Blob([bytes],{type:'application/pdf'});
+      var a=document.createElement('a');
+      a.className='btn'; a.href=URL.createObjectURL(blob);
+      a.download=file.name.replace(/\.pdf$/i,'')+'-numbered.pdf';
+      a.textContent='تنزيل PDF ('+fmt(blob.size)+')';
+      out.appendChild(a);
+      statusEl.innerHTML='تم التطبيق على '+total+' صفحة';
+      statusEl.hidden=false;
+    }catch(ex){ err('حصلت مشكلة: '+ex.message); }
+    if(window.AdawatiProgress) window.AdawatiProgress.hide();
+    go.disabled=false;
+  });
+})();
+</script>
+
+</body>
+</html>
