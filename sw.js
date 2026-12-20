@@ -1,5 +1,5 @@
 /* أدواتي — service worker */
-var V='adawati-v1';
+var V='adawati-v2';
 var SHELL=['index.html','style.css','pwa.js','manifest.json','icon-192.png','icon-512.png','apple-touch-icon.png',
   'compress-images.html','images-to-pdf.html','pdf-tools.html','compress-pdf.html','pdf-to-images.html',
   'crop-rotate.html','heic-to-jpg.html','404.html'];
