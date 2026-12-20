@@ -227,7 +227,7 @@ nav a{padding:5px 8px;font-size:13.5px}
 .hero .badges{margin:14px 0 0}
 .installbar{margin-top:12px}
 
-.progress-wrap{position:fixed;top:0;inset-inline:0;z-index:60;background:var(--card);border-bottom:1px solid var(--line);padding:7px 16px 8px;pointer-events:none;transition:opacity .25s ease}
+.progress-wrap{position:fixed;bottom:0;inset-inline:0;z-index:60;background:var(--card);border-top:1px solid var(--line);padding:8px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(16,32,31,.10);pointer-events:none;transition:opacity .25s ease}
 .progress-wrap[hidden]{display:none}
 .progress-wrap.done{opacity:0}
 .progress-bar{height:5px;border-radius:999px;background:var(--line);overflow:hidden;position:relative}
