@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ترتيب وإزالة تكرار الأسطر مجانًا — أدواتي</title>
+<meta name="description" content="رتّب الأسطر أبجديًا أو اعكسها، احذف المكرر والفراغات، ونزّل النتيجة كملف نصي — داخل المتصفح.">
+<link rel="canonical" href="https://aicompass-ar.github.io/adawati/text-lines.html">
+<meta property="og:title" content="ترتيب وإزالة تكرار الأسطر مجانًا — أدواتي">
+<meta property="og:description" content="رتّب الأسطر أبجديًا أو اعكسها، احذف المكرر والفراغات، ونزّل النتيجة كملف نصي — داخل المتصفح.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aicompass-ar.github.io/adawati/text-lines.html">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d7d70">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="أدواتي">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"ترتيب وإزالة تكرار الأسطر مجانًا — أدواتي","url":"https://aicompass-ar.github.io/adawati/text-lines.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"><path d="M4 7.5h9M18.5 7.5H20M4 16.5h4M13 16.5h7"/><circle cx="15.5" cy="7.5" r="2.3"/><circle cx="10.5" cy="16.5" r="2.3"/></svg></span> أدواتي</a>
+    <nav>
+      <a href="compress-images.html">ضغط الصور</a>
+      <a href="images-to-pdf.html">صور إلى PDF</a>
+      <a href="pdf-tools.html">PDF</a>
+      <a href="compress-pdf.html">ضغط PDF</a>
+      <a href="pdf-to-images.html">PDF إلى صور</a>
+      <a href="crop-rotate.html">قص وتدوير</a>
+      <a href="heic-to-jpg.html">HEIC</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>ترتيب وإزالة تكرار الأسطر</h1>
+    <p>نضّف قائمة أو رتّبها في ثانية، وكل حاجة على جهازك.</p>
+  </section>
+
+  <section class="panel">
+    <div class="field">
+      <label for="t">الأسطر</label>
+      <textarea id="t" rows="10" placeholder="كل سطر في سطر…" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--card);color:var(--ink);line-height:1.8"></textarea>
+    </div>
+    <div class="seg">
+      <button class="btn small secondary" data-mode="sort">ترتيب أبجدي</button>
+      <button class="btn small secondary" data-mode="rsort">ترتيب عكسي</button>
+      <button class="btn small secondary" data-mode="unique">إزالة التكرار</button>
+      <button class="btn small secondary" data-mode="reverse">اعكس الترتيب</button>
+      <button class="btn small secondary" data-mode="trim">إزالة الفراغات</button>
+      <button class="btn small secondary" data-mode="empty">امسح السطور الفاضية</button>
+    </div>
+    <div class="field" style="margin-top:16px">
+      <label for="o">الناتج <span class="hint" id="cnt"></span></label>
+      <textarea id="o" rows="10" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--card);color:var(--ink);line-height:1.8"></textarea>
+    </div>
+    <div class="seg">
+      <button class="btn small" id="copy">انسخ</button>
+      <button class="btn small secondary" id="dl">نزّل txt</button>
+    </div>
+    <div id="status" class="summary" hidden></div>
+  </section>
+
+  <article class="prose">
+    <h2>الأداة دي بتعمل إيه؟</h2>
+    <ul>
+      <li><b>ترتيب أبجدي / عكسي:</b> بترتب الأسطر حسب أول حرف، والعربي بيتّرتب حسب ترتيب الحروف في اللغة.</li>
+      <li><b>إزالة التكرار:</b> بتحذف الأسطر المكررة وتخلي نسخة واحدة من كل سطر.</li>
+      <li><b>اعكس الترتيب:</b> آخر سطر يبقى أول سطر.</li>
+      <li><b>إزالة الفراغات:</b> بتشيل المسافات من أول وآخر كل سطر.</li>
+      <li><b>امسح السطور الفاضية:</b> بتحذف الأسطر اللي مفيش فيها أي حرف.</li>
+    </ul>
+
+    <h2>إمتى تحتاجها؟</h2>
+    <ul>
+      <li>قائمة أسماء أو روابط أو كلمات مفتاحية عايز ترتبها أو تنضفها.</li>
+      <li>قائمة اتكررت فيها أسطر بعد نسخ ولصق من مصادر مختلفة.</li>
+      <li>قائمة عايز تعكس ترتيبها (الأحدث فوق مثلًا).</li>
+    </ul>
+
+    <h2>حدود لازم تعرفها</h2>
+    <ul>
+      <li>الترتيب الأبجدي للعربي بيعتمد على ترتيب الحروف في الترميز، مش على ترتيب المعجم دائمًا (الألف بأشكالها ممكن تتفرق).</li>
+      <li>«إزالة التكرار» بتقارن السطر بالحرف — مسافة زيادة في الآخر تعني سطر مختلف، فنظّف الفراغات الأول.</li>
+      <li>الترتيب بيحسّس على الحالة (كبير/صغير) في الإنجليزية.</li>
+    </ul>
+
+    <h2>أسئلة متكررة</h2>
+    <details><summary>هل ملفاتي بتترفع على سيرفر؟</summary><p>لأ. كل العمل بيحصل جوه المتصفح على جهازك، ومفيش أي إرسال. تقدر تفصل الإنترنت بعد فتح الصفحة.</p></details>
+    <details><summary>هل فيه حد لحجم الملف؟</summary><p>مفيش حد من جهتنا. الحد الحقيقي هو ذاكرة جهازك، والملفات الكبيرة جدًا ممكن تبطئ الموبايل.</p></details>
+  </article>
+</main>
+
+<footer class="wrap">
+  <div class="fl">
+    <a href="index.html">الرئيسية</a>
+    <a href="text-case.html">حالة النص</a>
+    <a href="word-counter.html">عدّاد الكلمات</a>
+    <a href="index.html">كل الأدوات</a>
+  </div>
+  <div>أدواتي — كل الأدوات تعمل داخل متصفحك، وملفاتك لا تُرفع لأي سيرفر.</div>
+</footer>
+
+<script>
+(function(){
+  var t=document.getElementById('t'), o=document.getElementById('o'), st=document.getElementById('status'), cnt=document.getElementById('cnt');
+  function note(m){ st.textContent=m; st.hidden=false; setTimeout(function(){ st.hidden=true; },1400); }
+  function lines(){ return t.value.split('\n'); }
+  var modes={
+    sort:function(){ return lines().sort(function(a,b){ return a.localeCompare(b,'ar'); }); },
+    rsort:function(){ return lines().sort(function(a,b){ return b.localeCompare(a,'ar'); }); },
+    unique:function(){ var seen={}, out=[]; lines().forEach(function(l){ if(!seen[l]){ seen[l]=1; out.push(l); } }); return out; },
+    reverse:function(){ return lines().reverse(); },
+    trim:function(){ return lines().map(function(l){ return l.trim(); }); },
+    empty:function(){ return lines().filter(function(l){ return l.trim().length>0; }); }
+  };
+  function render(arr){ o.value=arr.join('\n'); cnt.textContent='· '+arr.length+' سطر'; }
+  document.querySelectorAll('[data-mode]').forEach(function(b){
+    b.addEventListener('click',function(){ render(modes[b.getAttribute('data-mode')]()); note('تم'); });
+  });
+  document.getElementById('copy').addEventListener('click',async function(){
+    try{ await navigator.clipboard.writeText(o.value); note('اتنسخ'); }
+    catch(e){ o.select(); document.execCommand('copy'); note('اتنسخ'); }
+  });
+  document.getElementById('dl').addEventListener('click',function(){
+    var blob=new Blob([o.value],{type:'text/plain;charset=utf-8'});
+    var a=document.createElement('a'); a.className='btn'; a.href=URL.createObjectURL(blob);
+    a.download='lines.txt'; a.textContent='تنزيل'; a.click();
+  });
+})();
+</script>
+
+</body>
+</html>
