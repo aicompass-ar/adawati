@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحويل التاريخ هجري وميلادي — أدواتي</title>
+<meta name="description" content="حوّل التاريخ من هجري لميلادي والعكس مع اسم اليوم، داخل المتصفح بدون أي إرسال.">
+<link rel="canonical" href="https://aicompass-ar.github.io/adawati/hijri-date.html">
+<meta property="og:title" content="تحويل التاريخ هجري وميلادي — أدواتي">
+<meta property="og:description" content="حوّل التاريخ من هجري لميلادي والعكس مع اسم اليوم، داخل المتصفح بدون أي إرسال.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aicompass-ar.github.io/adawati/hijri-date.html">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d7d70">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="أدواتي">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"تحويل التاريخ هجري وميلادي — أدواتي","url":"https://aicompass-ar.github.io/adawati/hijri-date.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"><path d="M4 7.5h9M18.5 7.5H20M4 16.5h4M13 16.5h7"/><circle cx="15.5" cy="7.5" r="2.3"/><circle cx="10.5" cy="16.5" r="2.3"/></svg></span> أدواتي</a>
+    <nav>
+      <a href="index.html">الرئيسية</a>
+      <a href="tafqeet.html">تفقيط المبالغ</a>
+      <a href="arabic-digits.html">الأرقام</a>
+      <a href="arabic-counter.html">عدّاد عربي</a>
+      <a href="hijri-date.html">هجري وميلادي</a>
+      <a href="arabic-cleanup.html">تنظيف النص</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1>تحويل التاريخ هجري وميلادي</h1>
+    <p>حوّل أي تاريخ بين الهجري والميلادي في الاتجاهين، ومعاه اسم اليوم.</p>
+  </section>
+
+  <section class="panel">
+    <div class="seg" style="margin-bottom:14px">
+      <label><input type="radio" name="dir" value="g2h" checked> ميلادي ← هجري</label>
+      <label><input type="radio" name="dir" value="h2g"> هجري ← ميلادي</label>
+    </div>
+
+    <div class="grid" style="margin:0">
+      <div class="field" style="margin:0">
+        <label for="d">اليوم</label>
+        <input type="text" id="d" inputmode="numeric" placeholder="21" autocomplete="off">
+      </div>
+      <div class="field" style="margin:0">
+        <label for="m">الشهر (رقم من ١ لـ ١٢)</label>
+        <input type="text" id="m" inputmode="numeric" placeholder="12" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="y">السنة</label>
+      <input type="text" id="y" inputmode="numeric" placeholder="2026" autocomplete="off">
+      <span class="hint" id="hint">ميلادي: مثال 2026 · هجري: مثال 1448</span>
+    </div>
+
+    <button class="btn" id="go">حوّل التاريخ</button>
+    <div class="seg" style="margin-top:10px">
+      <button class="btn small secondary" id="today">تاريخ النهارده</button>
+    </div>
+
+    <div id="out" class="result" hidden>
+      <div class="result-txt" id="outTxt"></div>
+      <div class="result-sub" id="outSub"></div>
+    </div>
+    <div id="err" class="err" hidden></div>
+  </section>
+
+  <article class="prose">
+    <h2>إيه اللي بتعمله الأداة؟</h2>
+    <p>بتحوّل التاريخ من التقويم الميلادي للهجري (أم القرى) والعكس، وبتقول لك اسم اليوم كمان: «الأحد ٢١ ديسمبر ٢٠٢٦ = ١٢ رجب ١٤٤٨». كل الحساب بيحصل جوه متصفحك.</p>
+
+    <h2>إزاي تستخدمها؟</h2>
+    <ol>
+      <li>اختار الاتجاه: ميلادي ← هجري، أو هجري ← ميلادي.</li>
+      <li>اكتب اليوم والشهر والسنة بالأرقام (عربي أو إنجليزي، الاتنين مقبولين).</li>
+      <li>اضغط «حوّل التاريخ». زرار «تاريخ النهارده» بيجيب تاريخ جهازك في التقويمين.</li>
+    </ol>
+
+    <h2>إمتى تحتاجها؟</h2>
+    <ul>
+      <li>ميعاد رسمي مكتوب بالهجري وعايز تعرف يوافقه إيه بالميلادي.</li>
+      <li>شهادة ميلاد أو عقد قديم فيه تاريخ هجري.</li>
+      <li>متابعة مناسبات وأعياد ومناسبات دينية.</li>
+      <li>كتابة تاريخ في مستند رسمي بالصيغتين.</li>
+    </ul>
+
+    <h2>حدود لازم تعرفها</h2>
+    <ul>
+      <li>الحساب مبني على تقويم <b>أم القرى</b> (السعودية). التقويم الرسمي في مصر وبعض الدول بيتحدد برؤية الهلال، فممكن يفرق <b>يوم واحد</b> في بعض الشهور.</li>
+      <li>الشهر الهجري ٢٩ أو ٣٠ يوم، فمفيش ضمان إن يوم ٣٠ موجود في كل شهر.</li>
+      <li>التواريخ الميلادية بتتبع تقويم جريجوري، من غير تصحيح للتقويم اليولياني القديم (قبل ١٥٨٢).</li>
+      <li>الأداة مناسبة للاستخدام اليومي والمراجعة، مش بديل عن جهة رسمية في تاريخ موثّق (محكمة، أحوال مدنية).</li>
+      <li>لو المتصفح قديم جدًا ومش بيدعم تقويم أم القرى، الناتج ممكن يختلف يوم — الأداة بتنبّهك في الحالة دي.</li>
+    </ul>
+
+    <h2>أسئلة متكررة</h2>
+    <details><summary>هل التاريخ بيتبعت لأي سيرفر؟</summary><p>لأ. الحساب بيتم في الصفحة على جهازك.</p></details>
+    <details><summary>ليه التاريخ مختلف يوم عن التقويم الرسمي في مصر؟</summary><p>لأن أم القرى بيحسب فلكيًا، ومصر بتعلن الشهور برؤية الهلال. الفرق يوم واحد في بعض الشهور وده طبيعي.</p></details>
+    <details><summary>هل بيدعم التواريخ القديمة؟</summary><p>التواريخ الميلادية من ١٩٠٠ لـ٢٢٠٠، والهجرية من ١٣٠٠ لـ١٥٠٠ تقريبًا. برّه المدى ده الدقة بتقل.</p></details>
+  </article>
+</main>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var out=$('out'),outTxt=$('outTxt'),outSub=$('outSub'),errEl=$('err');
+  var GM=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var HM=['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+  var DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+
+  function ar(n){ return String(n).replace(/[0-9]/g,function(d){return String.fromCharCode(d.charCodeAt(0)-48+0x0660);}); }
+  function lat(s){
+    return String(s||'').replace(/[\u0660-\u0669]/g,function(d){return String.fromCharCode(d.charCodeAt(0)-0x0660+48);})
+      .replace(/[\u06F0-\u06F9]/g,function(d){return String.fromCharCode(d.charCodeAt(0)-0x06F0+48);})
+      .replace(/[^\d]/g,'');
+  }
+  function dir(){ var r=document.querySelector('input[name=dir]:checked'); return r?r.value:'g2h'; }
+
+  var fmtH=null, okH=false;
+  try{
+    fmtH=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric',timeZone:'UTC'});
+    okH=fmtH.resolvedOptions().calendar.indexOf('islamic')===0;
+  }catch(e){ okH=false; }
+
+  // حساب تقريبي (حسابي) للهجري — بيستخدم كتقدير أولي ولو المتصفح مش بيدعم أم القرى
+  function tabularH(d){
+    var jd=Math.floor(d.getTime()/86400000)+2440588;
+    var l=jd-1948440+10632, n=Math.floor((l-1)/10631);
+    l=l-10631*n+354;
+    var j=Math.floor((10985-l)/5316)*Math.floor((50*l)/17719)+Math.floor(l/5670)*Math.floor((43*l)/15238);
+    l=l-Math.floor((30-j)/15)*Math.floor((17719*j)/50)-Math.floor(j/16)*Math.floor((15238*j)/43)+29;
+    var m=Math.floor((24*l)/709), dd=l-Math.floor((709*m)/24), yy=30*n+j-30;
+    return {y:yy,m:m+1,d:dd};
+  }
+  function g2h(d){
+    if(okH){
+      var p={};
+      fmtH.formatToParts(d).forEach(function(x){ p[x.type]=x.value; });
+      return {y:+p.year,m:+p.month,d:+p.day};
+    }
+    return tabularH(d);
+  }
+  function utc(y,m,d){ return new Date(Date.UTC(y,m-1,d)); }
+  function valid(y,m,d,maxDay){
+    if(!y||!m||!d) return 'اكتب اليوم والشهر والسنة.';
+    if(m<1||m>12) return 'الشهر لازم يكون من ١ لـ١٢.';
+    if(d<1||d>(maxDay||31)) return 'اليوم مش صحيح للشهر ده.';
+    return '';
+  }
+
+  function h2g(hy,hm,hd){
+    var approx=Math.round((hy-1)*354.367+((hm-1)*29.53)+(hd-1));
+    var base=utc(622,7,19);
+    var est=new Date(base.getTime()+approx*86400000);
+    for(var off=-12;off<=12;off++){
+      var t=new Date(est.getTime()+off*86400000);
+      var c=g2h(t);
+      if(c.y===hy&&c.m===hm&&c.d===hd) return t;
+    }
+    return null;
+  }
+
+  function show(main,sub){ outTxt.textContent=main; outSub.textContent=sub||''; out.hidden=false; errEl.hidden=true; }
+
+  function convert(){
+    var d=+lat($('d').value), m=+lat($('m').value), y=+lat($('y').value);
+    errEl.hidden=true;
+    if(dir()==='g2h'){
+      if(y<1900||y>2200){ errEl.textContent='السنة الميلادية لازم تكون بين ١٩٠٠ و٢٢٠٠.'; errEl.hidden=false; out.hidden=true; return; }
+      var e=valid(y,m,d,new Date(Date.UTC(y,m,0)).getUTCDate());
+      if(e){ errEl.textContent=e; errEl.hidden=false; out.hidden=true; return; }
+      var dt=utc(y,m,d), h=g2h(dt);
+      show(ar(d)+' '+GM[m-1]+' '+ar(y)+' = '+ar(h.d)+' '+HM[h.m-1]+' '+ar(h.y)+' هـ',
+        'اليوم: '+DAYS[dt.getUTCDay()]+' · الهجري: '+h.y+'-'+h.m+'-'+h.d+(okH?'':' · تنبيه: المتصفح مش بيدعم تقويم أم القرى، الناتج تقديري ±يوم'));
+    }else{
+      if(y<1300||y>1500){ errEl.textContent='السنة الهجرية لازم تكون بين ١٣٠٠ و١٥٠٠.'; errEl.hidden=false; out.hidden=true; return; }
+      var e2=valid(y,m,d,30);
+      if(e2){ errEl.textContent=e2; errEl.hidden=false; out.hidden=true; return; }
+      var g=h2g(y,m,d);
+      if(!g){ errEl.textContent='اليوم ده مش موجود في الشهر الهجري ده — جرّب ٢٩ أو ٣٠.'; errEl.hidden=false; out.hidden=true; return; }
+      show(ar(d)+' '+HM[m-1]+' '+ar(y)+' هـ = '+ar(g.getUTCDate())+' '+GM[g.getUTCMonth()]+' '+ar(g.getUTCFullYear())+' م',
+        'اليوم: '+DAYS[g.getUTCDay()]+' · الميلادي: '+g.getUTCFullYear()+'-'+(g.getUTCMonth()+1)+'-'+g.getUTCDate()+(okH?'':' · تنبيه: الناتج تقديري ±يوم'));
+    }
+  }
+
+  function today(){
+    var now=new Date();
+    var g=utc(now.getFullYear(),now.getMonth()+1,now.getDate());
+    var h=g2h(g);
+    if(dir()==='g2h'){ $('d').value=g.getUTCDate(); $('m').value=g.getUTCMonth()+1; $('y').value=g.getUTCFullYear(); }
+    else{ $('d').value=h.d; $('m').value=h.m; $('y').value=h.y; }
+    convert();
+  }
+
+  document.querySelectorAll('input[name=dir]').forEach(function(r){
+    r.addEventListener('change',function(){
+      var h2gMode=dir()==='h2g';
+      $('hint').textContent=h2gMode?'هجري: مثال 1448':'ميلادي: مثال 2026';
+      $('d').placeholder=h2gMode?'12':'21';
+      $('m').placeholder=h2gMode?'7':'12';
+      $('y').placeholder=h2gMode?'1448':'2026';
+      out.hidden=true; errEl.hidden=true;
+    });
+  });
+  $('go').addEventListener('click',convert);
+  $('today').addEventListener('click',today);
+  ['d','m','y'].forEach(function(id){ $(id).addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); convert(); } }); });
+})();
+</script>
+<footer class="wrap">
+  <div class="fl">
+    <a href="index.html">الرئيسية</a>
+    <a href="tafqeet.html">تفقيط المبالغ</a>
+    <a href="arabic-digits.html">تحويل الأرقام</a>
+    <a href="arabic-counter.html">عدّاد عربي</a>
+    <a href="hijri-date.html">هجري وميلادي</a>
+    <a href="arabic-cleanup.html">تنظيف النص</a>
+    <a href="about.html">من نحن</a>
+    <a href="privacy.html">الخصوصية</a>
+    <a href="terms.html">الشروط</a>
+  </div>
+  <div>أدواتي — كل الأدوات تعمل داخل متصفحك، وملفاتك لا تُرفع لأي سيرفر.</div>
+</footer>
+</body>
+</html>
