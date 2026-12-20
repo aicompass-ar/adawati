@@ -1,9 +1,9 @@
 /* أدواتي — service worker */
-var V='adawati-v3';
+var V='adawati-v4';
 var SHELL=['index.html','style.css','pwa.js','manifest.json','icon-192.png','icon-512.png','apple-touch-icon.png',
   'compress-images.html','images-to-pdf.html','pdf-tools.html','compress-pdf.html','pdf-to-images.html',
-  'crop-rotate.html','heic-to-jpg.html','404.html'];
-var LIBS=['pdf-lib.min.js','pdf.min.js','pdf.worker.min.js','heic2any.min.js'];
+  'crop-rotate.html','heic-to-jpg.html','word-to-pdf.html','pdf-to-word.html','404.html'];
+var LIBS=['pdf-lib.min.js','pdf.min.js','pdf.worker.min.js','heic2any.min.js','mammoth.browser.min.js','html2canvas.min.js','jspdf.umd.min.js','jszip.min.js'];
 
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(V).then(function(c){return c.addAll(SHELL);}).then(function(){return self.skipWaiting();}));
