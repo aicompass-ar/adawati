@@ -710,6 +710,22 @@
         }
       });
     }
+    var ft=document.querySelector('footer');
+    if(ft&&!ft.querySelector('.fsites')){
+      var box=document.createElement('div');
+      box.className='fl fsites';
+      var sites=[['https://aicompass-ar.github.io/','AI Compass'],
+                 ['https://aicompass-ar.github.io/athan/athan.apk','تطبيق المؤذن'],
+                 ['https://aicompass-ar.github.io/live/onvia-live-3.2.apk','ONVIA للبث المباشر']];
+      var lbl=document.createElement('span'); lbl.className='fsl'; lbl.textContent='مواقعنا التانية:';
+      box.appendChild(lbl);
+      sites.forEach(function(s){
+        var a=document.createElement('a'); a.href=s[0]; a.textContent=s[1];
+        a.target='_blank'; a.rel='noopener';
+        box.appendChild(a);
+      });
+      if(fl) fl.parentNode.insertBefore(box,fl.nextSibling); else ft.appendChild(box);
+    }
     var dr=document.getElementById('drawer');
     if(dr&&!dr.querySelector('.drawer-pages')){
       var nav=document.createElement('nav');
