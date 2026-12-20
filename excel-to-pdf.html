@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحويل Excel و CSV إلى PDF مجانًا — أدواتي</title>
+<meta name="description" content="حوّل ملفات xlsx وxls وcsv إلى PDF داخل المتصفح، مع اختيار ورقة العمل واتجاه الصفحة، بدون رفع.">
+<link rel="canonical" href="https://aicompass-ar.github.io/adawati/excel-to-pdf.html">
+<meta property="og:title" content="تحويل Excel و CSV إلى PDF مجانًا — أدواتي">
+<meta property="og:description" content="حوّل ملفات xlsx وxls وcsv إلى PDF داخل المتصفح، مع اختيار ورقة العمل واتجاه الصفحة، بدون رفع.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aicompass-ar.github.io/adawati/excel-to-pdf.html">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d7d70">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="أدواتي">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"تحويل Excel و CSV إلى PDF مجانًا — أدواتي","url":"https://aicompass-ar.github.io/adawati/excel-to-pdf.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"><path d="M4 7.5h9M18.5 7.5H20M4 16.5h4M13 16.5h7"/><circle cx="15.5" cy="7.5" r="2.3"/><circle cx="10.5" cy="16.5" r="2.3"/></svg></span> أدواتي</a>
+    <nav>
+      <a href="compress-images.html">ضغط الصور</a>
+      <a href="images-to-pdf.html">صور إلى PDF</a>
+      <a href="pdf-tools.html">PDF</a>
+      <a href="compress-pdf.html">ضغط PDF</a>
+      <a href="pdf-to-images.html">PDF إلى صور</a>
+      <a href="crop-rotate.html">قص وتدوير</a>
+      <a href="heic-to-jpg.html">HEIC</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>تحويل Excel و CSV إلى PDF</h1>
+    <p>اختار الجدول، واختار الورقة والاتجاه، وهتطلع لك PDF جاهز للطباعة أو الإرسال.</p>
+  </section>
+
+  <section class="panel">
+    <label class="drop" id="drop">
+      <strong>اضغط لاختيار ملف Excel أو CSV</strong>
+      <span>xlsx · xls · csv</span>
+      <input type="file" id="file" accept=".xlsx,.xls,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+    </label>
+
+    <div class="field" id="sheetWrap" hidden>
+      <label for="sheet">ورقة العمل</label>
+      <select id="sheet"></select>
+    </div>
+
+    <div class="field">
+      <label>اتجاه الصفحة</label>
+      <div class="seg">
+        <label><input type="radio" name="orient" value="p" checked> طولي</label>
+        <label><input type="radio" name="orient" value="l"> عرضي</label>
+      </div>
+    </div>
+
+    <button class="btn" id="go" disabled>حوّل إلى PDF</button>
+    <div id="out" style="margin-top:12px"></div>
+    <div id="status" class="summary" hidden></div>
+    <div id="err" class="err" hidden></div>
+
+    <div class="note"><b>قبل ما تبدأ:</b> الجدول بيتحول زي ما هو ظاهر — الصيغ بتتحول لقيمها، وكل ورقة بتطلع لوحدها. الجداول العريضة جدًا ممكن تتقسم على أكتر من صفحة، فاستخدم الاتجاه العرضي لو الأعمدة كتير.</div>
+  </section>
+
+  <article class="prose">
+    <h2>كيف تحوّل Excel أو CSV إلى PDF؟</h2>
+    <ol>
+      <li>اختار ملف xlsx أو xls أو csv.</li>
+      <li>اختار ورقة العمل لو الملف فيه أكتر من ورقة.</li>
+      <li>اختار اتجاه الصفحة، واضغط «حوّل إلى PDF».</li>
+      <li>نزّل الملف — كل صفحة بتطلع بجداولها.</li>
+    </ol>
+
+    <h2>إمتى تحتاجها؟</h2>
+    <ul>
+      <li>إرسال فاتورة أو تقرير مصروفات لعميل مش بيفتح Excel.</li>
+      <li>أرشفة جدول بشكل ثابت مش بيتغير.</li>
+      <li>طباعة قائمة أسعار أو كشف حضور.</li>
+    </ul>
+
+    <h2>حدود لازم تعرفها</h2>
+    <ul>
+      <li>الناتج صفحات صور — النص جوه الـPDF مش قابل للتحديد أو البحث.</li>
+      <li>الورقة الواحدة بتتحول كاملة، ومفيش تحكم في فواصل الصفحات يدويًا.</li>
+      <li>الجداول اللي فيها رسوم بيانية أو صور مرتبطة ممكن ماتطلعش — القيم والنصوص بتطلع.</li>
+      <li>الملفات الكبيرة جدًا (آلاف الصفوف) ممكن تاخد وقت طويل على الموبايل.</li>
+    </ul>
+
+    <h2>أسئلة متكررة</h2>
+    <details><summary>هل ملفاتي بتترفع على سيرفر؟</summary><p>لأ. كل العمل بيحصل جوه المتصفح على جهازك، ومفيش أي إرسال. تقدر تفصل الإنترنت بعد فتح الصفحة.</p></details>
+    <details><summary>هل فيه حد لحجم الملف؟</summary><p>مفيش حد من جهتنا. الحد الحقيقي هو ذاكرة جهازك، والملفات الكبيرة جدًا ممكن تبطئ الموبايل.</p></details>
+  </article>
+</main>
+
+<footer class="wrap">
+  <div class="fl">
+    <a href="index.html">الرئيسية</a>
+    <a href="csv-excel.html">CSV ↔ Excel</a>
+    <a href="word-to-pdf.html">Word إلى PDF</a>
+    <a href="pdf-to-word.html">PDF إلى Word</a>
+  </div>
+  <div>أدواتي — كل الأدوات تعمل داخل متصفحك، وملفاتك لا تُرفع لأي سيرفر.</div>
+</footer>
+
+<script src="xlsx.full.min.js"></script>
+<script src="html2canvas.min.js"></script>
+<script src="jspdf.umd.min.js"></script>
+<script>
+(function(){
+
+  function pageSlices(canvas,pageH){
+    var pages=[], y=0;
+    while(y<canvas.height){
+      var h=Math.min(pageH,canvas.height-y);
+      var c=document.createElement('canvas'); c.width=canvas.width; c.height=h;
+      c.getContext('2d').drawImage(canvas,0,y,canvas.width,h,0,0,canvas.width,h);
+      pages.push(c); y+=h;
+    }
+    return pages;
+  }
+  async function htmlToPdf(html,widthPx,landscape){
+    var box=document.createElement('div');
+    box.setAttribute('dir','auto');
+    box.style.cssText='position:fixed;inset-inline-start:-9999px;top:0;width:'+widthPx+'px;padding:40px;background:#fff;color:#111;font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,Arial,sans-serif;font-size:15px;line-height:1.8;box-sizing:border-box';
+    box.innerHTML='<style>table{border-collapse:collapse;width:100%;font-size:13px}td,th{border:1px solid #999;padding:5px 7px;text-align:start}th{background:#f1f5f4;font-weight:700}img{max-width:100%}h1{font-size:24px}h2{font-size:20px}h3{font-size:17px}</style>'+html;
+    document.body.appendChild(box);
+    await new Promise(function(r){ setTimeout(r,120); });
+    var canvas=await html2canvas(box,{backgroundColor:'#ffffff',scale:1.5,logging:false,useCORS:true});
+    box.remove();
+    var pageW=landscape?297:210, pageH=landscape?210:297;
+    var ratio=canvas.width/widthPx;
+    var sliceH=Math.round((pageH/pageW)*canvas.width);
+    var pages=pageSlices(canvas,sliceH);
+    var jsPDF=window.jspdf.jsPDF;
+    var pdf=new jsPDF({unit:'mm',format:'a4',orientation:landscape?'landscape':'portrait'});
+    for(var i=0;i<pages.length;i++){
+      if(i>0) pdf.addPage();
+      pdf.addImage(pages[i].toDataURL('image/jpeg',0.9),'JPEG',0,0,pageW,pageH,undefined,'FAST');
+      if(window.AdawatiProgress) window.AdawatiProgress.set(0.6+0.38*(i/pages.length),'بيتم إنشاء الصفحة '+(i+1)+' من '+pages.length+'…');
+      await new Promise(function(r){ setTimeout(r,0); });
+    }
+    return {blob:pdf.output('blob'),pages:pages.length};
+  }
+
+  var input=document.getElementById('file'), drop=document.getElementById('drop'), go=document.getElementById('go'),
+      out=document.getElementById('out'), statusEl=document.getElementById('status'), errEl=document.getElementById('err'),
+      sheetWrap=document.getElementById('sheetWrap'), sheetSel=document.getElementById('sheet');
+  var wb=null, name='sheet';
+  function err(m){ errEl.textContent=m; errEl.hidden=false; statusEl.hidden=true; }
+  function fmt(n){ return n<1048576?(n/1024).toFixed(0)+' ك.ب':(n/1048576).toFixed(1)+' م.ب'; }
+  function load(f){
+    if(!f) return;
+    var fr=new FileReader();
+    fr.onload=function(e){
+      try{
+        wb=XLSX.read(new Uint8Array(e.target.result),{type:'array'});
+        name=f.name.replace(/\.[^.]+$/,'');
+        sheetSel.innerHTML=wb.SheetNames.map(function(n){ return '<option>'+n+'</option>'; }).join('');
+        sheetWrap.hidden=wb.SheetNames.length<2;
+        go.disabled=false; errEl.hidden=true; out.innerHTML=''; statusEl.hidden=true;
+      }catch(ex){ err('مش قادر أقرأ الملف: '+ex.message); }
+    };
+    fr.readAsArrayBuffer(f);
+  }
+  input.addEventListener('change',function(e){ if(e.target.files[0]) load(e.target.files[0]); input.value=''; });
+  ['dragenter','dragover'].forEach(function(ev){ drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('drag')}) });
+  ['dragleave','drop'].forEach(function(ev){ drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('drag')}) });
+  drop.addEventListener('drop',function(e){ if(e.dataTransfer&&e.dataTransfer.files[0]) load(e.dataTransfer.files[0]); });
+
+  go.addEventListener('click',async function(){
+    if(!wb) return;
+    go.disabled=true; errEl.hidden=true; statusEl.hidden=true; out.innerHTML='';
+    if(window.AdawatiProgress) window.AdawatiProgress.show('بيتم قراءة الجدول…');
+    try{
+      var ws=wb.Sheets[sheetSel.value||wb.SheetNames[0]];
+      var html=XLSX.utils.sheet_to_html(ws,{editable:false});
+      var orient=(document.querySelector('input[name=orient]:checked')||{}).value||'p';
+      if(window.AdawatiProgress) window.AdawatiProgress.set(0.4,'بيتم تجهيز الصفحات…');
+      var res=await htmlToPdf(html, orient==='l'?1050:800, orient==='l');
+      var a=document.createElement('a');
+      a.className='btn'; a.href=URL.createObjectURL(res.blob);
+      a.download=name+'.pdf';
+      a.textContent='تنزيل PDF ('+fmt(res.blob.size)+' · '+res.pages+' صفحة)';
+      out.appendChild(a);
+      statusEl.innerHTML='تم التحويل · '+res.pages+' صفحة'; statusEl.hidden=false;
+    }catch(ex){ err('حصلت مشكلة: '+ex.message); }
+    if(window.AdawatiProgress) window.AdawatiProgress.hide();
+    go.disabled=false;
+  });
+})();
+</script>
+
+</body>
+</html>
