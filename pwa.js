@@ -44,7 +44,14 @@
     'rotate-pdf':'<path d="M6 3h8l4 4v14H6z"/><path d="M9.5 13.6a3 3 0 1 1 4.1 2.6"/><path d="M13.4 14.8l.5 2-2 .4"/>',
     'word-counter':'<path d="M4 6h16M4 11h11M4 16h14M4 21h8"/>',
     'text-case':'<path d="M3 18l3.6-10L10.2 18M4.4 14.4h4.4"/><circle cx="16.2" cy="13.4" r="2.9"/><path d="M19.1 10.5V16"/>',
-    'text-lines':'<path d="M4 6h10M4 10h16M4 14h12M4 18h7"/><path d="M16 15l3 3-3 3"/>'
+    'text-lines':'<path d="M4 6h10M4 10h16M4 14h12M4 18h7"/><path d="M16 15l3 3-3 3"/>',
+    'number-pdf':'<path d="M6 3h8l4 4v14H6z"/><path d="M10 12h2v6"/><path d="M10 18h4"/>',
+    'extract-images':'<path d="M6 3h8l4 4v14H6z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M9 18l2-2 1.5 1.5L14 16l1 1"/>',
+    'text-diff':'<path d="M9 4v16M15 4v16"/><path d="M3 9l3-3 3 3M21 15l-3 3-3-3"/>',
+    'text-to-speech':'<path d="M4 10v4h3l4 3V7L7 10z"/><path d="M15 9a4 4 0 0 1 0 6"/><path d="M18 7a7 7 0 0 1 0 10"/>',
+    'excel-to-pdf':'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16"/>',
+    'csv-excel':'<path d="M4 7h9M4 12h13M4 17h7"/><path d="M17 5l3 3-3 3"/>',
+    'markdown-to-pdf':'<path d="M4 6v8M4 6l3 4 3-4v8"/><path d="M15 10v6M12 13l3 3 3-3"/>'
   };
   var CATS={images:'صور',pdf:'PDF',convert:'تحويل صيغ',text:'نصوص'};
   var TOOLS=[
@@ -64,7 +71,14 @@
     {id:'rotate-pdf',href:'rotate-pdf.html',ar:'تدوير صفحات PDF',en:'Rotate PDF',cat:'pdf',kw:'rotate pdf تدوير صفحات قلب pdf'},
     {id:'word-counter',href:'word-counter.html',ar:'عدّاد الكلمات والحروف',en:'Word Counter',cat:'text',kw:'word count عد كلمات حروف اسطر جمل نص'},
     {id:'text-case',href:'text-case.html',ar:'حالة النص',en:'Text Case',cat:'text',kw:'case upper lower title حالة نص كبير صغير'},
-    {id:'text-lines',href:'text-lines.html',ar:'ترتيب وإزالة تكرار الأسطر',en:'Sort & Dedupe Lines',cat:'text',kw:'sort lines unique ترتيب تكرار اسطر قائمة'}
+    {id:'text-lines',href:'text-lines.html',ar:'ترتيب وإزالة تكرار الأسطر',en:'Sort & Dedupe Lines',cat:'text',kw:'sort lines unique ترتيب تكرار اسطر قائمة'},
+    {id:'number-pdf',href:'number-pdf.html',ar:'ترقيم صفحات PDF ورأس وتذييل',en:'Page Numbers & Header',cat:'pdf',kw:'number pages header footer ترقيم صفحات راس تذييل pdf'},
+    {id:'extract-images',href:'extract-images.html',ar:'استخراج الصور من PDF',en:'Extract Images',cat:'pdf',kw:'extract images pdf استخراج صور pdf'},
+    {id:'text-diff',href:'text-diff.html',ar:'مقارنة نصين',en:'Text Diff',cat:'text',kw:'diff compare مقارنة نصين فروق'},
+    {id:'text-to-speech',href:'text-to-speech.html',ar:'النص إلى صوت',en:'Text to Speech',cat:'text',kw:'tts speech voice صوت نطق قراءة'},
+    {id:'excel-to-pdf',href:'excel-to-pdf.html',ar:'تحويل Excel و CSV إلى PDF',en:'Excel to PDF',cat:'convert',kw:'excel xlsx csv pdf تحويل جدول'},
+    {id:'csv-excel',href:'csv-excel.html',ar:'تحويل CSV إلى Excel والعكس',en:'CSV to Excel',cat:'convert',kw:'csv xlsx excel تحويل جدول'},
+    {id:'markdown-to-pdf',href:'markdown-to-pdf.html',ar:'تحويل Markdown إلى PDF',en:'Markdown to PDF',cat:'convert',kw:'markdown html pdf تحويل مستند'}
   ];
   function toolById(id){ for(var i=0;i<TOOLS.length;i++) if(TOOLS[i].id===id) return TOOLS[i]; return null; }
   function currentTool(){
