@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحويل CSV إلى Excel والعكس مجانًا — أدواتي</title>
+<meta name="description" content="حوّل CSV إلى xlsx أو Excel إلى CSV داخل المتصفح، بترميز UTF-8 يحافظ على العربي، بدون رفع.">
+<link rel="canonical" href="https://aicompass-ar.github.io/adawati/csv-excel.html">
+<meta property="og:title" content="تحويل CSV إلى Excel والعكس مجانًا — أدواتي">
+<meta property="og:description" content="حوّل CSV إلى xlsx أو Excel إلى CSV داخل المتصفح، بترميز UTF-8 يحافظ على العربي، بدون رفع.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aicompass-ar.github.io/adawati/csv-excel.html">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d7d70">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="أدواتي">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"تحويل CSV إلى Excel والعكس مجانًا — أدواتي","url":"https://aicompass-ar.github.io/adawati/csv-excel.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"><path d="M4 7.5h9M18.5 7.5H20M4 16.5h4M13 16.5h7"/><circle cx="15.5" cy="7.5" r="2.3"/><circle cx="10.5" cy="16.5" r="2.3"/></svg></span> أدواتي</a>
+    <nav>
+      <a href="compress-images.html">ضغط الصور</a>
+      <a href="images-to-pdf.html">صور إلى PDF</a>
+      <a href="pdf-tools.html">PDF</a>
+      <a href="compress-pdf.html">ضغط PDF</a>
+      <a href="pdf-to-images.html">PDF إلى صور</a>
+      <a href="crop-rotate.html">قص وتدوير</a>
+      <a href="heic-to-jpg.html">HEIC</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>CSV ↔ Excel</h1>
+    <p>حوّل بين CSV وExcel في الاتجاهين، والعربي بيفضل سليم.</p>
+  </section>
+
+  <section class="panel">
+    <div class="seg" id="tabs" style="margin-bottom:14px">
+      <label><input type="radio" name="tab" value="toX" checked> CSV → Excel</label>
+      <label><input type="radio" name="tab" value="toC"> Excel → CSV</label>
+    </div>
+
+    <label class="drop" id="drop">
+      <strong>اضغط لاختيار الملف</strong>
+      <span id="accept">CSV</span>
+      <input type="file" id="file" accept=".csv,text/csv">
+    </label>
+
+    <div class="field" id="sheetWrap" hidden>
+      <label for="sheet">ورقة العمل</label>
+      <select id="sheet"></select>
+    </div>
+
+    <button class="btn" id="go" disabled>حوّل</button>
+    <div id="out" style="margin-top:12px"></div>
+    <div id="status" class="summary" hidden></div>
+    <div id="err" class="err" hidden></div>
+  </section>
+
+  <article class="prose">
+    <h2>الاتجاهين</h2>
+    <ul>
+      <li><b>CSV → Excel:</b> بيحوّل الملف النصي المفصول بفواصل إلى ملف xlsx حقيقي، والأرقام بتتحول أرقام (مش نص).</li>
+      <li><b>Excel → CSV:</b> بيطلع ورقة واحدة كملف CSV بترميز UTF-8 مع BOM، عشان العربي يفتح صح في Excel.</li>
+    </ul>
+
+    <h2>إمتى تحتاجها؟</h2>
+    <ul>
+      <li>تصدير من نظام أو موقع بيطلع CSV وعايز تشتغل عليه في Excel.</li>
+      <li>رفع بيانات لنظام بيقبل CSV بس.</li>
+      <li>مشاركة ورقة واحدة من ملف Excel كبير.</li>
+    </ul>
+
+    <h2>حدود لازم تعرفها</h2>
+    <ul>
+      <li>CSV صيغة مسطّحة: <b>ورقة واحدة بس</b>، ومفيش تنسيق ألوان أو معادلات.</li>
+      <li>ملفات xls القديمة ممكن تتفك، لكن الأفضل تحويلها xlsx الأول.</li>
+      <li>الملفات اللي فيها فواصل غريبة أو ترميز قديم ممكن تطلع مشوهة — جرّب تفتحها في محرر نصوص وشوف.</li>
+    </ul>
+
+    <h2>أسئلة متكررة</h2>
+    <details><summary>هل ملفاتي بتترفع على سيرفر؟</summary><p>لأ. كل العمل بيحصل جوه المتصفح على جهازك، ومفيش أي إرسال. تقدر تفصل الإنترنت بعد فتح الصفحة.</p></details>
+    <details><summary>هل فيه حد لحجم الملف؟</summary><p>مفيش حد من جهتنا. الحد الحقيقي هو ذاكرة جهازك، والملفات الكبيرة جدًا ممكن تبطئ الموبايل.</p></details>
+  </article>
+</main>
+
+<footer class="wrap">
+  <div class="fl">
+    <a href="index.html">الرئيسية</a>
+    <a href="excel-to-pdf.html">Excel إلى PDF</a>
+    <a href="word-counter.html">عدّاد الكلمات</a>
+    <a href="index.html">كل الأدوات</a>
+  </div>
+  <div>أدواتي — كل الأدوات تعمل داخل متصفحك، وملفاتك لا تُرفع لأي سيرفر.</div>
+</footer>
+
+<script src="xlsx.full.min.js"></script>
+<script>
+(function(){
+  var input=document.getElementById('file'), drop=document.getElementById('drop'), go=document.getElementById('go'),
+      out=document.getElementById('out'), statusEl=document.getElementById('status'), errEl=document.getElementById('err'),
+      sheetWrap=document.getElementById('sheetWrap'), sheetSel=document.getElementById('sheet'),
+      accept=document.getElementById('accept');
+  var file=null, wb=null;
+  function err(m){ errEl.textContent=m; errEl.hidden=false; statusEl.hidden=true; }
+  function fmt(n){ return n<1048576?(n/1024).toFixed(0)+' ك.ب':(n/1048576).toFixed(1)+' م.ب'; }
+  function tab(){ var r=document.querySelector('input[name=tab]:checked'); return r?r.value:'toX'; }
+  function refreshAccept(){
+    var t=tab();
+    input.setAttribute('accept', t==='toX'?'.csv,text/csv':'.xlsx,.xls');
+    accept.textContent = t==='toX'?'CSV':'xlsx · xls';
+    file=null; wb=null; go.disabled=true; out.innerHTML=''; statusEl.hidden=true; errEl.hidden=true; sheetWrap.hidden=true;
+  }
+  document.querySelectorAll('input[name=tab]').forEach(function(r){ r.addEventListener('change',refreshAccept); });
+
+  function load(f){
+    if(!f) return;
+    file=f; errEl.hidden=true; out.innerHTML=''; statusEl.hidden=true;
+    if(tab()==='toC'){
+      var fr=new FileReader();
+      fr.onload=function(e){
+        try{
+          wb=XLSX.read(new Uint8Array(e.target.result),{type:'array'});
+          sheetSel.innerHTML=wb.SheetNames.map(function(n){ return '<option>'+n+'</option>'; }).join('');
+          sheetWrap.hidden=wb.SheetNames.length<2;
+          go.disabled=false;
+        }catch(ex){ err('مش قادر أقرأ الملف: '+ex.message); }
+      };
+      fr.readAsArrayBuffer(f);
+    }else{ go.disabled=false; }
+  }
+  input.addEventListener('change',function(e){ if(e.target.files[0]) load(e.target.files[0]); input.value=''; });
+  ['dragenter','dragover'].forEach(function(ev){ drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('drag')}) });
+  ['dragleave','drop'].forEach(function(ev){ drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('drag')}) });
+  drop.addEventListener('drop',function(e){ if(e.dataTransfer&&e.dataTransfer.files[0]) load(e.dataTransfer.files[0]); });
+
+  function save(blob,name){
+    var a=document.createElement('a'); a.className='btn'; a.href=URL.createObjectURL(blob);
+    a.download=name; a.textContent='تنزيل '+name+' ('+fmt(blob.size)+')';
+    out.innerHTML=''; out.appendChild(a);
+  }
+
+  go.addEventListener('click',async function(){
+    if(!file) return;
+    go.disabled=true; errEl.hidden=true;
+    if(window.AdawatiProgress) window.AdawatiProgress.show('بيتم التحويل…');
+    try{
+      if(tab()==='toX'){
+        var text=await file.text();
+        var book=XLSX.read(text,{type:'string',raw:false});
+        var bin=XLSX.write(book,{bookType:'xlsx',type:'array'});
+        save(new Blob([bin],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}), file.name.replace(/\.[^.]+$/,'')+'.xlsx');
+        statusEl.innerHTML='تم التحويل إلى Excel'; statusEl.hidden=false;
+      }else{
+        var ws=wb.Sheets[sheetSel.value||wb.SheetNames[0]];
+        var csv=XLSX.utils.sheet_to_csv(ws);
+        var blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});
+        save(blob, (sheetSel.value||wb.SheetNames[0])+'.csv');
+        statusEl.innerHTML='تم التحويل إلى CSV'; statusEl.hidden=false;
+      }
+    }catch(ex){ err('حصلت مشكلة: '+ex.message); }
+    if(window.AdawatiProgress) window.AdawatiProgress.hide();
+    go.disabled=false;
+  });
+  refreshAccept();
+})();
+</script>
+
+</body>
+</html>
