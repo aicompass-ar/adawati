@@ -342,7 +342,7 @@
       if(b&&!b.disabled) start('بيتم المعالجة…');
     },true);
     var obs=new MutationObserver(function(){
-      if(document.querySelector('a[download]')||document.querySelector('.summary:not([hidden])')||document.querySelector('.err:not([hidden])')) hideProgress();
+      if(document.querySelector('a[download]')||document.querySelector('.summary:not([hidden])')||document.querySelector('.result:not([hidden])')||document.querySelector('.err:not([hidden])')) hideProgress();
     });
     obs.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','class']});
   }
