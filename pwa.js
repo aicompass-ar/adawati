@@ -721,6 +721,95 @@
     }
   }
 
+  /* ================= المفضلة وآخر استخدام والمشاركة ================= */
+  function toolByHref(href){ for(var i=0;i<TOOLS.length;i++) if(TOOLS[i].href===href) return TOOLS[i]; return null; }
+  function favAll(){ try{ return JSON.parse(localStorage.getItem('adawati-favs')||'[]'); }catch(e){ return []; } }
+  function favSave(a){ try{ localStorage.setItem('adawati-favs',JSON.stringify(a.slice(0,60))); }catch(e){} }
+  function favHas(id){ return favAll().indexOf(id)>=0; }
+  function favToggle(id){ var a=favAll(),i=a.indexOf(id); if(i>=0) a.splice(i,1); else a.unshift(id); favSave(a); return i<0; }
+
+  function recentAll(){ try{ return JSON.parse(localStorage.getItem('adawati-recent')||'[]'); }catch(e){ return []; } }
+  function recentPush(id){
+    var a=recentAll().filter(function(x){ return x!==id; });
+    a.unshift(id);
+    try{ localStorage.setItem('adawati-recent',JSON.stringify(a.slice(0,12))); }catch(e){}
+  }
+
+  function miniCard(t){
+    return '<a class="mini" href="'+t.href+'"><span class="di">'+iconSvg(t.id)+'</span><span class="dt">'+t.ar+'<small>'+t.en+'</small></span></a>';
+  }
+  function firstRealCat(){ return document.querySelector('.cat:not(#favSection):not(#recentSection)'); }
+  function buildFavSection(){
+    var anchor=firstRealCat(); if(!anchor) return;
+    var sec=document.getElementById('favSection');
+    var favs=favAll().map(toolById).filter(Boolean);
+    if(!favs.length){ if(sec) sec.remove(); return; }
+    if(!sec){
+      sec=document.createElement('section');
+      sec.className='cat fav-sec'; sec.id='favSection';
+      sec.innerHTML='<h2 class="cat-title">المفضلة</h2><div class="mini-grid"></div>';
+      var rec=document.getElementById('recentSection');
+      anchor.parentNode.insertBefore(sec,rec||anchor);
+    }
+    sec.querySelector('.mini-grid').innerHTML=favs.map(miniCard).join('');
+  }
+  function buildRecentSection(){
+    var anchor=firstRealCat(); if(!anchor) return;
+    Promise.resolve().then(function(){
+      var list=recentAll().map(toolById).filter(Boolean).slice(0,6);
+      var sec=document.getElementById('recentSection');
+      if(!list.length){ if(sec) sec.remove(); return; }
+      if(!sec){
+        sec=document.createElement('section');
+        sec.className='cat recent-sec'; sec.id='recentSection';
+        sec.innerHTML='<h2 class="cat-title">آخر استخدام</h2><div class="mini-grid"></div>';
+        anchor.parentNode.insertBefore(sec,anchor);
+      }
+      sec.querySelector('.mini-grid').innerHTML=list.map(miniCard).join('');
+    });
+  }
+  function wireCardStars(){
+    Array.prototype.forEach.call(document.querySelectorAll('.cat .card'),function(card){
+      if(card.querySelector('.star')) return;
+      var a=card.querySelector('a.go'); if(!a) return;
+      var t=toolByHref(a.getAttribute('href')); if(!t) return;
+      var b=document.createElement('button');
+      b.type='button'; b.className='star';
+      b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/></svg>';
+      function paint(){
+        var on=favHas(t.id);
+        b.classList.toggle('on',on);
+        b.setAttribute('aria-pressed',on?'true':'false');
+        b.setAttribute('aria-label',(on?'شيل «':'ضيف «')+t.ar+(on?'» من المفضلة':'» للمفضلة'));
+      }
+      b.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); favToggle(t.id); paint(); buildFavSection(); });
+      paint();
+      card.appendChild(b);
+    });
+  }
+  function addShareButton(){
+    var t=currentTool(); if(!t) return;
+    var hero=document.querySelector('.hero'); if(!hero||hero.querySelector('.share-btn')) return;
+    var icon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11"/><path d="M8 7l4-4 4 4"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
+    var b=document.createElement('button');
+    b.type='button'; b.className='share-btn';
+    b.innerHTML=icon+' مشاركة الأداة';
+    b.addEventListener('click',function(){
+      var url=location.href.split('#')[0];
+      if(navigator.share){
+        navigator.share({title:document.title,url:url}).catch(function(){});
+        return;
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){
+          b.textContent='اتنسخ لينك الصفحة';
+          setTimeout(function(){ b.innerHTML=icon+' مشاركة الأداة'; },1800);
+        },function(){ b.textContent='النسخ مش متاح'; });
+      }
+    });
+    hero.appendChild(b);
+  }
+
   function ready(fn){
     if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fn);
     else fn();
@@ -730,6 +819,11 @@
     buildHeaderControls();
     buildDrawer();
     addSiteLinks();
+    wireCardStars();
+    buildFavSection();
+    buildRecentSection();
+    addShareButton();
+    var __ct=currentTool(); if(__ct) recentPush(__ct.id);
     applyTheme(savedTheme());
     toolPageIcon();
     addDropHints();
