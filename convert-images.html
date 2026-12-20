@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحويل صيغة الصور (JPG · PNG · WebP) مجانًا — أدواتي</title>
+<meta name="description" content="حوّل صورك بين JPG وPNG وWebP داخل المتصفح بدون رفع. اختيار عدة صور مرة واحدة وجودة قابلة للضبط.">
+<link rel="canonical" href="https://aicompass-ar.github.io/adawati/convert-images.html">
+<meta property="og:title" content="تحويل صيغة الصور (JPG · PNG · WebP) مجانًا — أدواتي">
+<meta property="og:description" content="حوّل صورك بين JPG وPNG وWebP داخل المتصفح بدون رفع. اختيار عدة صور مرة واحدة وجودة قابلة للضبط.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aicompass-ar.github.io/adawati/convert-images.html">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d7d70">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="أدواتي">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"تحويل صيغة الصور (JPG · PNG · WebP) مجانًا — أدواتي","url":"https://aicompass-ar.github.io/adawati/convert-images.html","applicationCategory":"MultimediaApplication","operatingSystem":"Any","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"><path d="M4 7.5h9M18.5 7.5H20M4 16.5h4M13 16.5h7"/><circle cx="15.5" cy="7.5" r="2.3"/><circle cx="10.5" cy="16.5" r="2.3"/></svg></span> أدواتي</a>
+    <nav>
+      <a href="compress-images.html">ضغط الصور</a>
+      <a href="images-to-pdf.html">صور إلى PDF</a>
+      <a href="pdf-tools.html">PDF</a>
+      <a href="compress-pdf.html">ضغط PDF</a>
+      <a href="pdf-to-images.html">PDF إلى صور</a>
+      <a href="crop-rotate.html">قص وتدوير</a>
+      <a href="heic-to-jpg.html">HEIC</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>تحويل صيغة الصور</h1>
+    <p>حوّل بين JPG وPNG وWebP في ثوانٍ، وكل حاجة بتحصل جوه متصفحك.</p>
+  </section>
+
+  <section class="panel">
+    <label class="drop" id="drop">
+      <strong>اضغط لاختيار الصور</strong>
+      <span>JPG · PNG · WebP — يمكنك اختيار أكثر من صورة</span>
+      <input type="file" id="file" accept="image/*" multiple>
+    </label>
+
+    <div class="field">
+      <label>الصيغة النهائية</label>
+      <div class="seg">
+        <label><input type="radio" name="fmt" value="image/jpeg" checked> JPG</label>
+        <label><input type="radio" name="fmt" value="image/png"> PNG</label>
+        <label><input type="radio" name="fmt" value="image/webp"> WebP</label>
+      </div>
+    </div>
+
+    <div class="field" id="qWrap">
+      <label for="q">الجودة: <span id="qv">85%</span><span class="hint">أعلى = ملف أكبر. مش بتأثر على PNG.</span></label>
+      <input type="range" id="q" min="40" max="100" value="85">
+    </div>
+
+    <button class="btn" id="go" disabled>حوّل الصيغة</button>
+    <div id="list"></div>
+    <div id="total" class="summary" hidden></div>
+    <div id="err" class="err" hidden></div>
+  </section>
+
+  <article class="prose">
+    <h2>كيف تحوّل صيغة الصور؟</h2>
+    <ol>
+      <li>اختار صورة أو أكثر من جهازك (أو اسحبهم).</li>
+      <li>اختار الصيغة اللي عايزها: JPG أو PNG أو WebP.</li>
+      <li>اضغط «حوّل الصيغة» ونزّل النتائج.</li>
+    </ol>
+
+    <h2>إمتى تختار كل صيغة؟</h2>
+    <ul>
+      <li><b>JPG:</b> للصور الفوتوغرافية والمشاركة — أصغر حجم، لكن بدون شفافية.</li>
+      <li><b>PNG:</b> للصور اللي فيها شفافية أو نص حاد أو رسومات — حجم أكبر.</li>
+      <li><b>WebP:</b> أصغر من JPG بنفس الجودة تقريبًا، ومقبول في أغلب المتصفحات الحديثة، لكن بعض البرامج القديمة مش بتفتحه.</li>
+    </ul>
+
+    <h2>حدود لازم تعرفها</h2>
+    <ul>
+      <li>التحويل إلى JPG بيفقد الشفافية — المناطق الشفافة بتطلع بيضا.</li>
+      <li>التحويل إلى PNG من صورة JPG مش بيرجّع جودة اتفقدت قبل كده، وبيكبّر الحجم عادة.</li>
+      <li>الجودة بتتظبط قبل التحويل بس، ومش بتأثر على PNG.</li>
+    </ul>
+
+    <h2>أسئلة متكررة</h2>
+    <details><summary>هل ملفاتي بتترفع على سيرفر؟</summary><p>لأ. كل العمل بيحصل جوه المتصفح على جهازك، ومفيش أي إرسال. تقدر تفصل الإنترنت بعد فتح الصفحة.</p></details>
+    <details><summary>هل فيه حد لحجم الملف؟</summary><p>مفيش حد من جهتنا. الحد الحقيقي هو ذاكرة جهازك، والملفات الكبيرة جدًا ممكن تبطئ الموبايل.</p></details>
+  </article>
+</main>
+
+<footer class="wrap">
+  <div class="fl">
+    <a href="index.html">الرئيسية</a>
+    <a href="compress-images.html">ضغط الصور</a>
+    <a href="resize-images.html">تغيير المقاس</a>
+    <a href="heic-to-jpg.html">HEIC إلى JPG</a>
+  </div>
+  <div>أدواتي — كل الأدوات تعمل داخل متصفحك، وملفاتك لا تُرفع لأي سيرفر.</div>
+</footer>
+<script src="toolkit.js"></script>
+
+<script>
+(function(){
+  var input=AT.$('file'), drop=AT.$('drop'), go=AT.$('go'), listEl=AT.$('list'),
+      totalEl=AT.$('total'), errEl=AT.$('err'), q=AT.$('q'), qv=AT.$('qv'), qWrap=AT.$('qWrap');
+  var files=[];
+  function err(m){ errEl.textContent=m; AT.show(errEl); }
+  q.addEventListener('input',function(){ qv.textContent=q.value+'%'; });
+  document.querySelectorAll('input[name=fmt]').forEach(function(r){
+    r.addEventListener('change',function(){ qWrap.hidden = (r.value==='image/png'); });
+  });
+
+  AT.wireDrop(drop,input,function(f){
+    files=f.filter(AT.isImage);
+    AT.hide(errEl); AT.hide(totalEl); listEl.innerHTML='';
+    go.disabled=!files.length;
+    if(!files.length) err('مفيش صور في الملفات دي.');
+  });
+
+  function fmtType(){ var r=document.querySelector('input[name=fmt]:checked'); return r?r.value:'image/jpeg'; }
+
+  go.addEventListener('click',async function(){
+    if(!files.length) return;
+    var type=fmtType(), quality=parseInt(q.value,10)/100;
+    go.disabled=true; AT.hide(errEl); listEl.innerHTML=''; AT.hide(totalEl);
+    AT.progShow('بيتم تحويل الصيغة…');
+    var before=0, after=0, done=0;
+    for(var i=0;i<files.length;i++){
+      var f=files[i];
+      AT.progress((i+0.4)/files.length,'بيتم تحويل الصورة '+(i+1)+' من '+files.length+'…');
+      try{
+        var im=await AT.loadImage(f);
+        var cv=document.createElement('canvas');
+        cv.width=im.naturalWidth; cv.height=im.naturalHeight;
+        var ctx=cv.getContext('2d');
+        if(type==='image/jpeg'){ ctx.fillStyle='#fff'; ctx.fillRect(0,0,cv.width,cv.height); }
+        ctx.drawImage(im,0,0);
+        var blob=await AT.toBlob(cv,type,type==='image/png'?undefined:quality);
+        if(!blob) throw new Error('الصيغة دي مش مدعومة في المتصفح');
+        var name=AT.baseName(f.name)+'.'+AT.extFor(type);
+        before+=f.size; after+=blob.size; done++;
+        var r=AT.row(name, AT.fmt(f.size)+' → '+AT.fmt(blob.size));
+        var a=AT.dlLink(blob,name,'تنزيل'); a.className='dl'; r.appendChild(a);
+        listEl.appendChild(r);
+      }catch(ex){ err('مشكلة في «'+f.name+'»: '+ex.message); }
+      await new Promise(function(r){ setTimeout(r,0); });
+    }
+    if(done){ totalEl.innerHTML=done+' صورة · قبل '+AT.fmt(before)+' · بعد '+AT.fmt(after); AT.show(totalEl); }
+    AT.progHide(); go.disabled=false;
+  });
+})();
+</script>
+
+</body>
+</html>
