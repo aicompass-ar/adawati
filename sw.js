@@ -1,5 +1,5 @@
 /* أدواتي — service worker */
-var V='adawati-v19';
+var V='adawati-v20';
 var SHELL=['index.html','style.css','pwa.js','manifest.json','icon-192.png','icon-512.png','apple-touch-icon.png',
   'compress-images.html','images-to-pdf.html','pdf-tools.html','compress-pdf.html','pdf-to-images.html',
   'crop-rotate.html','heic-to-jpg.html','word-to-pdf.html','pdf-to-word.html','resize-images.html','convert-images.html','watermark-images.html','collage-images.html','rotate-pdf.html','word-counter.html','text-case.html','text-lines.html','number-pdf.html','extract-images.html','text-diff.html','text-to-speech.html','excel-to-pdf.html','csv-excel.html','markdown-to-pdf.html','tafqeet.html','arabic-digits.html','arabic-counter.html','hijri-date.html','arabic-cleanup.html','about.html','privacy.html','terms.html','compress-image-mobile.html','pdf-to-word-arabic.html','tafqeet-amount-words.html','pdf-to-images-guide.html','images-to-pdf-guide.html','heic-to-jpg-guide.html','word-to-pdf-arabic.html','compress-pdf-guide.html','compress-image-to-size.html','watermark-image-mobile.html','instagram-image-size.html','png-to-jpg.html','merge-images-one.html','pdf-page-numbers.html','extract-images-pdf.html','rotate-pdf-guide.html','compare-two-texts.html','arabic-text-to-speech.html','arabic-english-numbers.html','hijri-gregorian-guide.html','toolkit.js','404.html'];
